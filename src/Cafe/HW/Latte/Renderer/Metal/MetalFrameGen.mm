@@ -660,12 +660,12 @@ namespace
 		{
 			std::lock_guard lock(state->mutex);
 			refresh = state->refresh;
-			// The first display slot at least half a refresh from now (time for the GPU
-			// work), and never one that already has a picture.
+			// The first display slot at least a fifth of a refresh from now (the GPU work
+			// takes ~1 ms), and never one that already has a picture.
 			const double now = CACurrentMediaTime();
 			target = state->target;
-			if (target < now + 0.5 * refresh)
-				target += std::ceil((now + 0.5 * refresh - target) / refresh) * refresh;
+			if (target < now + 0.2 * refresh)
+				target += std::ceil((now + 0.2 * refresh - target) / refresh) * refresh;
 			if (target < state->lastSlot + 0.5 * refresh)
 				target = state->lastSlot + refresh;
 			generation = state->generation;
@@ -842,7 +842,11 @@ namespace
 			state->lastSlot = target;
 		}
 		state->inFlight.fetch_add(1);
-		[command presentDrawable:drawable atTime:std::max(target, CACurrentMediaTime())];
+		// Present as soon as the GPU is done, i.e. at the next vsync, which is the slot
+		// the picture was made for. Scheduling it further out with atTime: only kept
+		// more drawables queued: nextDrawable then waited ~11 ms and the output settled
+		// at ~90 fps on a 120 Hz display.
+		[command presentDrawable:drawable];
 		[command commit];
 	}
 
