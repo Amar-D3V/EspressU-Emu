@@ -32,10 +32,16 @@ namespace
 	constexpr uint32_t kMatchingExtent = 320;
 	constexpr double kHistoryGap = 0.25;
 
-	struct Grid
+	// Matches the shaders' Params.
+	struct Params
+	{
+		float texel[2];
+		float t, unused;
+	};
+
+	struct MaskSize
 	{
 		uint32_t width, height;
-		float phase;
 	};
 
 	id<MTLTexture> makeTexture(id<MTLDevice> device, MTLPixelFormat format, uint32_t width, uint32_t height, MTLTextureUsage usage)
@@ -48,7 +54,7 @@ namespace
 
 	struct Pipelines
 	{
-		id<MTLComputePipelineState> regions, camera, refine, project;
+		id<MTLComputePipelineState> luma, match, scout, seeds, models, consensus, regularize, wide, propagate, upsample, project, hud;
 		std::array<id<MTLRenderPipelineState>, 2> copy{}, interpolate{};
 
 		bool Build(id<MTLDevice> device)
@@ -67,10 +73,18 @@ namespace
 					NSLog(@"EspressU frame generation %@: %@", name, failure);
 				return pipeline;
 			};
-			regions = compute(@"fg_regions");
-			camera = compute(@"fg_camera");
-			refine = compute(@"fg_refine");
+			luma = compute(@"fg_luma");
+			match = compute(@"fg_match");
+			scout = compute(@"fg_scout");
+			seeds = compute(@"fg_seeds");
+			models = compute(@"fg_models");
+			consensus = compute(@"fg_consensus");
+			regularize = compute(@"fg_regularize");
+			wide = compute(@"fg_wide");
+			propagate = compute(@"fg_propagate");
+			upsample = compute(@"fg_upsample");
 			project = compute(@"fg_project");
+			hud = compute(@"fg_hud");
 
 			auto vertex = [library newFunctionWithName:@"fg_vertex"];
 			auto makeRender = [&](NSString* name, MTLPixelFormat format) {
@@ -90,56 +104,75 @@ namespace
 				copy[i] = makeRender(@"fg_copy", format);
 				interpolate[i] = makeRender(@"fg_present", format);
 			}
-			return regions && camera && refine && project && copy[0] && copy[1] && interpolate[0] && interpolate[1];
+			return luma && match && scout && seeds && models && consensus && regularize && wide && propagate && upsample &&
+				project && hud && copy[0] && copy[1] && interpolate[0] && interpolate[1];
 		}
 	};
 
-	void dispatchGrid(id<MTLComputeCommandEncoder> encoder, id<MTLComputePipelineState> pipeline, uint32_t width, uint32_t height)
-	{
-		const NSUInteger x = pipeline.threadExecutionWidth;
-		const NSUInteger y = std::min<NSUInteger>(4, pipeline.maxTotalThreadsPerThreadgroup / x);
-		[encoder dispatchThreads:MTLSizeMake(width, height, 1) threadsPerThreadgroup:MTLSizeMake(x, y, 1)];
-	}
-
+	// The motion between one pair of source images, in both directions, plus the
+	// per-display-slot splat buffers and HUD mask.
 	struct Motion
 	{
+		static constexpr uint32_t kHypotheses = 384;
+
 		struct Direction
 		{
-			id<MTLTexture> regions, field;
-			id<MTLBuffer> model, projection;
+			id<MTLTexture> luma, local, scouts, seeds, models, camera, dense, wide, field, resolved;
+			id<MTLBuffer> splat;
 		};
 		std::array<Direction, 2> directions{};
-		Grid grid{};
+		uint32_t width = 0, height = 0;
+		id<MTLBuffer> mask;
+		uint32_t maskWidth = 0, maskHeight = 0;
 		uint64_t first = 0, second = 0;
 
 		bool Prepare(id<MTLDevice> device, id<MTLTexture> source)
 		{
 			const double scale = std::min(1.0, double(kMatchingExtent) / double(std::max(source.width, source.height)));
-			const uint32_t width = std::max(1u, uint32_t(source.width * scale));
-			const uint32_t height = std::max(1u, uint32_t(source.height * scale));
-			if (grid.width == width && grid.height == height && directions[1].projection)
-				return true;
-			*this = {};
-			grid = {width, height, 0.0f};
-			for (auto& direction : directions)
+			const uint32_t w = std::max(1u, uint32_t(std::ceil(source.width * scale)));
+			const uint32_t h = std::max(1u, uint32_t(std::ceil(source.height * scale)));
+			if (!(width == w && height == h && directions[1].splat))
 			{
+				directions = {};
+				width = w;
+				height = h;
+				first = second = 0;
 				constexpr auto usage = MTLTextureUsageShaderRead | MTLTextureUsageShaderWrite;
-				direction.regions = makeTexture(device, MTLPixelFormatRGBA16Float, (width + 7) / 8, (height + 7) / 8, usage);
-				direction.field = makeTexture(device, MTLPixelFormatRGBA16Float, (width + 3) / 4, (height + 3) / 4, usage);
-				direction.model = [device newBufferWithLength:24 options:MTLResourceStorageModePrivate];
-				direction.projection = [device newBufferWithLength:size_t(width) * height * sizeof(uint32_t) options:MTLResourceStorageModePrivate];
-				if (!direction.regions || !direction.field || !direction.model || !direction.projection)
+				const uint32_t regions[2] = {(w + 7) / 8, (h + 7) / 8}, cells[2] = {(w + 3) / 4, (h + 3) / 4};
+				for (auto& d : directions)
 				{
-					*this = {};
-					return false;
+					d.luma = makeTexture(device, MTLPixelFormatR16Float, w, h, usage);
+					d.local = makeTexture(device, MTLPixelFormatRGBA32Float, regions[0], regions[1], usage);
+					d.scouts = makeTexture(device, MTLPixelFormatRGBA16Float, regions[0], regions[1], usage);
+					d.seeds = makeTexture(device, MTLPixelFormatRGBA32Float, 3, kHypotheses, usage);
+					d.models = makeTexture(device, MTLPixelFormatRGBA16Float, 3, kHypotheses, usage);
+					d.camera = makeTexture(device, MTLPixelFormatRGBA16Float, 3, 1, usage);
+					d.dense = makeTexture(device, MTLPixelFormatRGBA16Float, cells[0], cells[1], usage);
+					d.wide = makeTexture(device, MTLPixelFormatRGBA16Float, (w + 15) / 16, (h + 15) / 16, usage);
+					d.field = makeTexture(device, MTLPixelFormatRGBA16Float, cells[0], cells[1], usage);
+					d.resolved = makeTexture(device, MTLPixelFormatRGBA16Float, w, h, usage);
+					d.splat = [device newBufferWithLength:size_t(w) * h * sizeof(uint32_t) options:MTLResourceStorageModePrivate];
+					if (!d.luma || !d.local || !d.scouts || !d.seeds || !d.models || !d.camera || !d.dense || !d.wide || !d.field || !d.resolved || !d.splat)
+					{
+						directions = {};
+						width = height = 0;
+						return false;
+					}
 				}
 			}
-			return true;
+			const uint32_t outW = (uint32_t)source.width, outH = (uint32_t)source.height;
+			if (!mask || maskWidth != outW || maskHeight != outH)
+			{
+				mask = [device newBufferWithLength:size_t(outW) * outH options:MTLResourceStorageModePrivate];
+				maskWidth = outW;
+				maskHeight = outH;
+			}
+			return mask != nil;
 		}
 
-		// Both directions run in one concurrent compute pass: they share no
-		// resource, so each stage of one overlaps the same stage of the other, and a
-		// barrier only separates the stages. One pass instead of six.
+		// All stages of both directions in one concurrent compute pass. The two
+		// directions share nothing (except the consensus), so each stage of one
+		// overlaps the same stage of the other; barriers separate the stages.
 		void Analyze(id<MTLCommandBuffer> command, const Pipelines& pipelines, id<MTLTexture> a, id<MTLTexture> b, uint64_t idA, uint64_t idB)
 		{
 			if (first == idA && second == idB)
@@ -147,65 +180,136 @@ namespace
 			first = idA;
 			second = idB;
 			auto encoder = [command computeCommandEncoderWithDispatchType:MTLDispatchTypeConcurrent];
-			const std::array<std::pair<id<MTLTexture>, id<MTLTexture>>, 2> sources{{{a, b}, {b, a}}};
-			[encoder setComputePipelineState:pipelines.regions];
-			[encoder setBytes:&grid length:sizeof(grid) atIndex:0];
-			for (size_t i = 0; i < directions.size(); ++i)
+			const id<MTLTexture> from[2] = {a, b}, to[2] = {b, a};
+			auto barrier = [&] { [encoder memoryBarrierWithScope:MTLBarrierScopeTextures | MTLBarrierScopeBuffers]; };
+			auto bind = [&](id<MTLComputePipelineState> pipeline, size_t i, id<MTLTexture> t0, id<MTLTexture> t1, id<MTLTexture> t2,
+							 id<MTLTexture> t3 = nil, id<MTLTexture> t4 = nil) {
+				[encoder setComputePipelineState:pipeline];
+				[encoder setTexture:t0 atIndex:0];
+				[encoder setTexture:t1 atIndex:1];
+				[encoder setTexture:t2 atIndex:2];
+				[encoder setTexture:t3 atIndex:3];
+				[encoder setTexture:t4 atIndex:4];
+				[encoder setTexture:from[i] atIndex:5];
+				[encoder setTexture:to[i] atIndex:6];
+			};
+			auto threads = [&](uint32_t x, uint32_t y) {
+				[encoder dispatchThreads:MTLSizeMake(x, y, 1) threadsPerThreadgroup:y == 1 ? MTLSizeMake(64, 1, 1) : MTLSizeMake(8, 8, 1)];
+			};
+			auto groups = [&](uint32_t x, uint32_t y, uint32_t perGroup) {
+				[encoder dispatchThreadgroups:MTLSizeMake(x, y, 1) threadsPerThreadgroup:MTLSizeMake(perGroup, 1, 1)];
+			};
+			auto& d = directions;
+			const uint32_t regionsW = (uint32_t)d[0].local.width, regionsH = (uint32_t)d[0].local.height;
+			const uint32_t cellsW = (uint32_t)d[0].dense.width, cellsH = (uint32_t)d[0].dense.height;
+
+			for (size_t i = 0; i < 2; ++i)
 			{
-				[encoder setTexture:sources[i].first atIndex:0];
-				[encoder setTexture:sources[i].second atIndex:1];
-				[encoder setTexture:directions[i].regions atIndex:2];
-				dispatchGrid(encoder, pipelines.regions, (uint32_t)directions[i].regions.width, (uint32_t)directions[i].regions.height);
+				bind(pipelines.luma, i, from[i], d[i].luma, nil);
+				threads(width, height);
 			}
-			[encoder memoryBarrierWithScope:MTLBarrierScopeTextures | MTLBarrierScopeBuffers];
-			[encoder setComputePipelineState:pipelines.camera];
-			for (auto& direction : directions)
+			barrier();
+			for (size_t i = 0; i < 2; ++i)
 			{
-				[encoder setTexture:direction.regions atIndex:0];
-				[encoder setBuffer:direction.model offset:0 atIndex:0];
-				[encoder dispatchThreadgroups:MTLSizeMake(1, 1, 1) threadsPerThreadgroup:MTLSizeMake(32, 1, 1)];
+				bind(pipelines.match, i, d[i].luma, nil, d[i].local);
+				groups((regionsW + 1) / 2, regionsH, 64);
 			}
-			[encoder memoryBarrierWithScope:MTLBarrierScopeTextures | MTLBarrierScopeBuffers];
-			[encoder setComputePipelineState:pipelines.refine];
-			[encoder setBytes:&grid length:sizeof(grid) atIndex:0];
-			for (size_t i = 0; i < directions.size(); ++i)
+			barrier();
+			for (size_t i = 0; i < 2; ++i)
 			{
-				[encoder setTexture:sources[i].first atIndex:0];
-				[encoder setTexture:sources[i].second atIndex:1];
-				[encoder setTexture:directions[i].regions atIndex:2];
-				[encoder setTexture:directions[i].field atIndex:3];
-				[encoder setBuffer:directions[i].model offset:0 atIndex:1];
-				dispatchGrid(encoder, pipelines.refine, (uint32_t)directions[i].field.width, (uint32_t)directions[i].field.height);
+				bind(pipelines.scout, i, d[i].local, d[i].luma, d[i].scouts);
+				groups((regionsW + 3) / 4, (regionsH + 3) / 4, 256);
+			}
+			barrier();
+			for (size_t i = 0; i < 2; ++i)
+			{
+				bind(pipelines.seeds, i, d[i].scouts, d[i].seeds, nil);
+				threads(kHypotheses, 1);
+			}
+			barrier();
+			for (size_t i = 0; i < 2; ++i)
+			{
+				bind(pipelines.models, i, d[i].seeds, d[i].models, d[i].scouts, d[i].luma);
+				groups(kHypotheses, 1, 64);
+			}
+			barrier();
+			bind(pipelines.consensus, 0, d[0].models, d[1].models, d[0].camera, d[1].camera, d[0].luma);
+			threads(1, 1);
+			barrier();
+			for (size_t i = 0; i < 2; ++i)
+			{
+				bind(pipelines.regularize, i, d[i].scouts, d[i].luma, d[i].dense, d[i].camera);
+				groups((cellsW + 1) / 2, cellsH, 64);
+			}
+			barrier();
+			for (size_t i = 0; i < 2; ++i)
+			{
+				bind(pipelines.wide, i, d[i].dense, d[i].luma, d[i].wide, d[i].camera);
+				groups((uint32_t)d[i].wide.width, (uint32_t)d[i].wide.height, 64);
+			}
+			barrier();
+			for (size_t i = 0; i < 2; ++i)
+			{
+				bind(pipelines.propagate, i, d[i].wide, d[i].luma, d[i].field, d[i].camera, d[i].dense);
+				groups((cellsW + 1) / 2, cellsH, 64);
+			}
+			barrier();
+			for (size_t i = 0; i < 2; ++i)
+			{
+				bind(pipelines.upsample, i, d[i].field, nil, d[i].resolved);
+				threads(width, height);
 			}
 			[encoder endEncoding];
 		}
 
-		void Project(id<MTLCommandBuffer> command, const Pipelines& pipelines, id<MTLTexture> a, id<MTLTexture> b, float phase)
+		// Per display slot: splat both directions to time t and build the HUD mask.
+		void Project(id<MTLCommandBuffer> command, const Pipelines& pipelines, id<MTLTexture> a, id<MTLTexture> b, float t)
 		{
 			auto clear = [command blitCommandEncoder];
-			for (const auto& direction : directions)
-				[clear fillBuffer:direction.projection range:NSMakeRange(0, direction.projection.length) value:0];
+			for (const auto& d : directions)
+				[clear fillBuffer:d.splat range:NSMakeRange(0, d.splat.length) value:0];
+			[clear fillBuffer:mask range:NSMakeRange(0, mask.length) value:0];
 			[clear endEncoding];
 
-			// The two projections write separate buffers: one concurrent pass.
 			auto encoder = [command computeCommandEncoderWithDispatchType:MTLDispatchTypeConcurrent];
 			[encoder setComputePipelineState:pipelines.project];
-			Grid params = grid;
-			for (size_t i = 0; i < directions.size(); ++i)
+			for (size_t i = 0; i < 2; ++i)
 			{
-				params.phase = i == 0 ? phase : 1.0f - phase;
+				const Params params{{1.0f / width, 1.0f / height}, i == 0 ? t : 1.0f - t, 0.0f};
 				[encoder setTexture:i == 0 ? a : b atIndex:0];
 				[encoder setTexture:i == 0 ? b : a atIndex:1];
-				[encoder setTexture:directions[i].field atIndex:2];
-				[encoder setTexture:directions[1 - i].field atIndex:3];
+				[encoder setTexture:directions[i].resolved atIndex:2];
+				[encoder setTexture:directions[1 - i].resolved atIndex:3];
+				[encoder setTexture:directions[i].camera atIndex:4];
 				[encoder setBytes:&params length:sizeof(params) atIndex:0];
-				[encoder setBuffer:directions[i].projection offset:0 atIndex:1];
-				dispatchGrid(encoder, pipelines.project, grid.width, grid.height);
+				[encoder setBuffer:directions[i].splat offset:0 atIndex:1];
+				[encoder dispatchThreads:MTLSizeMake(width, height, 1) threadsPerThreadgroup:MTLSizeMake(8, 8, 1)];
 			}
+			const MaskSize size{maskWidth, maskHeight};
+			[encoder setComputePipelineState:pipelines.hud];
+			[encoder setTexture:a atIndex:0];
+			[encoder setTexture:b atIndex:1];
+			[encoder setBuffer:mask offset:0 atIndex:0];
+			[encoder setBytes:&size length:sizeof(size) atIndex:1];
+			[encoder dispatchThreads:MTLSizeMake(maskWidth, maskHeight, 1) threadsPerThreadgroup:MTLSizeMake(8, 8, 1)];
 			[encoder endEncoding];
 		}
-	};
 
+		void Bind(id<MTLRenderCommandEncoder> render, id<MTLTexture> a, id<MTLTexture> b, float t) const
+		{
+			const Params params{{1.0f / width, 1.0f / height}, t, 0.0f};
+			const MaskSize size{maskWidth, maskHeight};
+			[render setFragmentTexture:a atIndex:0];
+			[render setFragmentTexture:b atIndex:1];
+			[render setFragmentTexture:directions[0].resolved atIndex:2];
+			[render setFragmentTexture:directions[1].resolved atIndex:3];
+			[render setFragmentBytes:&params length:sizeof(params) atIndex:0];
+			[render setFragmentBuffer:directions[0].splat offset:0 atIndex:1];
+			[render setFragmentBuffer:directions[1].splat offset:0 atIndex:2];
+			[render setFragmentBuffer:mask offset:0 atIndex:3];
+			[render setFragmentBytes:&size length:sizeof(size) atIndex:4];
+		}
+	};
 
 	struct DisplayMeter
 	{
@@ -607,9 +711,10 @@ namespace
 				a = b;
 				position = 1.0;
 			}
-			// The display keeps showing the last picture: never send it again.
+			// Every display slot gets a present, a repeat included: a steady cadence
+			// keeps iOS from lowering the refresh rate under the frame generator.
 			if (a->id == state->shownFirst && b->id == state->shownSecond && std::abs(position - state->shownPosition) < 1e-3)
-				return;
+				HostTuning::Count(HostTuning::GetStats().fgRepeated);
 		}
 
 		if (state->inFlight.load() >= 2)
@@ -678,15 +783,7 @@ namespace
 		[render setRenderPipelineState:interpolate ? state->pipelines.interpolate[format] : state->pipelines.copy[format]];
 		if (interpolate)
 		{
-			Grid params = motion->grid;
-			params.phase = float(position);
-			[render setFragmentTexture:a->texture atIndex:0];
-			[render setFragmentTexture:b->texture atIndex:1];
-			[render setFragmentTexture:motion->directions[0].field atIndex:2];
-			[render setFragmentTexture:motion->directions[1].field atIndex:3];
-			[render setFragmentBytes:&params length:sizeof(params) atIndex:0];
-			[render setFragmentBuffer:motion->directions[0].projection offset:0 atIndex:1];
-			[render setFragmentBuffer:motion->directions[1].projection offset:0 atIndex:2];
+			motion->Bind(render, a->texture, b->texture, float(position));
 		}
 		else
 			[render setFragmentTexture:b->texture atIndex:0];
