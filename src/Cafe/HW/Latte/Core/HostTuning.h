@@ -50,9 +50,13 @@ namespace HostTuning
 		// Frame generation
 		std::atomic<uint64_t> fgGenerated{0};
 		std::atomic<uint64_t> fgBacklog{0};
-		std::atomic<uint64_t> fgThrottled{0};
 		std::atomic<uint64_t> fgDrawableWaits{0};
 		std::atomic<uint64_t> fgFailures{0};
+		std::atomic<uint64_t> fgStarved{0};
+		std::atomic<uint64_t> fgLate{0};
+		std::atomic<uint64_t> fgNotShown{0};
+		std::atomic<uint64_t> fgCaptureFull{0};
+		std::atomic<uint64_t> fgTicks{0};
 		// GamePad pacing
 		std::atomic<uint64_t> padSkippedFrames{0};
 		std::atomic<uint64_t> padSlowDrawables{0};
