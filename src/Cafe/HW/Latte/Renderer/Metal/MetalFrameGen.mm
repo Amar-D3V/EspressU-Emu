@@ -635,7 +635,13 @@ namespace
 			std::lock_guard lock(state->mutex);
 			if (state->failed.load())
 				return;
-			target = state->target;
+			// The picture of this tick is shown one refresh after the tick's own slot.
+			// The layer has three drawables: one on screen and one queued for the next
+			// refresh, and the third comes free only as that next refresh begins, so a
+			// picture for the next slot would get its drawable just as the slot starts
+			// (reports showed nextDrawable waiting ~7 ms of the 8.3 ms). One refresh
+			// later the drawable is there in time and the GPU work fits easily.
+			target = state->target + (state->refresh < 1.0 / 85.0 ? state->refresh : 0.0);
 			refresh = state->refresh;
 			generation = state->generation;
 			epoch = state->meterSession;
@@ -739,7 +745,7 @@ namespace
 			return;
 		// Waiting for the drawable used up the whole slot: show an original at the
 		// next refresh rather than a generated picture for a moment already past.
-		if (a != b && CACurrentMediaTime() > target)
+		if (a != b && CACurrentMediaTime() > target - 0.25 * refresh)
 		{
 			a = position < 0.5 ? a : b;
 			b = a;
