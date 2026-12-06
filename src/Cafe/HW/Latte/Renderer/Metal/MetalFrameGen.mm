@@ -462,7 +462,11 @@ namespace
 		CAMetalLayer* layer;
 		id<MTLCommandQueue> queue;
 		Pipelines pipelines;
-		std::array<Motion, 2> motions;
+		// Playback trails the newest image by up to two source intervals, so the pair
+		// on screen can be two pairs behind the one the prefetch analyses. With two
+		// slots the prefetch then evicted the pair still being shown, and every present
+		// re-ran the whole analysis inline.
+		std::array<Motion, 3> motions;
 		size_t lastMotion = 0;
 		std::mutex mutex;
 		std::condition_variable wake;
@@ -470,6 +474,20 @@ namespace
 		Timeline timeline;
 		std::atomic<bool> ready{false}, failed{false}, stopped{false};
 		std::atomic<unsigned> inFlight{0};
+		std::array<id<MTLCommandBuffer>, 4> recent{};
+		size_t recentNext = 0;
+
+		// Presents still on the GPU, read from the buffers themselves: completion
+		// handlers run late on a saturated CPU (the interpreter) and would make the
+		// queue look full.
+		unsigned Pending() const
+		{
+			unsigned pending = 0;
+			for (id<MTLCommandBuffer> command : recent)
+				if (command && command.status < MTLCommandBufferStatusCompleted)
+					++pending;
+			return pending;
+		}
 		uint64_t generation = 0, meterSession = 0, tick = 0;
 		double target = 0.0, refresh = 1.0 / 60.0;
 		// What the display shows: the original image id, or the pair and step of a
@@ -630,7 +648,7 @@ namespace
 	{
 		if (state->failed.load())
 			return;
-		if (state->inFlight.load() >= 2)
+		if (state->Pending() >= 2)
 		{
 			HostTuning::Count(HostTuning::GetStats().fgBacklog);
 			return;
@@ -842,6 +860,8 @@ namespace
 			state->lastSlot = target;
 		}
 		state->inFlight.fetch_add(1);
+		state->recent[state->recentNext] = command;
+		state->recentNext = (state->recentNext + 1) % state->recent.size();
 		// Present as soon as the GPU is done, i.e. at the next vsync, which is the slot
 		// the picture was made for. Scheduling it further out with atTime: only kept
 		// more drawables queued: nextDrawable then waited ~11 ms and the output settled
