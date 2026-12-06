@@ -617,11 +617,6 @@ namespace
 			HostTuning::Count(HostTuning::GetStats().fgBacklog);
 			return;
 		}
-		if (CACurrentMediaTime() > target)
-		{
-			HostTuning::Count(HostTuning::GetStats().fgLate);
-			return;
-		}
 		auto drawable = [state->layer nextDrawable];
 		if (!drawable)
 		{
@@ -631,9 +626,9 @@ namespace
 		if (state->stopped.load() || state->failed.load() || PerfTelemetry::AppInBackground().load() ||
 			!(WindowSystem::GetWindowInfo().visible_outputs.load() & 1u))
 			return;
-		// Waiting for the drawable used up the slot: an original still makes the
-		// next refresh, a generated picture would not.
-		if (a != b && CACurrentMediaTime() > target - 0.25 * refresh)
+		// Waiting for the drawable used up the whole slot: show an original at the
+		// next refresh rather than a generated picture for a moment already past.
+		if (a != b && CACurrentMediaTime() > target)
 		{
 			a = position < 0.5 ? a : b;
 			b = a;
@@ -802,7 +797,7 @@ namespace
 			if (state->stopped.load())
 				break;
 			if (seen != 0 && state->tick > seen + 1)
-				HostTuning::GetStats().fgLate.fetch_add(state->tick - seen - 1, std::memory_order_relaxed);
+				HostTuning::GetStats().fgMissedTicks.fetch_add(state->tick - seen - 1, std::memory_order_relaxed);
 			seen = state->tick;
 			lock.unlock();
 			@autoreleasepool
