@@ -745,6 +745,10 @@ namespace
 			b = a;
 			position = 1.0;
 			HostTuning::Count(HostTuning::GetStats().fgLate);
+			// Already on screen: sending it again would count as a new frame.
+			std::lock_guard lock(state->mutex);
+			if (a->id == state->shownFirst && a->id == state->shownSecond)
+				return;
 		}
 
 		auto output = drawable.texture;
