@@ -711,10 +711,13 @@ namespace
 				a = b;
 				position = 1.0;
 			}
-			// Every display slot gets a present, a repeat included: a steady cadence
-			// keeps iOS from lowering the refresh rate under the frame generator.
+			// The display keeps showing the last picture: sending it again would only
+			// hold another drawable from the three the layer has.
 			if (a->id == state->shownFirst && b->id == state->shownSecond && std::abs(position - state->shownPosition) < 1e-3)
+			{
 				HostTuning::Count(HostTuning::GetStats().fgRepeated);
+				return;
+			}
 		}
 
 		if (state->inFlight.load() >= 2)
@@ -722,7 +725,10 @@ namespace
 			HostTuning::Count(HostTuning::GetStats().fgBacklog);
 			return;
 		}
+		const double waitStart = CACurrentMediaTime();
 		auto drawable = [state->layer nextDrawable];
+		HostTuning::Count(HostTuning::GetStats().fgDrawableWaitUs, uint64_t((CACurrentMediaTime() - waitStart) * 1e6));
+		HostTuning::Count(HostTuning::GetStats().fgDrawableCalls);
 		if (!drawable)
 		{
 			HostTuning::Count(HostTuning::GetStats().fgDrawableWaits);
@@ -800,6 +806,11 @@ namespace
 				state->failed.store(true);
 				HostTuning::Count(HostTuning::GetStats().fgFailures);
 			}
+			else if (interpolate && finished.GPUEndTime > finished.GPUStartTime)
+			{
+				HostTuning::Count(HostTuning::GetStats().fgGenerateUs, uint64_t((finished.GPUEndTime - finished.GPUStartTime) * 1e6));
+				HostTuning::Count(HostTuning::GetStats().fgGenerateCount);
+			}
 		}];
 		[drawable addPresentedHandler:^(id<MTLDrawable> shown) {
 			const double time = shown.presentedTime;
@@ -866,6 +877,11 @@ namespace
 			{
 				state->failed.store(true);
 				HostTuning::Count(HostTuning::GetStats().fgFailures);
+			}
+			else if (finished.GPUEndTime > finished.GPUStartTime)
+			{
+				HostTuning::Count(HostTuning::GetStats().fgAnalysisUs, uint64_t((finished.GPUEndTime - finished.GPUStartTime) * 1e6));
+				HostTuning::Count(HostTuning::GetStats().fgAnalysisCount);
 			}
 		}];
 		[command commit];
