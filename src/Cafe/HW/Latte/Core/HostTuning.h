@@ -58,6 +58,7 @@ namespace HostTuning
 		std::atomic<uint64_t> fgCaptureFull{0};
 		std::atomic<uint64_t> fgTicks{0};
 		std::atomic<uint64_t> fgMissedTicks{0};
+		std::atomic<uint64_t> fgRepeated{0};
 		// GamePad pacing
 		std::atomic<uint64_t> padSkippedFrames{0};
 		std::atomic<uint64_t> padSlowDrawables{0};
