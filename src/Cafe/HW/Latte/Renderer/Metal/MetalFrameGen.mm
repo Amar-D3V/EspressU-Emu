@@ -476,6 +476,7 @@ namespace
 		// generated picture, so the same picture is never sent twice.
 		uint64_t shownFirst = 0, shownSecond = 0, shownGeneration = 0;
 		double shownPosition = -1.0;
+		double lastSlot = 0.0;
 
 		void Submit(const std::shared_ptr<Image>& image)
 		{
@@ -627,22 +628,46 @@ namespace
 	// thread, and a captured reference would then point at freed memory.
 	void Present(std::shared_ptr<Presenter> state)
 	{
+		if (state->failed.load())
+			return;
+		if (state->inFlight.load() >= 2)
+		{
+			HostTuning::Count(HostTuning::GetStats().fgBacklog);
+			return;
+		}
+		// Take the drawable first and let it pace the presenter. The layer has three:
+		// one on screen, one queued, and the third comes free only at a refresh, so
+		// nextDrawable returns around a vsync (reports: ~7-9 ms of 8.3). Choosing the
+		// picture before that wait made it late by the time it could be drawn; chosen
+		// after it, it is meant for a slot that is still ahead.
+		const double waitStart = CACurrentMediaTime();
+		auto drawable = [state->layer nextDrawable];
+		HostTuning::Count(HostTuning::GetStats().fgDrawableWaitUs, uint64_t((CACurrentMediaTime() - waitStart) * 1e6));
+		HostTuning::Count(HostTuning::GetStats().fgDrawableCalls);
+		if (!drawable)
+		{
+			HostTuning::Count(HostTuning::GetStats().fgDrawableWaits);
+			return;
+		}
+		if (state->stopped.load() || state->failed.load() || PerfTelemetry::AppInBackground().load() ||
+			!(WindowSystem::GetWindowInfo().visible_outputs.load() & 1u))
+			return;
+
 		std::shared_ptr<Image> a, b;
 		double position = 1.0, target = 0.0, refresh = 0.0;
 		uint64_t generation = 0, epoch = 0;
 		unsigned steps = 0;
 		{
 			std::lock_guard lock(state->mutex);
-			if (state->failed.load())
-				return;
-			// The picture of this tick is shown one refresh after the tick's own slot.
-			// The layer has three drawables: one on screen and one queued for the next
-			// refresh, and the third comes free only as that next refresh begins, so a
-			// picture for the next slot would get its drawable just as the slot starts
-			// (reports showed nextDrawable waiting ~7 ms of the 8.3 ms). One refresh
-			// later the drawable is there in time and the GPU work fits easily.
-			target = state->target + (state->refresh < 1.0 / 85.0 ? state->refresh : 0.0);
 			refresh = state->refresh;
+			// The first display slot at least half a refresh from now (time for the GPU
+			// work), and never one that already has a picture.
+			const double now = CACurrentMediaTime();
+			target = state->target;
+			if (target < now + 0.5 * refresh)
+				target += std::ceil((now + 0.5 * refresh - target) / refresh) * refresh;
+			if (target < state->lastSlot + 0.5 * refresh)
+				target = state->lastSlot + refresh;
 			generation = state->generation;
 			epoch = state->meterSession;
 			if (state->shownGeneration != generation)
@@ -724,37 +749,6 @@ namespace
 				HostTuning::Count(HostTuning::GetStats().fgRepeated);
 				return;
 			}
-		}
-
-		if (state->inFlight.load() >= 2)
-		{
-			HostTuning::Count(HostTuning::GetStats().fgBacklog);
-			return;
-		}
-		const double waitStart = CACurrentMediaTime();
-		auto drawable = [state->layer nextDrawable];
-		HostTuning::Count(HostTuning::GetStats().fgDrawableWaitUs, uint64_t((CACurrentMediaTime() - waitStart) * 1e6));
-		HostTuning::Count(HostTuning::GetStats().fgDrawableCalls);
-		if (!drawable)
-		{
-			HostTuning::Count(HostTuning::GetStats().fgDrawableWaits);
-			return;
-		}
-		if (state->stopped.load() || state->failed.load() || PerfTelemetry::AppInBackground().load() ||
-			!(WindowSystem::GetWindowInfo().visible_outputs.load() & 1u))
-			return;
-		// Waiting for the drawable used up the whole slot: show an original at the
-		// next refresh rather than a generated picture for a moment already past.
-		if (a != b && CACurrentMediaTime() > target - 0.25 * refresh)
-		{
-			a = position < 0.5 ? a : b;
-			b = a;
-			position = 1.0;
-			HostTuning::Count(HostTuning::GetStats().fgLate);
-			// Already on screen: sending it again would count as a new frame.
-			std::lock_guard lock(state->mutex);
-			if (a->id == state->shownFirst && a->id == state->shownSecond)
-				return;
 		}
 
 		auto output = drawable.texture;
@@ -845,6 +839,7 @@ namespace
 			state->shownFirst = a->id;
 			state->shownSecond = b->id;
 			state->shownPosition = position;
+			state->lastSlot = target;
 		}
 		state->inFlight.fetch_add(1);
 		[command presentDrawable:drawable atTime:std::max(target, CACurrentMediaTime())];
