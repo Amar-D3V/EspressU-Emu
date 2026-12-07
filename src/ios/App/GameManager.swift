@@ -1294,7 +1294,7 @@ class GameManager: ObservableObject {
     var frameRateHUDText: String {
         if let frameGenDisplayRate {
             if let generated = frameGenDisplayRate.generated {
-                return String(format: "%.1f FPS (FG +%.1f)", frameGenDisplayRate.output, generated)
+                return String(format: "%.1f FPS (game %.1f + FG %.1f)", frameGenDisplayRate.output, frameGenDisplayRate.game, generated)
             }
             return String(format: "%.1f FPS", frameGenDisplayRate.output)
         }
@@ -1375,12 +1375,14 @@ class GameManager: ObservableObject {
 
 struct FrameGenDisplayRate: Equatable {
     var output: Double
+    var game: Double
     var generated: Double?
 
     static func read() -> Self? {
         let rates = cemu_bridge_get_framegen_display_rates()
         guard rates.output > 0 else { return nil }
         return Self(output: (rates.output * 10).rounded() / 10,
+                    game: (rates.game * 10).rounded() / 10,
                     generated: rates.show_breakdown ? (rates.generated * 10).rounded() / 10 : nil)
     }
 }
