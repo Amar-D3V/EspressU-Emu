@@ -1291,14 +1291,19 @@ class GameManager: ObservableObject {
         return frameRate
     }
 
+    /// The frame rate on screen; with frame generation this includes generated frames.
     var frameRateHUDText: String {
         if let frameGenDisplayRate {
-            if let generated = frameGenDisplayRate.generated {
-                return String(format: "%.1f FPS (game %.1f + FG %.1f)", frameGenDisplayRate.output, frameGenDisplayRate.game, generated)
-            }
-            return String(format: "%.1f FPS", frameGenDisplayRate.output)
+            return String(format: "%.0f FPS", frameGenDisplayRate.output)
         }
         return progress.hudText(wholeFramesPerSecond: frameRate)
+    }
+
+    /// The game's own frame rate, shown in a second bubble while frame generation
+    /// adds frames (and the breakdown is turned on).
+    var gameFrameRateHUDText: String? {
+        guard let frameGenDisplayRate, frameGenDisplayRate.generated != nil else { return nil }
+        return String(format: "%.0f FPS", frameGenDisplayRate.game)
     }
 
     private func startFrameRateMonitor() {
