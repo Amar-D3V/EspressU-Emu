@@ -175,25 +175,23 @@ void LatteFetchShader::CalculateFetchShaderVkHash()
 }
 
 #ifdef ENABLE_METAL
-void LatteFetchShader::CheckIfVerticesNeedManualFetchMtl(uint32* contextRegister)
+bool LatteFetchShader::NeedsManualFetchMtl(const uint32* contextRegister) const
 {
-	for (sint32 g = 0; g < bufferGroups.size(); g++)
+	// Fetch programs are cached independently of the vertex buffer registers, so this must be
+	// derived from the registers of the current draw (or compile snapshot) every time.
+	for (const auto& group : bufferGroups)
 	{
-	    LatteParsedFetchShaderBufferGroup_t& group = bufferGroups[g];
-		uint32 bufferIndex = group.attributeBufferIndex;
-		uint32 bufferBaseRegisterIndex = mmSQ_VTX_ATTRIBUTE_BLOCK_START + bufferIndex * 7;
-		uint32 bufferStride = (contextRegister[bufferBaseRegisterIndex + 2] >> 11) & 0xFFFF;
-
-  		if (bufferStride % 4 != 0)
-  		    mtlFetchVertexManually = true;
-
-  		for (sint32 f = 0; f < group.attribCount; f++)
-  		{
-  		    auto& attr = group.attrib[f];
-  		    if (attr.offset + GetMtlVertexFormatSize(attr.format) > bufferStride)
- 			    mtlFetchVertexManually = true;
-  		}
+		const uint32 bufferStride = (contextRegister[mmSQ_VTX_ATTRIBUTE_BLOCK_START + group.attributeBufferIndex * 7 + 2] >> 11) & 0xFFFF;
+		if (bufferStride % 4 != 0)
+			return true;
+		for (sint32 f = 0; f < group.attribCount; f++)
+		{
+			const auto& attr = group.attrib[f];
+			if (uint64(attr.offset) + GetMtlVertexFormatSize(attr.format) > bufferStride)
+				return true;
+		}
 	}
+	return false;
 }
 #endif
 
@@ -345,9 +343,6 @@ LatteFetchShader* LatteShaderRecompiler_createFetchShader(LatteFetchShader::Cach
 	{
 		LatteShader_calculateFSKey(newFetchShader);
 		newFetchShader->CalculateFetchShaderVkHash();
-#ifdef ENABLE_METAL
-		newFetchShader->CheckIfVerticesNeedManualFetchMtl(contextRegister);
-#endif
 		return newFetchShader;
 	}
 
@@ -399,9 +394,6 @@ LatteFetchShader* LatteShaderRecompiler_createFetchShader(LatteFetchShader::Cach
 	}
 	LatteShader_calculateFSKey(newFetchShader);
 	newFetchShader->CalculateFetchShaderVkHash();
-#ifdef ENABLE_METAL
-	newFetchShader->CheckIfVerticesNeedManualFetchMtl(contextRegister);
-#endif
 
 	LatteFetchShader* registeredFS = newFetchShader->RegisterInCache(fsHash);
 	if (registeredFS)

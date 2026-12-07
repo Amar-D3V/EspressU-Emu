@@ -421,7 +421,7 @@ void MetalPipelineCompiler::InitFromStateRender(const LatteFetchShader* fetchSha
 	desc->vertexBuffers()->object(MetalArgumentBuffer::BindingIndex)->setMutability(MTL::MutabilityImmutable);
 	desc->fragmentBuffers()->object(MetalArgumentBuffer::BindingIndex)->setMutability(MTL::MutabilityImmutable);
 
-    if (!fetchShader->mtlFetchVertexManually && !vertexShader->hasStreamoutBufferWrite)
+    if (!fetchShader->NeedsManualFetchMtl(lcr.GetRawView()) && !vertexShader->hasStreamoutBufferWrite)
     {
     	NS_STACK_SCOPED MTL::VertexDescriptor* vertexDescriptor = MTL::VertexDescriptor::alloc()->init();
     	for (auto& bufferGroup : fetchShader->bufferGroups)

@@ -2489,7 +2489,7 @@ void MetalRenderer::draw_execute(uint32 baseVertex, uint32 baseInstance, uint32 
         return;
 
     const bool usesVertexStreamout = !usesGeometryShader && vertexShader->hasStreamoutBufferWrite;
-    bool fetchVertexManually = usesGeometryShader || usesVertexStreamout || fetchShader->mtlFetchVertexManually;
+    bool fetchVertexManually = usesGeometryShader || usesVertexStreamout || fetchShader->NeedsManualFetchMtl(LatteGPUState.contextRegister);
 
     PrepareOcclusionQueryDraw();
 
@@ -4759,7 +4759,7 @@ bool MetalRenderer::BindStageResources(MTL::RenderCommandEncoder* renderCommandE
         const LatteFetchShader* fetchShader = LatteSHRC_GetActiveFetchShader();
         const bool fetchVertexManually =
         usesGeometryShader ||
-        (fetchShader && fetchShader->mtlFetchVertexManually) ||
+        (fetchShader && fetchShader->NeedsManualFetchMtl(LatteGPUState.contextRegister)) ||
         (shader->hasStreamoutBufferWrite && !usesGeometryShader);
         if (fetchVertexManually && fetchShader)
         {
