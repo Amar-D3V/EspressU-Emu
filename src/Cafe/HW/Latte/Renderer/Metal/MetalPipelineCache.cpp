@@ -886,8 +886,18 @@ static std::string GetBinaryArchiveKey(MTL::Device* device)
 	return fmt::format("{:016x}", h);
 }
 
+// Whether Metal can map this much now: reserve that much contiguous address space (nothing is committed) and give it back
+static bool CanReserveAddressSpace(uint64 bytes)
+{
+	vm_address_t addr = 0;
+	if (vm_allocate(mach_task_self(), &addr, (vm_size_t)bytes, VM_FLAGS_ANYWHERE) != KERN_SUCCESS)
+		return false;
+	vm_deallocate(mach_task_self(), addr, (vm_size_t)bytes);
+	return true;
+}
+
 // largest free hole in the address space below the highest mapped region, in bytes
-static uint64 GetLargestAddressSpaceHole()
+[[maybe_unused]] static uint64 GetLargestAddressSpaceHole()
 {
 	uint64 largest = 0;
 	vm_address_t addr = 0, prevEnd = 0;
@@ -915,10 +925,17 @@ void MetalPipelineCache::OpenBinaryArchives(uint64 cacheTitleId)
 	std::error_code ec;
 	const fs::path dir = ActiveSettings::GetCachePath("shaderCache/precompiled");
 	fs::create_directories(dir, ec);
+	for (fs::directory_iterator it(dir, ec), end; !ec && it != end; it.increment(ec))
+	{
+		if (it->path().filename().string().find("_mtlpso") == std::string::npos)
+			continue;
+		std::error_code rmEc;
+		fs::remove(it->path(), rmEc);
+	}
 	// A second title in the same process finds the address space fragmented by the first one and Metal
 	// throws bad_alloc inside newBinaryArchive, so archives are only used for the first title per process
 	static std::atomic<bool> s_archivesUsedInProcess{false};
-	if (!ARCHIVES_ENABLED || s_archivesUsedInProcess.exchange(true))
+	if (!ARCHIVES_ENABLED || (s_archivesUsedInProcess.exchange(true) && !CanReserveAddressSpace(1024ull << 20)))
 	{
 		m_archiveWriteEnabled = false;
 		m_archiveFilesLoaded = 0;
@@ -926,22 +943,20 @@ void MetalPipelineCache::OpenBinaryArchives(uint64 cacheTitleId)
 		cemuLog_log(LogType::Force, "Metal binary archive: not used for this launch (restart the app to use it again)");
 		return;
 	}
-	// Opening archives crashed the app on this title before (bad_alloc inside Metal). It stays off for this title:
-	// the system's own pipeline cache already makes later launches fast, and a crash on every second launch costs more.
+	// Marker of the old permanent per-title switch-off; a crash while opening now only skips the archives for one launch
 	const fs::path disabledPath = dir / fmt::format("{:016x}_mtlopen.disabled", cacheTitleId);
 	{
 		std::error_code dEc;
 		if (fs::exists(disabledPath, dEc))
 		{
-			m_archiveWriteEnabled = false;
-			m_archiveFilesLoaded = 0;
-			m_archiveBaseBytes = 0;
-			cemuLog_log(LogType::Force, "Metal binary archive: switched off for this title because opening it crashed the app before (delete the compiled shaders in Settings to try again)");
-			return;
+			// Left by older builds, which switched archives off for good after one crash. On iPhones, where iOS drops
+			// its own shader cache, that meant rebuilding every pipeline on every start.
+			fs::remove(disabledPath, dEc);
+			cemuLog_log(LogType::Force, "Metal binary archive: removed the old permanent switch-off for this title, trying again");
 		}
 	}
 	{
-		const uint64 hole = GetLargestAddressSpaceHole();
+		const uint64 hole = CanReserveAddressSpace(ARCHIVE_MIN_FREE_HOLE_BYTES) ? ARCHIVE_MIN_FREE_HOLE_BYTES : 0;
 		if (hole < ARCHIVE_MIN_FREE_HOLE_BYTES)
 		{
 			cemuLog_log(LogType::Force, "Metal binary archive: address space too fragmented (largest free hole {} MB, need {} MB), running without archives this time", hole / (1024 * 1024), ARCHIVE_MIN_FREE_HOLE_BYTES / (1024 * 1024));
@@ -1035,7 +1050,7 @@ void MetalPipelineCache::OpenBinaryArchives(uint64 cacheTitleId)
 			std::error_code sizeEc;
 			total += fs::file_size(f, sizeEc);
 		}
-		const uint64 hole = files.empty() ? 0 : GetLargestAddressSpaceHole();
+		const uint64 hole = (files.empty() || CanReserveAddressSpace(total * 2)) ? total * 2 : 0;
 		if (!files.empty() && hole < total * 2)
 		{
 			cemuLog_log(LogType::Force, "Metal binary archive: address space too fragmented (largest free hole {} MB, archives {} MB), running without them this time", hole / (1024 * 1024), total / (1024 * 1024));
@@ -1062,14 +1077,10 @@ void MetalPipelineCache::OpenBinaryArchives(uint64 cacheTitleId)
 			files.clear();
 			std::fill(used.begin(), used.end(), false);
 			fs::remove(markerPath, mEc);
-			{
-				std::ofstream disabled(disabledPath, std::ios::binary);
-				disabled << "1";
-			}
 			m_archiveWriteEnabled = false;
 			m_archiveFilesLoaded = 0;
 			m_archiveBaseBytes = 0;
-			cemuLog_log(LogType::Force, "Metal binary archive: switched off for this title from now on");
+			cemuLog_log(LogType::Force, "Metal binary archive: not used for this launch after that, the next launch builds a new one");
 			return;
 		}
 		else if (!files.empty())
@@ -1093,9 +1104,13 @@ void MetalPipelineCache::OpenBinaryArchives(uint64 cacheTitleId)
 #endif
 		if (skip)
 		{
-			cemuLog_log(LogType::Force, "Metal binary archive {} skipped (size {} MB, not safe to open), deleting it", _pathToUtf8(file.filename()), size / (1024 * 1024));
-			std::error_code rmEc;
-			fs::remove(file, rmEc);
+			const bool broken = sizeEc || size == 0 || size > ARCHIVE_MAX_BYTES;
+			cemuLog_log(LogType::Force, "Metal binary archive {} skipped (size {} MB, {})", _pathToUtf8(file.filename()), size / (1024 * 1024), broken ? "broken, deleting it" : "too little free memory right now, kept for next time");
+			if (broken)
+			{
+				std::error_code rmEc;
+				fs::remove(file, rmEc);
+			}
 			continue;
 		}
 		NS_STACK_SCOPED MTL::BinaryArchiveDescriptor* desc = MTL::BinaryArchiveDescriptor::alloc()->init();
@@ -1164,7 +1179,7 @@ bool MetalPipelineCache::FlushBinaryArchive(uint32 timeoutMs)
 
 void MetalPipelineCache::CloseBinaryArchives()
 {
-	FlushBinaryArchive(3000);
+	// No final save: it rewrote the whole archive and held up closing the game for seconds. Unsaved pipelines are added next time.
 	if (m_archiveThread)
 	{
 		s_archiveAbandon.store(true);
