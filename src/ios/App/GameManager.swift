@@ -1037,9 +1037,7 @@ class GameManager: ObservableObject {
             PerGameSettingsStore.shared.applyFullSpeedRenders(for: game.settingsKey)
             cemu_bridge_set_async_shader_compile(
                 PerGameSettingsStore.shared.effectivePreCompileShaders(for: game.settingsKey))
-            cemu_bridge_set_low_power_mode(PerGameSettingsStore.shared.effectiveOneCoreMode(for: game.settingsKey))
             MotionSettings.applyToBridge()
-            cemu_bridge_set_cpu_core_mode(PerGameSettingsStore.shared.effectiveCoreMode(for: game.settingsKey).bridgeValue)
             cemu_bridge_set_cpu_auto_demoted(AutoCoreHistory.isDemotedAtLaunch(gameID: game.settingsKey))
             cemu_bridge_set_vsync_enabled(
                 UserDefaults.standard.object(forKey: "espressu.render.vsync") as? Bool ?? true)
@@ -1442,11 +1440,9 @@ final class TitleSwitchSettings {
     static func apply(titleId: UInt64) {
         let id = GameMetadata.settingsKey(forTitleId: cemu_bridge_derive_base_title_id(titleId))
         cemu_bridge_set_cpu_auto_demoted(AutoCoreHistory.isDemoted(gameID: id))
-        cemu_bridge_set_cpu_core_mode(PerGameSettingsStore.shared.effectiveCoreMode(for: id).bridgeValue)
         cemu_bridge_set_favour_accuracy(PerGameSettingsStore.shared.effectiveFavourAccuracy(for: id))
         cemu_bridge_set_favour_performance(PerGameSettingsStore.shared.effectiveFavourPerformance(for: id))
         PerGameSettingsStore.shared.applyFullSpeedRenders(for: id)
-        cemu_bridge_set_low_power_mode(PerGameSettingsStore.shared.effectiveOneCoreMode(for: id))
         cemu_bridge_set_async_shader_compile(PerGameSettingsStore.shared.effectivePreCompileShaders(for: id))
         cemu_bridge_set_overlay_position(Int32(PerGameSettingsStore.shared.effectiveOverlayPosition(for: id).rawValue))
         let filters = PerGameSettingsStore.shared.filtersToPush(for: id)
