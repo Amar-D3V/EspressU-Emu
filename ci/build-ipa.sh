@@ -1,4 +1,9 @@
 #!/bin/bash
+# Copyright (c) 2026 EspressU (https://espressu.dev). EspressU Licence: non-commercial use only.
+# Anything that contains or is derived from this file must be fully open source, keep this file
+# under the EspressU Licence, keep this notice in every copy, and credit EspressU (https://espressu.dev).
+# Full text: LICENSES/EspressU-Licence.txt. Not covered by MPL-2.0.
+
 # Builds an unsigned EspressU IPA without any local paths and scans it for leaks.
 # Used by the GitHub Actions workflows; also works locally on macOS.
 #
