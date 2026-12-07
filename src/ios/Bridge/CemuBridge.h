@@ -67,7 +67,8 @@ double cemu_bridge_get_fps(void);
 
 typedef struct {
     double output;
-    double generated;
+    double generated;   // shown per second beyond the game's own frames
+    double game;        // frames per second the game delivered
     bool show_breakdown;
 } CemuBridgeDisplayRates;
 

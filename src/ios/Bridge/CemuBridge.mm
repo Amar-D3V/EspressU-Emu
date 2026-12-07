@@ -3543,7 +3543,7 @@ double cemu_bridge_get_fps(void) {
 
 CemuBridgeDisplayRates cemu_bridge_get_framegen_display_rates(void) {
     const auto rates = LatteOverlay_GetFrameGenDisplayRates();
-    return {rates.output, rates.generated, rates.showBreakdown};
+    return {rates.output, rates.generated, rates.game, rates.showBreakdown};
 }
 
 void cemu_bridge_get_progress(CemuBridgeProgress* out) {
