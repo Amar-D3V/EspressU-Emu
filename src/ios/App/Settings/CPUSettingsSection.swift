@@ -4,8 +4,6 @@ struct CPUSettingsSection: View {
     @AppStorage("espressu.cpu.recompiler") private var recompilerEnabled = true
     @AppStorage("espressu.cpu.favourAccuracy") private var favourAccuracy = false
     @AppStorage(FavourPerformance.storageKey) private var favourPerformance = FavourPerformance.defaultValue
-    @AppStorage(OneCoreMode.storageKey) private var oneCoreMode = OneCoreMode.defaultValue
-    @AppStorage(CoreMode.storageKey) private var coreModeRaw = CoreMode.current.rawValue
     @AppStorage(ThermalMonitor.autoThrottleKey) private var autoReduceWhenHot = ThermalMonitor.autoThrottleDefault
     @AppStorage(ThermalSettings.thresholdKey) private var coolDownThresholdRaw = ThermalSettings.defaultThreshold.rawValue
     @ObservedObject private var thermal = ThermalMonitor.shared
@@ -65,48 +63,6 @@ struct CPUSettingsSection: View {
                 .onValueChange(of: favourPerformance) { newValue in
                     cemu_bridge_set_favour_performance(newValue)
                     if newValue { favourAccuracy = false }
-                }
-
-                Toggle(isOn: $oneCoreMode) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("One-core mode")
-                            .font(.subheadline.weight(.semibold))
-                        Text(loc(oneCoreMode
-                             ? loc("One CPU core, whatever CPU cores is set to below.")
-                             : loc("Follows the CPU cores setting below.")))
-                            .font(.system(size: 12))
-                            .foregroundColor(EspressUTheme.secondaryText)
-                    }
-                }
-                .tint(EspressUTheme.accentText)
-                .onValueChange(of: oneCoreMode) { newValue in
-                    cemu_bridge_set_low_power_mode(newValue)
-                }
-
-                VStack(alignment: .leading, spacing: 6) {
-                    HStack {
-                        Text("CPU cores")
-                            .font(.subheadline.weight(.semibold))
-                        Spacer()
-                        Picker("CPU cores", selection: $coreModeRaw) {
-                            ForEach(CoreMode.allCases) { mode in
-                                Text(loc(mode.title)).tag(mode.rawValue)
-                            }
-                        }
-                        .pickerStyle(.menu)
-                        .labelsHidden()
-                        .tint(EspressUTheme.accentText)
-                        .disabled(!DeviceCapabilities.current.multicoreViable)
-                    }
-                    Text(loc(DeviceCapabilities.current.multicoreViable
-                         ? (CoreMode(rawValue: coreModeRaw) ?? CoreMode.defaultValue).summary
-                         : DeviceCapabilities.oneCoreOnlyText))
-                        .font(.system(size: 12))
-                        .foregroundColor(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .onValueChange(of: coreModeRaw) { newValue in
-                    cemu_bridge_set_cpu_core_mode((CoreMode(rawValue: newValue) ?? CoreMode.defaultValue).bridgeValue)
                 }
             }
 

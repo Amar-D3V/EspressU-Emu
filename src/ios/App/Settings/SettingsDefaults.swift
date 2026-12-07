@@ -17,6 +17,7 @@ enum SettingsDefaults {
         "espressu.theme.selectedId",
         "espressu.cpu.autoDemoted",
         "espressu.cpu.autoMultiPending",
+        "espressu.cpu.autoMultiStrikes",
         "espressu.timebase.clearedAccidentalChoice",
     ]
 
@@ -77,9 +78,7 @@ enum SettingsDefaults {
         cemu_bridge_set_favour_accuracy(false)
         cemu_bridge_set_favour_performance(FavourPerformance.defaultValue)
         cemu_bridge_set_full_speed_renders(FullSpeedRenders.defaultValue, Int32(FullSpeedRenders.defaultShaderMode.rawValue))
-        cemu_bridge_set_low_power_mode(OneCoreMode.defaultValue)
         MotionSettings.applyToBridge()
-        cemu_bridge_set_cpu_core_mode(CoreMode.defaultValue.bridgeValue)
         cemu_bridge_set_async_shader_compile(true)
         cemu_bridge_set_vsync_enabled(true)
         cemu_bridge_set_stretch_to_fill(FrameStretch.defaultValue)
