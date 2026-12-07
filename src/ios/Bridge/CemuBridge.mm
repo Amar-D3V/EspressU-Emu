@@ -830,11 +830,6 @@ namespace {
     std::atomic<bool> g_favourPerformance{false};
     std::atomic<bool> g_fullSpeedRenders{false};
     std::atomic<int> g_fullSpeedShaderMode{0};
-    std::atomic<bool> g_lowPowerMode{false};
-    constexpr int kCoreModeAuto   = 0;
-    constexpr int kCoreModeSingle = 1;
-    constexpr int kCoreModeMulti  = 2;
-    std::atomic<int> g_coreModeSetting{kCoreModeAuto};
     std::atomic<bool> g_autoDemoted{false};
     std::atomic<int> g_coresRunning{1};
     std::atomic<bool> g_autoPickedMulti{false};
@@ -1029,115 +1024,76 @@ namespace {
         }
     }
 
-    bool ios_auto_multicore_viable(const IosDeviceFacts& device, int thermalState)
-    {
-        return device.perfCores >= 4
-            && DeviceCaps::Get().tier() >= DeviceCaps::Tier::High
-            && thermalState == 0;
-    }
-
     struct CoreDecision
     {
         bool singleCore = true;
-        bool autoPickedMulti = false;
         std::string reason;
     };
 
-    // interpreter: no JIT will run. Then the PowerPC cores are the bottleneck and Auto spreads them over host threads
-    // even on devices with only two performance cores.
+    // The core count is not a user choice: this picks it for every launch.
+    //
+    // A Wii U game runs on three PowerPC cores. With one host thread all three take turns on it, so the game's
+    // main core only ever gets part of one host core. With three host threads the main core gets a whole
+    // performance core and the two helper cores (audio, physics, streaming) run beside it, on the second
+    // performance core or on efficiency cores. That is why three wins whenever the device has at least four
+    // cores in total:
+    //  - Without JIT the interpreter is the limit by far: one core is never the better choice (A16 iPad, BotW:
+    //    10-13 fps on one core, 17-22 fps on three).
+    //  - With JIT the same holds on devices with two performance cores: on one core the single host thread sat
+    //    at 96% busy while the game ran at 76% speed (A16 iPad, BotW), so the emulated CPU itself was the limit.
+    //    The iPhone 15 Pro (2 performance + 4 efficiency) was already run on three cores by hand for BotW.
+    //    The helper cores need far less time than the main core, so efficiency cores are enough for them.
+    // One core stays only where three cannot work or would be worse: too few cores or too little memory,
+    // Favour accuracy, a game whose profile needs one core, a game that hung on three before, or a device that
+    // is already at critical heat when the game starts.
     CoreDecision ios_decide_core_count(uint64_t titleId, bool interpreter)
     {
         const IosDeviceFacts& device = ios_device_facts();
-        const int setting = g_coreModeSetting.load();
         const int thermal = ios_thermal_state();
-        char deviceText[96];
-        snprintf(deviceText, sizeof(deviceText), "%llu performance core(s), tier %s, thermal %s",
-            (unsigned long long)device.perfCores, DeviceCaps::TierName(DeviceCaps::Get().tier()), ios_thermal_name(thermal));
+        const uint64_t hostCores = device.totalCores ? device.totalCores : device.perfCores + device.effCores;
+        char deviceText[128];
+        snprintf(deviceText, sizeof(deviceText), "%llu performance + %llu efficiency cores, tier %s, thermal %s, %s",
+            (unsigned long long)device.perfCores, (unsigned long long)device.effCores,
+            DeviceCaps::TierName(DeviceCaps::Get().tier()), ios_thermal_name(thermal), interpreter ? "no JIT" : "JIT");
         CoreDecision d;
+        auto one = [&](const std::string& why) {
+            d.singleCore = true;
+            d.reason = "one core: " + why + " (" + deviceText + ")";
+            return d;
+        };
+        auto three = [&](const std::string& why) {
+            d.singleCore = false;
+            d.reason = "three cores: " + why + " (" + deviceText + ")";
+            return d;
+        };
 
         if (g_favourAccuracy.load())
-        {
-            d.reason = "one core because Favour accuracy is on";
-            return d;
-        }
-        if (g_lowPowerMode.load())
-        {
-            d.reason = "one core because One-core mode is on";
-            return d;
-        }
-        if (setting == kCoreModeSingle)
-        {
-            d.reason = "one core, chosen in Settings";
-            return d;
-        }
+            return one("Favour accuracy is on");
+        if (hostCores < 4)
+            return one("fewer than four CPU cores, three emulated cores would fight over them");
         if (!DeviceCaps::GetBudgets().multicoreViable)
-        {
-            d.reason = std::string(setting == kCoreModeMulti ? "one core: three were chosen in Settings, but this device has too little memory or too few cores to run three at once"
-                                                              : "one core: this device has too little memory or too few cores to run three at once")
-                + " (" + deviceText + ")";
-            return d;
-        }
-        if (setting == kCoreModeMulti)
-        {
-            d.singleCore = false;
-            d.reason = std::string("three cores, chosen in Settings (experimental; ") + deviceText + ")";
-            if (device.perfCores < 3)
-                d.reason += ". This device has fewer than three performance cores, so expect it to run slower than one core";
-            return d;
-        }
+            return one("too little memory to run three cores at once");
 
-        if (g_autoDemoted.load())
-        {
-            d.reason = "Auto picked one core: a three-core run of this title crashed or hung before";
-            return d;
-        }
-        if (thermal >= 2)
-        {
-            d.reason = std::string("Auto picked one core: the device is already hot (") + deviceText + ")";
-            return d;
-        }
-        if (interpreter && device.perfCores >= 2)
-        {
-            // Without JIT one host thread running all three emulated cores is the limit (BotW: 100% busy). Each core on
-            // its own thread lets the game's main core use a whole performance core; the others share the rest.
-            d.singleCore = false;
-            d.autoPickedMulti = true;
-            d.reason = std::string("Auto picked three cores: without JIT the interpreter needs more than one host core (") + deviceText + ")";
-            return d;
-        }
-        if (device.perfCores < 3)
-        {
-            d.reason = std::string("Auto picked one core: too few performance cores (") + deviceText + ")";
-            return d;
-        }
-        std::optional<CPUMode> profileMode;
         if (titleId != 0)
         {
             GameProfile probe;
             if (probe.Load(titleId))
-                profileMode = probe.GetCPUMode();
+            {
+                const auto mode = probe.GetCPUMode();
+                if (mode && (*mode == CPUMode::SinglecoreInterpreter || *mode == CPUMode::SinglecoreRecompiler))
+                    return one("this game's profile needs a single core to run correctly");
+            }
         }
-        if (profileMode && (*profileMode == CPUMode::SinglecoreInterpreter || *profileMode == CPUMode::SinglecoreRecompiler))
-        {
-            d.reason = std::string("Auto picked one core: this title's game profile asks for single-core (") + deviceText + ")";
-            return d;
-        }
-        if (profileMode && *profileMode == CPUMode::MulticoreRecompiler)
-        {
-            d.singleCore = false;
-            d.autoPickedMulti = true;
-            d.reason = std::string("Auto picked three cores: this title's game profile asks for multi-core (") + deviceText + ")";
-            return d;
-        }
-        if (ios_auto_multicore_viable(device, thermal))
-        {
-            d.singleCore = false;
-            d.autoPickedMulti = true;
-            d.reason = std::string("Auto picked three cores: this device has the performance cores, memory and thermal room (") + deviceText + ")";
-            return d;
-        }
-        d.reason = std::string("Auto picked one core: this device does not meet the cores, memory tier and thermal state needed for three (") + deviceText + ")";
-        return d;
+        if (g_autoDemoted.load())
+            return one("this game hung or crashed on three cores before");
+        if (thermal >= 3)
+            return one("the device is at critical heat, one core keeps it from throttling harder");
+
+        if (interpreter)
+            return three("without JIT the interpreter is the limit, each emulated core gets its own host core");
+        if (device.perfCores >= 3)
+            return three("enough performance cores for all three emulated cores");
+        return three("the main core gets a performance core to itself, the two helper cores share the rest");
     }
 }
 
@@ -1157,7 +1113,7 @@ void ios_apply_cpu_mode(bool announce = false)
     if (announce)
         cemuLog_log(LogType::Force, "CPU cores: {}", cores.reason);
     g_coresRunning.store(singleCore ? 1 : 3);
-    g_autoPickedMulti.store(cores.autoPickedMulti);
+    g_autoPickedMulti.store(!singleCore);
 
     if (interpreter)
     {
@@ -3093,16 +3049,6 @@ void cemu_bridge_set_thermal_throttle_micros(uint32_t micros) {
     coreinit::OSSetThermalThrottleMicros(micros);
 }
 
-void cemu_bridge_set_multicore_enabled(bool enabled) {
-    g_coreModeSetting.store(enabled ? kCoreModeMulti : kCoreModeSingle);
-}
-
-void cemu_bridge_set_cpu_core_mode(int mode) {
-    g_coreModeSetting.store(mode == 1 ? kCoreModeSingle : (mode == 2 ? kCoreModeMulti : kCoreModeAuto));
-    if (g_initialized.load())
-        ios_apply_cpu_mode();
-}
-
 void cemu_bridge_set_cpu_auto_demoted(bool demoted) {
     g_autoDemoted.store(demoted);
 }
@@ -3139,16 +3085,6 @@ const char* cemu_bridge_device_summary(void) {
         return std::string(buf);
     }();
     return summary.c_str();
-}
-
-void cemu_bridge_set_low_power_mode(bool enabled) {
-    g_lowPowerMode.store(enabled);
-    if (g_initialized.load())
-        ios_apply_cpu_mode();
-}
-
-bool cemu_bridge_low_power_mode(void) {
-    return g_lowPowerMode.load();
 }
 
 bool cemu_bridge_has_txm(void) {
