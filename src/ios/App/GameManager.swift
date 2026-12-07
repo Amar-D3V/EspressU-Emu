@@ -164,6 +164,8 @@ enum LibraryMetadataCache {
 @MainActor
 class GameManager: ObservableObject {
     @Published private(set) var isQuitting = false
+    /// A game the player tapped while the last one was still closing; it starts as soon as closing is done
+    private var launchAfterQuit: (() -> Void)?
     @Published var games: [GameMetadata] = [] {
         didSet {
             DuplicateInstalls.shared.update(games)
@@ -1243,7 +1245,21 @@ class GameManager: ObservableObject {
                 self.currentGame = nil
                 ActiveGameSettings.end()
                 self.isQuitting = false
+                if let launch = self.launchAfterQuit {
+                    self.launchAfterQuit = nil
+                    launch()
+                }
             }
+        }
+    }
+
+    /// Runs `launch` once the game that is closing has fully stopped (right away when nothing is closing).
+    /// Only the latest tap counts.
+    func whenQuitDone(_ launch: @escaping () -> Void) {
+        if isQuitting {
+            launchAfterQuit = launch
+        } else {
+            launch()
         }
     }
 

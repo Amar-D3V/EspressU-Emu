@@ -750,6 +750,11 @@ struct GameBrowserView: View {
     }
 
     private func playGame(_ game: GameMetadata) {
+        // The last game may still be closing in the background; start this one as soon as that is done
+        if gameManager.isQuitting {
+            gameManager.whenQuitDone { playGame(game) }
+            return
+        }
         guard gameManager.emulationState == .idle else { return }
         if game.isExternal {
             Task {
