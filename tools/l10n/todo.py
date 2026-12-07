@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 EspressU (https://espressu.dev). EspressU Licence: non-commercial use only.
+# Anything that contains or is derived from this file must be fully open source, keep this file
+# under the EspressU Licence, keep this notice in every copy, and credit EspressU (https://espressu.dev).
+# Full text: LICENSES/EspressU-Licence.txt. Not covered by MPL-2.0.
+
 """List the English texts that still need a translation for a language.
 
 Usage: python3 tools/l10n/todo.py <lang> [start] [count]
