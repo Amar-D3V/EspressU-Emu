@@ -316,6 +316,7 @@ namespace
 		std::mutex mutex;
 		uint64_t session = 0;
 		std::deque<std::pair<double, bool>> presentations;
+		std::deque<double> sources;
 
 		uint64_t Reset()
 		{
@@ -349,9 +350,28 @@ namespace
 			const double span = presentations.back().first - presentations.front().first;
 			if (span < 0.1)
 				return {};
-			const size_t generated = std::count_if(std::next(presentations.begin()), presentations.end(),
-				[](const auto& entry) { return entry.second; });
-			return {double(presentations.size() - 1) / span, double(generated) / span};
+			// What frame generation adds is what the screen shows beyond what the game
+			// delivers. Counting the presents that were interpolated instead says "all
+			// of them" whenever the game rate does not divide the display rate (27 fps
+			// on 60 Hz): no slot then lands exactly on a game frame, though every game
+			// frame still reaches the screen inside the blends.
+			while (!sources.empty() && now - sources.front() > 1.0)
+				sources.pop_front();
+			const double output = double(presentations.size() - 1) / span;
+			double game = 0.0;
+			if (sources.size() >= 2 && sources.back() - sources.front() >= 0.1)
+				game = double(sources.size() - 1) / (sources.back() - sources.front());
+			game = std::min(game, output);
+			return {output, std::max(0.0, output - game), game};
+		}
+
+		// A game frame handed to the frame generator.
+		void Source(double time)
+		{
+			std::lock_guard lock(mutex);
+			while (!sources.empty() && time - sources.front() > 1.0)
+				sources.pop_front();
+			sources.push_back(time);
 		}
 	};
 
@@ -1077,6 +1097,7 @@ void MetalFrameGen::SubmitCapture(MTL::CommandBuffer* commandBuffer)
 	image->time = CACurrentMediaTime();
 	image->producer = (__bridge id<MTLCommandBuffer>)(void*)commandBuffer;
 	image->measured = false;
+	meter().Source(image->time);
 	state.presenter->Submit(image);
 }
 

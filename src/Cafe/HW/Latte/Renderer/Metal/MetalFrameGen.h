@@ -30,7 +30,8 @@ public:
 	struct Rates
 	{
 		double output = 0.0;
-		double generated = 0.0;
+		double generated = 0.0; // shown per second beyond the game's own frames
+		double game = 0.0;      // frames per second the game delivered
 	};
 	static Rates DisplayRates();
 
