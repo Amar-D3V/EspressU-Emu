@@ -1575,16 +1575,6 @@
         }
       }
     },
-    "%@ files, %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ files, %2$@"
-          }
-        }
-      }
-    },
     "%@ files, %@ written" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3503,26 +3493,6 @@
         }
       }
     },
-    "%@, %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@, %2$@"
-          }
-        }
-      }
-    },
-    "%@. %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@. %2$@"
-          }
-        }
-      }
-    },
     "%@. Your choices are kept." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3594,9 +3564,7 @@
         }
       }
     },
-    "%@…" : {},
     "%@/10" : {},
-    "%@%%" : {},
     "1 game's own options" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4587,292 +4555,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A B X Y 按鍵"
-          }
-        }
-      }
-    },
-    "A profile keeps the saves of a game apart. It is stored on this device only." : {},
-    "Async texture loading" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Texturen asynchron laden"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Carga asíncrona de texturas"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chargement asynchrone des textures"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Caricamento asincrono delle texture"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "テクスチャの非同期読み込み"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "텍스처 비동기 로딩"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Texturen asynchroon laden"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Carregamento assíncrono de texturas"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Асинхронная загрузка текстур"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "异步加载纹理"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "非同步載入紋理"
-          }
-        }
-      }
-    },
-    "Checks for new community packs every time EspressU opens and installs them in the background." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prüft bei jedem Start von EspressU auf neue Community-Packs und installiert sie im Hintergrund."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Busca nuevos packs de la comunidad cada vez que se abre EspressU y los instala en segundo plano."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Recherche de nouveaux packs communautaires à chaque ouverture d'EspressU et les installe en arrière-plan."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cerca nuovi pack della community a ogni apertura di EspressU e li installa in background."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "EspressUを開くたびに新しいコミュニティパックを確認し、バックグラウンドでインストールします。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "EspressU를 열 때마다 새 커뮤니티 팩을 확인하고 백그라운드에서 설치합니다."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Controleert elke keer dat EspressU opent op nieuwe communitypacks en installeert ze op de achtergrond."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Procura novos packs da comunidade sempre que o EspressU é aberto e os instala em segundo plano."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Проверяет новые пакеты сообщества при каждом запуске EspressU и устанавливает их в фоновом режиме."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "每次打开 EspressU 时检查新的社区包,并在后台安装。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "每次開啟 EspressU 時檢查新的社群包,並在背景安裝。"
-          }
-        }
-      }
-    },
-    "Converts textures in the background instead of pausing the game. New textures can show a plain colour for a moment." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wandelt Texturen im Hintergrund um, statt das Spiel anzuhalten. Neue Texturen können kurz einfarbig aussehen."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Convierte las texturas en segundo plano en lugar de pausar el juego. Las texturas nuevas pueden verse de un color liso por un momento."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Convertit les textures en arrière-plan au lieu de mettre le jeu en pause. Les nouvelles textures peuvent apparaître unies un court instant."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Converte le texture in background invece di mettere in pausa il gioco. Le nuove texture possono apparire a tinta unita per un momento."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ゲームを一時停止せず、バックグラウンドでテクスチャを変換します。新しいテクスチャは一瞬だけ単色で表示されることがあります。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "게임을 멈추는 대신 백그라운드에서 텍스처를 변환합니다. 새 텍스처는 잠깐 단색으로 보일 수 있습니다."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zet texturen op de achtergrond om in plaats van het spel te pauzeren. Nieuwe texturen kunnen even effen van kleur zijn."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Converte as texturas em segundo plano em vez de pausar o jogo. Texturas novas podem aparecer em cor lisa por um instante."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Преобразует текстуры в фоне, не останавливая игру. Новые текстуры могут ненадолго отображаться однотонными."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在后台转换纹理,而不是暂停游戏。新纹理可能会短暂显示为纯色。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在背景轉換紋理,而不是暫停遊戲。新紋理可能會短暫顯示為純色。"
-          }
-        }
-      }
-    },
-    "Good to know" : {},
-    "Update automatically" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Automatisch aktualisieren"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Actualizar automáticamente"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mettre à jour automatiquement"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aggiorna automaticamente"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "自動的にアップデート"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "자동 업데이트"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Automatisch bijwerken"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Atualizar automaticamente"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Обновлять автоматически"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "自动更新"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "自動更新"
           }
         }
       }
@@ -5871,6 +5553,7 @@
         }
       }
     },
+    "A profile keeps the saves of a game apart. It is stored on this device only." : {},
     "A quicker way to blend on Metal. Applies to the next game." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6297,7 +5980,6 @@
         }
       }
     },
-    "A small readout over the game showing whether your button presses are reaching the game, and why not if they aren't." : {},
     "A to Z" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -10270,6 +9952,77 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "離開遊戲前會先詢問。"
+          }
+        }
+      }
+    },
+    "Async texture loading" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texturen asynchron laden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carga asíncrona de texturas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chargement asynchrone des textures"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caricamento asincrono delle texture"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "テクスチャの非同期読み込み"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "텍스처 비동기 로딩"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texturen asynchroon laden"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregamento assíncrono de texturas"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Асинхронная загрузка текстур"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "异步加载纹理"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "非同步載入紋理"
           }
         }
       }
@@ -14605,6 +14358,77 @@
         }
       }
     },
+    "Checks for new community packs every time EspressU opens and installs them in the background." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüft bei jedem Start von EspressU auf neue Community-Packs und installiert sie im Hintergrund."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Busca nuevos packs de la comunidad cada vez que se abre EspressU y los instala en segundo plano."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherche de nouveaux packs communautaires à chaque ouverture d'EspressU et les installe en arrière-plan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerca nuovi pack della community a ogni apertura di EspressU e li installa in background."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressUを開くたびに新しいコミュニティパックを確認し、バックグラウンドでインストールします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU를 열 때마다 새 커뮤니티 팩을 확인하고 백그라운드에서 설치합니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controleert elke keer dat EspressU opent op nieuwe communitypacks en installeert ze op de achtergrond."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Procura novos packs da comunidade sempre que o EspressU é aberto e os instala em segundo plano."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверяет новые пакеты сообщества при каждом запуске EspressU и устанавливает их в фоновом режиме."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每次打开 EspressU 时检查新的社区包,并在后台安装。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每次開啟 EspressU 時檢查新的社群包,並在背景安裝。"
+          }
+        }
+      }
+    },
     "China" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -18506,6 +18330,77 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "操控"
+          }
+        }
+      }
+    },
+    "Converts textures in the background instead of pausing the game. New textures can show a plain colour for a moment." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wandelt Texturen im Hintergrund um, statt das Spiel anzuhalten. Neue Texturen können kurz einfarbig aussehen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Convierte las texturas en segundo plano en lugar de pausar el juego. Las texturas nuevas pueden verse de un color liso por un momento."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Convertit les textures en arrière-plan au lieu de mettre le jeu en pause. Les nouvelles textures peuvent apparaître unies un court instant."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Converte le texture in background invece di mettere in pausa il gioco. Le nuove texture possono apparire a tinta unita per un momento."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ゲームを一時停止せず、バックグラウンドでテクスチャを変換します。新しいテクスチャは一瞬だけ単色で表示されることがあります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "게임을 멈추는 대신 백그라운드에서 텍스처를 변환합니다. 새 텍스처는 잠깐 단색으로 보일 수 있습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zet texturen op de achtergrond om in plaats van het spel te pauzeren. Nieuwe texturen kunnen even effen van kleur zijn."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Converte as texturas em segundo plano em vez de pausar o jogo. Texturas novas podem aparecer em cor lisa por um instante."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Преобразует текстуры в фоне, не останавливая игру. Новые текстуры могут ненадолго отображаться однотонными."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在后台转换纹理,而不是暂停游戏。新纹理可能会短暂显示为纯色。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在背景轉換紋理,而不是暫停遊戲。新紋理可能會短暫顯示為純色。"
           }
         }
       }
@@ -36545,6 +36440,7 @@
         }
       }
     },
+    "Good to know" : {},
     "Graphics" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -45346,6 +45242,77 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "連結遊戲檔案…"
+          }
+        }
+      }
+    },
+    "Link in place" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Am Ort verknüpfen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enlazar en su sitio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lier sur place"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collega sul posto"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "その場でリンク"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "제자리에서 링크"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ter plaatse koppelen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vincular no local"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подключить на месте"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "原地链接"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "原地連結"
           }
         }
       }
@@ -76520,7 +76487,6 @@
         }
       }
     },
-    "Show controls diagnostic" : {},
     "Show CPU usage" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -76876,7 +76842,6 @@
         }
       }
     },
-    "Show launch log" : {},
     "Show RAM usage" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -91718,6 +91683,77 @@
         }
       }
     },
+    "Update automatically" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch aktualisieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actualizar automáticamente"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mettre à jour automatiquement"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiorna automaticamente"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動的にアップデート"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자동 업데이트"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch bijwerken"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atualizar automaticamente"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обновлять автоматически"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自动更新"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動更新"
+          }
+        }
+      }
+    },
     "Update available: %@. Your choices are kept." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -91856,6 +91892,77 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "更新社群包"
+          }
+        }
+      }
+    },
+    "Update or DLC" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update oder DLC"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actualización o DLC"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mise à jour ou DLC"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiornamento o DLC"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アップデートまたはDLC"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "업데이트 또는 DLC"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update of DLC"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atualização ou DLC"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обновление или DLC"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更新或 DLC"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更新或 DLC"
           }
         }
       }
@@ -95907,7 +96014,6 @@
         }
       }
     },
-    "You can also drop updates and DLC into Files › EspressU › Updates & DLC." : {},
     "You can browse packs, but change them only after you close it." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -97044,144 +97150,695 @@
         }
       }
     },
-    "Link in place" : {
+    "Play your own decrypted games and homebrew on your %@." : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play your own decrypted games and homebrew on your %@."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Am Ort verknüpfen"
+            "value" : "Spiel deine eigenen entschlüsselten Spiele und Homebrew auf deinem %@."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enlazar en su sitio"
+            "value" : "Juega a tus propios juegos descifrados y homebrew en tu %@."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lier sur place"
+            "value" : "Jouez à vos propres jeux déchiffrés et homebrews sur votre %@."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Collega sul posto"
+            "value" : "Gioca ai tuoi giochi decrittati e agli homebrew sul tuo %@."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "その場でリンク"
+            "value" : "復号済みの自分のゲームとHomebrewを%@でプレイしましょう。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "제자리에서 링크"
+            "value" : "복호화한 내 게임과 홈브루를 %@에서 즐기세요."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ter plaatse koppelen"
+            "value" : "Speel je eigen ontsleutelde games en homebrew op je %@."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vincular no local"
+            "value" : "Jogue seus próprios jogos descriptografados e homebrew no seu %@."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Подключить на месте"
+            "value" : "Играйте в свои расшифрованные игры и homebrew на %@."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "原地链接"
+            "value" : "在你的%@上畅玩自己已解密的游戏和自制程序。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "原地連結"
+            "value" : "在你的%@上暢玩自己已解密的遊戲和自製程式。"
           }
         }
       }
     },
-    "Update or DLC" : {
+    "EspressU doesn't include any games. Add your own from the Library afterwards." : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU doesn't include any games. Add your own from the Library afterwards."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Update oder DLC"
+            "value" : "EspressU enthält keine Spiele. Füg deine eigenen danach in der Bibliothek hinzu."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Actualización o DLC"
+            "value" : "EspressU no incluye juegos. Añade los tuyos después desde la biblioteca."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mise à jour ou DLC"
+            "value" : "EspressU n'inclut aucun jeu. Ajoutez les vôtres ensuite depuis la bibliothèque."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aggiornamento o DLC"
+            "value" : "EspressU non include giochi. Aggiungi i tuoi dalla libreria in seguito."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "アップデートまたはDLC"
+            "value" : "EspressUにゲームは含まれていません。あとでライブラリから自分のゲームを追加してください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "업데이트 또는 DLC"
+            "value" : "EspressU에는 게임이 포함되어 있지 않습니다. 나중에 보관함에서 내 게임을 추가하세요."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Update of DLC"
+            "value" : "EspressU bevat geen games. Voeg daarna je eigen games toe via de bibliotheek."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Atualização ou DLC"
+            "value" : "O EspressU não inclui jogos. Adicione os seus depois pela biblioteca."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Обновление или DLC"
+            "value" : "EspressU не содержит игр. Добавьте свои позже из библиотеки."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "更新或 DLC"
+            "value" : "EspressU 不包含任何游戏。稍后在游戏库中添加你自己的游戏。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "更新或 DLC"
+            "value" : "EspressU 不包含任何遊戲。稍後在遊戲庫中加入你自己的遊戲。"
+          }
+        }
+      }
+    },
+    "Before you play" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Before you play"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bevor du spielst"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antes de jugar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avant de jouer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prima di giocare"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プレイする前に"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "플레이하기 전에"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voordat je speelt"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antes de jogar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перед игрой"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开始游戏前"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始遊戲前"
+          }
+        }
+      }
+    },
+    "EspressU runs games on the CPU interpreter. Performance depends on the game and your device, and some games will run slowly." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU runs games on the CPU interpreter. Performance depends on the game and your device, and some games will run slowly."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU führt Spiele mit dem CPU-Interpreter aus. Die Leistung hängt vom Spiel und deinem Gerät ab, manche Spiele laufen langsam."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU ejecuta los juegos con el intérprete de CPU. El rendimiento depende del juego y de tu dispositivo, y algunos juegos irán lentos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU exécute les jeux avec l'interpréteur CPU. Les performances dépendent du jeu et de votre appareil, et certains jeux seront lents."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU esegue i giochi con l'interprete della CPU. Le prestazioni dipendono dal gioco e dal dispositivo e alcuni giochi saranno lenti."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressUはCPUインタープリタでゲームを実行します。性能はゲームと端末によって異なり、一部のゲームは動作が遅くなります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU는 CPU 인터프리터로 게임을 실행합니다. 성능은 게임과 기기에 따라 다르며 일부 게임은 느리게 실행됩니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU draait games met de CPU-interpreter. De prestaties hangen af van de game en je apparaat, en sommige games zijn traag."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O EspressU executa os jogos com o interpretador de CPU. O desempenho depende do jogo e do aparelho, e alguns jogos ficam lentos."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU запускает игры через интерпретатор процессора. Скорость зависит от игры и устройства, некоторые игры будут идти медленно."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU 使用 CPU 解释器运行游戏。性能取决于游戏和设备，部分游戏会运行缓慢。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU 使用 CPU 直譯器執行遊戲。效能取決於遊戲和裝置，部分遊戲會執行緩慢。"
+          }
+        }
+      }
+    },
+    "Use Add in the Library. A single .wua file is easiest, decrypted game folders and .rpx files work too." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use Add in the Library. A single .wua file is easiest, decrypted game folders and .rpx files work too."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nutze Hinzufügen in der Bibliothek. Eine einzelne .wua-Datei ist am einfachsten, entschlüsselte Spielordner und .rpx-Dateien gehen auch."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa Añadir en la biblioteca. Un solo archivo .wua es lo más fácil; también sirven carpetas descifradas y archivos .rpx."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilisez Ajouter dans la bibliothèque. Un seul fichier .wua est le plus simple ; les dossiers déchiffrés et les fichiers .rpx fonctionnent aussi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa Aggiungi nella libreria. Un singolo file .wua è la scelta più semplice; vanno bene anche cartelle decrittate e file .rpx."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ライブラリの「追加」を使います。.wuaファイル1つが一番簡単で、復号済みのゲームフォルダや.rpxファイルも使えます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보관함에서 추가를 사용하세요. .wua 파일 하나가 가장 쉽고, 복호화한 게임 폴더와 .rpx 파일도 됩니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gebruik Voeg toe in de bibliotheek. Eén .wua-bestand is het makkelijkst; ontsleutelde gamemappen en .rpx-bestanden werken ook."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use Adicionar na biblioteca. Um único arquivo .wua é o mais fácil; pastas descriptografadas e arquivos .rpx também funcionam."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Используйте «Добавить» в библиотеке. Проще всего один файл .wua; расшифрованные папки игр и файлы .rpx тоже подходят."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在游戏库中使用“添加”。单个 .wua 文件最简单，已解密的游戏文件夹和 .rpx 文件也可以。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在遊戲庫中使用「加入」。單一 .wua 檔案最簡單，已解密的遊戲資料夾和 .rpx 檔案也可以。"
+          }
+        }
+      }
+    },
+    "Decrypted games only" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decrypted games only"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur entschlüsselte Spiele"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo juegos descifrados"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeux déchiffrés uniquement"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo giochi decrittati"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "復号済みゲームのみ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "복호화된 게임만 지원"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alleen ontsleutelde games"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Somente jogos descriptografados"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Только расшифрованные игры"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仅支持已解密的游戏"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "僅支援已解密的遊戲"
+          }
+        }
+      }
+    },
+    "Encrypted dumps will not load. EspressU does not decrypt anything." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encrypted dumps will not load. EspressU does not decrypt anything."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verschlüsselte Dumps werden nicht geladen. EspressU entschlüsselt nichts."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las copias cifradas no se cargan. EspressU no descifra nada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les copies chiffrées ne se chargent pas. EspressU ne déchiffre rien."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I dump crittografati non si caricano. EspressU non decritta nulla."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暗号化されたダンプは読み込めません。EspressUは復号を行いません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "암호화된 덤프는 불러오지 못합니다. EspressU는 아무것도 복호화하지 않습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versleutelde dumps worden niet geladen. EspressU ontsleutelt niets."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cópias criptografadas não carregam. O EspressU não descriptografa nada."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зашифрованные дампы не загружаются. EspressU ничего не расшифровывает."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加密的转储无法加载。EspressU 不会解密任何内容。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加密的傾印無法載入。EspressU 不會解密任何內容。"
+          }
+        }
+      }
+    },
+    "Free up memory" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free up memory"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speicher freimachen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Libera memoria"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Libérez de la mémoire"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Libera memoria"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メモリを空ける"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "메모리 확보"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maak geheugen vrij"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Libere memória"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Освободите память"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "释放内存"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "釋放記憶體"
+          }
+        }
+      }
+    },
+    "Close other apps first. Long sessions get warm." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close other apps first. Long sessions get warm."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schließ zuerst andere Apps. Bei langen Sitzungen wird das Gerät warm."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cierra antes otras apps. En sesiones largas el dispositivo se calienta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermez d'abord les autres apps. L'appareil chauffe lors de longues sessions."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiudi prima le altre app. Nelle sessioni lunghe il dispositivo si scalda."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先にほかのアプリを終了してください。長時間のプレイでは端末が熱くなります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "먼저 다른 앱을 종료하세요. 오래 플레이하면 기기가 뜨거워집니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sluit eerst andere apps. Bij lange sessies wordt het apparaat warm."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feche outros apps primeiro. Em sessões longas o aparelho esquenta."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сначала закройте другие приложения. При долгой игре устройство нагревается."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请先关闭其他 App。长时间游戏设备会发热。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請先關閉其他 App。長時間遊戲裝置會發熱。"
           }
         }
       }
