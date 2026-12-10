@@ -68,16 +68,11 @@ enum AdvancedSettings {
     private static let cpuAndPerformance = AdvancedGroup(name: "CPU and performance", settings: [
         AdvancedSetting("espressu.cpu.favourAccuracy", false),
         AdvancedSetting(FavourPerformance.storageKey, FavourPerformance.defaultValue),
-        AdvancedSetting(OneCoreMode.storageKey, OneCoreMode.defaultValue),
-        AdvancedSetting(CoreMode.storageKey, CoreMode.defaultValue.rawValue),
         AdvancedSetting(ThermalSettings.thresholdKey, ThermalSettings.defaultThreshold.rawValue),
-        AdvancedSetting("espressu.cpu.multicore", nil),
     ]) {
         let defaults = UserDefaults.standard
         cemu_bridge_set_favour_accuracy(defaults.object(forKey: "espressu.cpu.favourAccuracy") as? Bool ?? false)
         cemu_bridge_set_favour_performance(FavourPerformance.isEnabled)
-        cemu_bridge_set_low_power_mode(OneCoreMode.isEnabled)
-        cemu_bridge_set_cpu_core_mode(CoreMode.current.bridgeValue)
     }
 
     private static let fullSpeedRenders = AdvancedGroup(name: "Steady frame rate", settings: [

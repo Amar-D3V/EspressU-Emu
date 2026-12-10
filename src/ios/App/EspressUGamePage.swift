@@ -261,8 +261,8 @@ struct EspressUGamePage: View {
 
     private var settingsGroup: SettingsGroup {
         let o = store.overrides(for: key)
-        let speedCount = [o.coreMode != nil, o.favourPerformance != nil, o.favourAccuracy != nil, o.fullSpeedRenders != nil,
-                          o.fullSpeedShaderMode != nil, o.oneCoreMode != nil, o.preCompileShaders != nil].filter { $0 }.count
+        let speedCount = [o.favourPerformance != nil, o.favourAccuracy != nil, o.fullSpeedRenders != nil,
+                          o.fullSpeedShaderMode != nil, o.preCompileShaders != nil].filter { $0 }.count
         let pictureCount = [o.renderScale != nil, o.upscaleFilter != nil, o.downscaleFilter != nil].filter { $0 }.count
         let screenCount = [o.screenLayout != nil, o.autoHideControls != nil, o.performanceOverlay != nil].filter { $0 }.count
         var items: [SettingsItem] = []
@@ -282,10 +282,6 @@ struct EspressUGamePage: View {
         let o = store.overrides(for: key)
         let steadyOn = o.fullSpeedRenders ?? store.globalFullSpeedRenders
         var items: [SettingsItem] = [
-            choice("set.cores", loc("CPU cores"), nil,
-                   current: o.coreMode,
-                   options: CoreMode.allCases.map { SettingsOption(id: $0.rawValue, title: $0.title) },
-                   global: CoreMode.current.title) { value in store.updateOverrides(for: key) { $0.coreMode = value } },
             onOff("set.performance", loc("Favour performance"), loc("Faster, a little less exact."),
                   current: o.favourPerformance, global: store.globalFavourPerformance) { value in
                 store.updateOverrides(for: key) { $0.favourPerformance = value } },
@@ -304,9 +300,6 @@ struct EspressUGamePage: View {
                 store.updateOverrides(for: key) { $0.fullSpeedShaderMode = value } })
         }
         items.append(contentsOf: [
-            onOff("set.oneCore", loc("One-core mode"), loc("One CPU core, whatever CPU cores says."),
-                  current: o.oneCoreMode, global: store.globalOneCoreMode) { value in
-                store.updateOverrides(for: key) { $0.oneCoreMode = value } },
             onOff("set.shaders", loc("Compile shaders in the background"), loc("Off for games that break with it on."),
                   current: o.preCompileShaders, global: store.globalPreCompileShaders) { value in
                 store.updateOverrides(for: key) { $0.preCompileShaders = value } },

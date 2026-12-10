@@ -190,7 +190,6 @@ enum SettingsBackup {
 
     private static let allowedStrings: [String: Set<String>] = [
         RenderScale.storageKey: Set(RenderScale.allCases.map(\.rawValue)),
-        CoreMode.storageKey: Set(CoreMode.allCases.map(\.rawValue)),
         SettingsMode.storageKey: Set(SettingsMode.allCases.map(\.rawValue)),
         TopBarAutoHide.handleSizeKey: Set(TopBarAutoHide.HandleSize.allCases.map(\.rawValue)),
         ThermalSettings.thresholdKey: Set(ThermalSettings.Threshold.allCases.map(\.rawValue)),

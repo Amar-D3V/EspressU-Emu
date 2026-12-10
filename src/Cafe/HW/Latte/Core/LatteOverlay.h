@@ -17,6 +17,7 @@ struct LatteOverlayFrameGenRates
 {
 	double output = 0.0;
 	double generated = 0.0;
+	double game = 0.0;
 	bool showBreakdown = false;
 };
 

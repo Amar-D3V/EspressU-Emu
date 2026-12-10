@@ -37,20 +37,7 @@ extension EspressUSettingsView {
     }
 
     private var performanceGroups: [SettingsGroup] {
-        let coreModeRaw = UserDefaults.standard.string(forKey: CoreMode.storageKey) ?? CoreMode.current.rawValue
-        let coreMode = CoreMode(rawValue: coreModeRaw) ?? CoreMode.defaultValue
-        let multicore = DeviceCapabilities.current.multicoreViable
         let cpu: [SettingsItem] = [
-            SettingsItem(id: "cpu.cores", title: loc("CPU cores"),
-                         detail: multicore ? coreMode.summary : DeviceCapabilities.oneCoreOnlyText,
-                         control: .choice([SettingsOption(id: CoreMode.auto.rawValue, title: loc("Auto")),
-                                           SettingsOption(id: CoreMode.single.rawValue, title: loc("One")),
-                                           SettingsOption(id: CoreMode.multi.rawValue, title: loc("Three"))],
-                                          values.custom(get: { coreModeRaw }, set: { raw in
-                                              UserDefaults.standard.set(raw, forKey: CoreMode.storageKey)
-                                              cemu_bridge_set_cpu_core_mode((CoreMode(rawValue: raw) ?? CoreMode.defaultValue).bridgeValue)
-                                          })),
-                         enabled: multicore),
             SettingsItem(id: "cpu.mode", title: loc("Running on"), detail: locBridge(String(cString: cemu_bridge_cpu_mode_detail())),
                          control: .info(Self.cpuModeTitle, nil)),
             SettingsItem(id: "cpu.memory", title: loc("Memory"), detail: locBridge(String(cString: cemu_bridge_memory_headroom_summary())),
@@ -84,9 +71,6 @@ extension EspressUSettingsView {
                                  cemu_bridge_set_favour_accuracy(false)
                              }
                          })),
-            SettingsItem(id: "cpu.onecore", title: loc("One-core mode"),
-                         detail: loc("One CPU core, whatever CPU cores is set to."),
-                         control: .toggle(values.bool(OneCoreMode.storageKey, OneCoreMode.defaultValue) { cemu_bridge_set_low_power_mode($0) })),
         ]
 
         let frameGeneration = values.bool(PerformanceTuning.frameGenerationKey, PerformanceTuning.frameGenerationDefault) { _ in

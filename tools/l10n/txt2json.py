@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 EspressU (https://espressu.dev). EspressU Licence: non-commercial use only.
+# Anything that contains or is derived from this file must be fully open source, keep this file
+# under the EspressU Licence, keep this notice in every copy, and credit EspressU (https://espressu.dev).
+# Full text: LICENSES/EspressU-Licence.txt. Not covered by MPL-2.0.
+
 """Merge hand-written translation lines into translations/<lang>.json.
 
 Usage: python3 tools/l10n/txt2json.py <lang> <txt-file>... [--keys keys.json]

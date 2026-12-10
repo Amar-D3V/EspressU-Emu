@@ -199,6 +199,35 @@ namespace
     }
 }
 
+namespace
+{
+    // Only a prefilter: every hit is confirmed with a full comparison. Each slot is mixed on its own and the
+    // results are summed, so the loop has no serial dependency and the CPU can overlap the multiplications.
+    inline uint64 HashArgumentBindings(const MTL::ArgumentEncoder* encoder, const MetalArgumentBindings& bindings)
+    {
+        constexpr uint64 K1 = 0x9E3779B97F4A7C15ull;
+        constexpr uint64 K2 = 0xFF51AFD7ED558CCDull;
+        uint64 hash = reinterpret_cast<uintptr_t>(encoder) * K1;
+        for (uint32 index = 0; index < bindings.size(); ++index)
+        {
+            const auto& binding = bindings[index];
+            uint64 v = reinterpret_cast<uintptr_t>(binding.resource) + binding.value + static_cast<uint64>(binding.type) +
+                uint64(index + 1) * K1;
+            v ^= v >> 32;
+            v *= K2;
+            hash += (binding.type == MetalArgumentBinding::Type::Unused) ? 0 : v;
+        }
+        return hash;
+    }
+
+    // MetalArgumentBinding has no padding (static_assert in the header), so a byte comparison is exactly the
+    // member-wise one, without a branch per slot.
+    inline bool SameArgumentBindings(const MetalArgumentBindings& a, const MetalArgumentBindings& b)
+    {
+        return std::memcmp(&a, &b, sizeof(MetalArgumentBindings)) == 0;
+    }
+}
+
 MetalSynchronizedHeapAllocator::AllocatorReservation* MetalMemoryManager::GetCachedArgumentBuffer(uint32 stage, MTL::ArgumentEncoder* encoder, const MetalArgumentBindings& bindings)
 {
     cemu_assert_debug(stage < METAL_SHADER_TYPE_TOTAL);
@@ -218,30 +247,21 @@ MetalSynchronizedHeapAllocator::AllocatorReservation* MetalMemoryManager::GetCac
     if (cache.lastIndex < cache.entries.size())
     {
         auto& last = cache.entries[cache.lastIndex];
-        if (last.encoder == encoder && last.bindings == bindings)
+        if (last.encoder == encoder && SameArgumentBindings(last.bindings, bindings))
         {
             PerfTelemetry::SampleCount(telemetry.gpuArgFastReuses);
             return reuse(last);
         }
     }
 
-    uint64 hash = reinterpret_cast<uintptr_t>(encoder) * 0x9E3779B97F4A7C15ull;
-    for (uint32 index = 0; index < bindings.size(); ++index)
-    {
-        const auto& binding = bindings[index];
-        if (binding.type == MetalArgumentBinding::Type::Unused)
-            continue;
-        hash ^= reinterpret_cast<uintptr_t>(binding.resource) + binding.value + static_cast<uint64>(binding.type) +
-            uint64(index + 1) * 0x9E3779B97F4A7C15ull + (hash << 6) + (hash >> 2);
-        hash *= 0xFF51AFD7ED558CCDull;
-    }
+    const uint64 hash = HashArgumentBindings(encoder, bindings);
     ArgumentCacheEntry* base = nullptr;
     ArgumentCacheEntry* oldest = nullptr;
     for (auto& entry : cache.entries)
     {
         if (entry.encoder == encoder)
         {
-            if (entry.hash == hash && entry.bindings == bindings)
+            if (entry.hash == hash && SameArgumentBindings(entry.bindings, bindings))
                 return reuse(entry);
             if (!base || entry.lastUse > base->lastUse)
                 base = &entry;
