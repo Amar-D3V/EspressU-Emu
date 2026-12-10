@@ -4,7 +4,7 @@ import SwiftUI
 import GameController
 import UIKit
 
-/// First-launch guide: a short welcome, controllers and what to know before the first game.
+/// First-launch guide: a short welcome and controllers.
 /// Adding games happens in the Library, not here.
 struct EspressUOnboardingView: View {
     var onFinished: () -> Void
@@ -16,7 +16,7 @@ struct EspressUOnboardingView: View {
     @State private var focus: String?
     @State private var appeared: Set<Int> = []
 
-    private let pageCount = 3
+    private let pageCount = 2
     private var isLastPage: Bool { page == pageCount - 1 }
 
     var body: some View {
@@ -26,7 +26,6 @@ struct EspressUOnboardingView: View {
             TabView(selection: $page) {
                 welcomePage.tag(0)
                 controllerPage.tag(1)
-                beforeYouPlayPage.tag(2)
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
             bottomBar
@@ -62,6 +61,8 @@ struct EspressUOnboardingView: View {
             VStack(alignment: .center, spacing: 12) {
                 Text("Welcome to EspressU")
                     .font(.system(.largeTitle, design: .rounded).weight(.bold))
+                    .lineLimit(nil)
+                    .fixedSize(horizontal: false, vertical: true)
                     .multilineTextAlignment(.center)
                     .accessibilityAddTraits(.isHeader)
                 Text(locf("Play your own decrypted games and homebrew on your %@.", UIDevice.current.userInterfaceIdiom == .pad ? "iPad" : "iPhone"))
@@ -88,6 +89,8 @@ struct EspressUOnboardingView: View {
             VStack(alignment: .leading, spacing: 12) {
                 Text(loc("Play with a controller"))
                     .font(.system(.largeTitle, design: .rounded).weight(.bold))
+                    .lineLimit(nil)
+                    .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
                 Text(loc("Pair it in Settings › Bluetooth. Xbox, PlayStation, Switch Pro and MFi controllers work, in games and in every menu of EspressU."))
                     .font(.body)
@@ -166,50 +169,6 @@ struct EspressUOnboardingView: View {
 
     private func reveal(_ index: Int) {
         withAnimation(.spring(response: 0.7, dampingFraction: 0.8).delay(0.1)) { _ = appeared.insert(index) }
-    }
-
-    private var beforeYouPlayPage: some View {
-        OnboardingPage {
-            heroTile("square.and.arrow.down.fill", page: 2)
-            VStack(alignment: .leading, spacing: 12) {
-                Text("Before you play")
-                    .font(.system(.largeTitle, design: .rounded).weight(.bold))
-                    .accessibilityAddTraits(.isHeader)
-                Text("EspressU runs games on the CPU interpreter. Performance depends on the game and your device, and some games will run slowly.")
-                    .font(.body)
-                    .foregroundStyle(.secondary)
-            }
-            .slideIn(shown(2))
-
-            VStack(alignment: .leading, spacing: 14) {
-                step(1, loc("Add your games"), loc("Use Add in the Library. A single .wua file is easiest, decrypted game folders and .rpx files work too."))
-                step(2, loc("Decrypted games only"), loc("Encrypted dumps will not load. EspressU does not decrypt anything."))
-                step(3, loc("Free up memory"), loc("Close other apps first. Long sessions get warm."))
-            }
-            .slideIn(shown(2), delay: 0.2)
-        }
-    }
-
-    private func step(_ number: Int, _ title: String, _ detail: String) -> some View {
-        HStack(alignment: .top, spacing: 12) {
-            Text("\(number)")
-                .font(.system(.subheadline, design: .rounded).weight(.bold))
-                .monospacedDigit()
-                .foregroundColor(EspressUTheme.accentText)
-                .frame(width: 28, height: 28)
-                .background(Circle().fill(EspressUTheme.pixelBlue.opacity(0.16)))
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.headline).padding(.top, 3)
-                Text(detail)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            Spacer(minLength: 0)
-        }
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel(locf("Step %@: %@. %@", number, title, detail))
     }
 
     // MARK: Bottom bar
