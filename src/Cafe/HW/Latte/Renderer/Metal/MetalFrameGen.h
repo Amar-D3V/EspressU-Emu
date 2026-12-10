@@ -1,3 +1,8 @@
+// Copyright (c) 2026 EspressU (https://espressu.dev). EspressU Licence: non-commercial use only.
+// Anything that contains or is derived from this file must be fully open source, keep this file
+// under the EspressU Licence, keep this notice in every copy, and credit EspressU (https://espressu.dev).
+// Full text: LICENSES/EspressU-Licence.txt. Not covered by MPL-2.0.
+
 #pragma once
 
 #include <cstdint>
@@ -30,7 +35,8 @@ public:
 	struct Rates
 	{
 		double output = 0.0;
-		double generated = 0.0;
+		double generated = 0.0; // shown per second beyond the game's own frames
+		double game = 0.0;      // frames per second the game delivered
 	};
 	static Rates DisplayRates();
 

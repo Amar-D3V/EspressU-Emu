@@ -4,6 +4,7 @@ import Foundation
 
 enum RemovedSettingsCleanup {
     private static let doneKey = "espressu.cleanup.removedSettings.2"
+    private static let coreRulesResetKey = "espressu.cleanup.autoCoreRules.2"
 
     static func run() {
         let defaults = UserDefaults.standard
@@ -25,9 +26,21 @@ enum RemovedSettingsCleanup {
         // The first frame generation (on the Metal 4 output) is gone; its stored mode must not turn the new
         // switch on. The new one lives under "espressu.tuning.frameInterpolation".
         defaults.removeObject(forKey: "espressu.tuning.frameGeneration")
+        // The CPU core count is no longer a choice (global or per game): Auto always decides. Drop the old
+        // "CPU cores" picker, the even older multicore switch and "One-core mode".
+        defaults.removeObject(forKey: "espressu.cpu.coreMode")
+        defaults.removeObject(forKey: "espressu.cpu.multicore")
+        defaults.removeObject(forKey: "espressu.cpu.lowPowerMode")
+        // Games the old Auto pinned to one core are given a fresh start once under the new rules.
+        if !defaults.bool(forKey: coreRulesResetKey) {
+            defaults.removeObject(forKey: "espressu.cpu.autoDemoted")
+            defaults.removeObject(forKey: "espressu.cpu.autoMultiPending")
+            defaults.removeObject(forKey: "espressu.cpu.autoMultiStrikes")
+            defaults.set(true, forKey: coreRulesResetKey)
+        }
         guard !defaults.bool(forKey: doneKey) else { return }
         for key in [
-            "espressu.cpu.favourAccuracy", FavourPerformance.storageKey, OneCoreMode.storageKey,
+            "espressu.cpu.favourAccuracy", FavourPerformance.storageKey, "espressu.cpu.lowPowerMode",
             ThermalSettings.thresholdKey,
             MotionSettings.invertHorizontalKey, MotionSettings.invertVerticalKey, MotionSettings.diagnosticKey,
             ExternalDisplaySystemSettings.enabledKey,

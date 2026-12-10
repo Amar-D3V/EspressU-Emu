@@ -66,15 +66,6 @@ enum RenderScale: String, CaseIterable, Identifiable {
     static var deviceDefault: RenderScale { .balanced }
 }
 
-enum OneCoreMode {
-    static let storageKey = "espressu.cpu.lowPowerMode"
-    static let defaultValue = false
-
-    static var isEnabled: Bool {
-        UserDefaults.standard.object(forKey: storageKey) as? Bool ?? defaultValue
-    }
-}
-
 enum FavourPerformance {
     static let storageKey = "espressu.cpu.favourPerformance"
     static let defaultValue = false
@@ -133,63 +124,39 @@ enum PadSurfaceScale {
     }
 }
 
-enum CoreMode: String, CaseIterable, Identifiable {
-    case auto, single, multi
-
-    var id: String { rawValue }
-
-    var title: String {
-        switch self {
-        case .auto:   return "Auto"
-        case .single: return "One core"
-        case .multi:  return "Three cores (Experimental)"
-        }
-    }
-
-    var summary: String {
-        switch self {
-        case .auto:   return "Picks per game and per device. Uses three cores when the game's profile asks for them or this device has the performance cores, memory and cooling headroom, and one core otherwise."
-        case .single: return "One core. Cooler, and often faster on devices without spare performance cores."
-        case .multi:  return "Three cores. Can be faster on a device with spare performance cores and cooling, but heats up quickly on most iPads and has hung some games."
-        }
-    }
-
-    var bridgeValue: Int32 {
-        switch self {
-        case .auto:   return 0
-        case .single: return 1
-        case .multi:  return 2
-        }
-    }
-
-    static let storageKey = "espressu.cpu.coreMode"
-    private static let legacyKey = "espressu.cpu.multicore"
-    static let defaultValue: CoreMode = .auto
-
-    static var current: CoreMode {
-        let defaults = UserDefaults.standard
-        if let raw = defaults.string(forKey: storageKey), let value = CoreMode(rawValue: raw) {
-            return value
-        }
-        if let legacy = defaults.object(forKey: legacyKey) as? Bool {
-            return legacy ? .multi : .single
-        }
-        return defaultValue
-    }
-}
-
 enum AutoCoreHistory {
     private static let demotedKey = "espressu.cpu.autoDemoted"
     private static let pendingKey = "espressu.cpu.autoMultiPending"
+    private static let strikesKey = "espressu.cpu.autoMultiStrikes"
+    private static let strikesToDemote = 2
+
+    private static func addStrike(_ gameID: String, defaults: UserDefaults) -> Bool {
+        var strikes = defaults.dictionary(forKey: strikesKey) as? [String: Int] ?? [:]
+        let count = (strikes[gameID] ?? 0) + 1
+        strikes[gameID] = count
+        defaults.set(strikes, forKey: strikesKey)
+        return count >= strikesToDemote
+    }
+
+    private static func clearStrikes(_ gameID: String, defaults: UserDefaults) {
+        guard var strikes = defaults.dictionary(forKey: strikesKey) as? [String: Int], strikes[gameID] != nil else { return }
+        strikes.removeValue(forKey: gameID)
+        defaults.set(strikes, forKey: strikesKey)
+    }
 
     static func isDemotedAtLaunch(gameID: String) -> Bool {
         let defaults = UserDefaults.standard
         var demoted = Set(defaults.stringArray(forKey: demotedKey) ?? [])
         if let pending = defaults.string(forKey: pendingKey) {
             defaults.removeObject(forKey: pendingKey)
-            if demoted.insert(pending).inserted {
-                defaults.set(demoted.sorted(), forKey: demotedKey)
-                cemu_bridge_log_line("CPU cores: \(pending) ended a three-core run without a clean stop, so Auto keeps it on one core from now on")
+            if !demoted.contains(pending) {
+                if addStrike(pending, defaults: defaults) {
+                    demoted.insert(pending)
+                    defaults.set(demoted.sorted(), forKey: demotedKey)
+                    cemu_bridge_log_line("CPU cores: \(pending) ended three-core runs without a clean stop twice in a row, so Auto keeps it on one core from now on")
+                } else {
+                    cemu_bridge_log_line("CPU cores: \(pending) ended a three-core run without a clean stop (once, Auto stays on three cores)")
+                }
             }
         }
         return demoted.contains(gameID)
@@ -216,7 +183,10 @@ enum AutoCoreHistory {
         let defaults = UserDefaults.standard
         guard defaults.string(forKey: pendingKey) == gameID else { return }
         defaults.removeObject(forKey: pendingKey)
-        guard stalled else { return }
+        guard stalled else {
+            clearStrikes(gameID, defaults: defaults)
+            return
+        }
         var demoted = Set(defaults.stringArray(forKey: demotedKey) ?? [])
         if demoted.insert(gameID).inserted {
             defaults.set(demoted.sorted(), forKey: demotedKey)

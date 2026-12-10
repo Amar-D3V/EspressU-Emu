@@ -1,3 +1,8 @@
+// Copyright (c) 2026 EspressU (https://espressu.dev). EspressU Licence: non-commercial use only.
+// Anything that contains or is derived from this file must be fully open source, keep this file
+// under the EspressU Licence, keep this notice in every copy, and credit EspressU (https://espressu.dev).
+// Full text: LICENSES/EspressU-Licence.txt. Not covered by MPL-2.0.
+
 #pragma once
 
 #include <atomic>
@@ -51,9 +56,21 @@ namespace HostTuning
 		// Frame generation
 		std::atomic<uint64_t> fgGenerated{0};
 		std::atomic<uint64_t> fgBacklog{0};
-		std::atomic<uint64_t> fgThrottled{0};
 		std::atomic<uint64_t> fgDrawableWaits{0};
 		std::atomic<uint64_t> fgFailures{0};
+		std::atomic<uint64_t> fgStarved{0};
+		std::atomic<uint64_t> fgLate{0};
+		std::atomic<uint64_t> fgNotShown{0};
+		std::atomic<uint64_t> fgCaptureFull{0};
+		std::atomic<uint64_t> fgTicks{0};
+		std::atomic<uint64_t> fgMissedTicks{0};
+		std::atomic<uint64_t> fgRepeated{0};
+		std::atomic<uint64_t> fgDrawableWaitUs{0};
+		std::atomic<uint64_t> fgDrawableCalls{0};
+		std::atomic<uint64_t> fgGenerateUs{0};
+		std::atomic<uint64_t> fgGenerateCount{0};
+		std::atomic<uint64_t> fgAnalysisUs{0};
+		std::atomic<uint64_t> fgAnalysisCount{0};
 		// GamePad pacing
 		std::atomic<uint64_t> padSkippedFrames{0};
 		std::atomic<uint64_t> padSlowDrawables{0};

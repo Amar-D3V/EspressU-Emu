@@ -3595,7 +3595,7 @@ void LatteDecompiler_emitMSLShader(LatteDecompilerShaderContext* shaderContext, 
     bool fetchVertexManually =
 		usesGeometryShader ||
 		shaderContext->analyzer.useSSBOForStreamout ||
-		(shaderContext->fetchShader && shaderContext->fetchShader->mtlFetchVertexManually);
+		(shaderContext->fetchShader && shaderContext->fetchShader->NeedsManualFetchMtl(shaderContext->contextRegistersNew->GetRawView()));
 
 	StringBuf* src = new StringBuf(1024*1024*12);
 	shaderContext->shaderSource = src;
