@@ -69,6 +69,8 @@ struct EspressUOnboardingView: View {
             VStack(alignment: .center, spacing: 12) {
                 Text("Welcome to EspressU")
                     .font(.system(.largeTitle, design: .rounded).weight(.bold))
+                    .lineLimit(nil)
+                    .fixedSize(horizontal: false, vertical: true)
                     .multilineTextAlignment(.center)
                     .accessibilityAddTraits(.isHeader)
                 Text(locf("Play the Wii U games you own on your %@.", UIDevice.current.userInterfaceIdiom == .pad ? "iPad" : "iPhone"))
@@ -95,6 +97,8 @@ struct EspressUOnboardingView: View {
             VStack(alignment: .leading, spacing: 12) {
                 Text(loc("Play with a controller"))
                     .font(.system(.largeTitle, design: .rounded).weight(.bold))
+                    .lineLimit(nil)
+                    .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
                 Text(loc("Pair it in Settings › Bluetooth. Xbox, PlayStation, Switch Pro and MFi controllers work, in games and in every menu of EspressU."))
                     .font(.body)
@@ -181,6 +185,8 @@ struct EspressUOnboardingView: View {
             VStack(alignment: .leading, spacing: 12) {
                 Text("Turn on full speed")
                     .font(.system(.largeTitle, design: .rounded).weight(.bold))
+                    .lineLimit(nil)
+                    .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
                 Text(loc(DevicePairing.isSupported
                          ? "Built-in JIT switches on by itself when a game starts. For that, EspressU needs a pairing file for this device once."
