@@ -26,7 +26,6 @@ struct DeviceCapabilities {
     var isHighEndSoC: Bool { raw.isHighEndSoc }
     var multicoreViable: Bool { raw.multicoreViable }
     var meshShaders: Bool { raw.meshShaders }
-    static let oneCoreOnlyText = "One core only: this device has too little memory or too few cores to run three at once."
 
     var startsAtHighRenderScale: Bool { raw.isHighEndSoc && tier == .high }
 

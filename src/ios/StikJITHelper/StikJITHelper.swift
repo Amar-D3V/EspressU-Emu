@@ -61,7 +61,7 @@ private final class HelperWork {
     }
 
     private func prepare(pairingFile: URL) -> [String: Any] {
-        let readiness = StikJIT.prepareDevice(pairingFile: pairingFile, paths: ddiPaths) { [self] stage in
+        let readiness = StikJIT.prepareDevice(pairingFile: pairingFile, paths: ddiPaths, configuration: configuration) { [self] stage in
             report(stage)
         }
         switch readiness {
@@ -85,6 +85,7 @@ private final class HelperWork {
             try StikJIT.enableJIT(targetPID: pid,
                                   pairingFile: pairingFile,
                                   ddiPaths: ddiPaths,
+                                  configuration: configuration,
                                   script: Self.script,
                                   forceScript: forceScript,
                                   preparationProgress: { [self] stage in report(stage) },
@@ -97,6 +98,15 @@ private final class HelperWork {
             return reply(ok: false, reason: error.localizedDescription)
         }
     }
+
+    /// LocalDevVPN's address for this iPhone, with the port remotepairingd actually listens on.
+    private lazy var configuration: StikJIT.Configuration = {
+        let base = StikJIT.Configuration.default
+        guard let port = RemotePairingPort.find(host: base.deviceAddress) else { return base }
+        RemotePairingPort.remember(port)
+        if port != base.rsdPort { remember("RemotePairing listens on port \(port)") }
+        return StikJIT.Configuration(deviceAddress: base.deviceAddress, rsdPort: port, connectionTimeout: base.connectionTimeout)
+    }()
 
     private func withPairingFile(_ body: (URL) -> [String: Any]) -> [String: Any] {
         guard let data = request["pairing"] as? Data, !data.isEmpty else {

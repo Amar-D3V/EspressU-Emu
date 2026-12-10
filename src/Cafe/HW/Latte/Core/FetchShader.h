@@ -42,7 +42,6 @@ struct LatteFetchShader
 
 	uint64 vkPipelineHashFragment{};
 
-	bool mtlFetchVertexManually{};
 
 	CacheHash m_cacheHash{};
 	bool m_isRegistered{};
@@ -50,7 +49,7 @@ struct LatteFetchShader
 	void CalculateFetchShaderVkHash();
 
 #ifdef ENABLE_METAL
-	void CheckIfVerticesNeedManualFetchMtl(uint32* contextRegister);
+	bool NeedsManualFetchMtl(const uint32* contextRegister) const;
 #endif
 
 	uint64 getVkPipelineHashFragment() const { return vkPipelineHashFragment; };

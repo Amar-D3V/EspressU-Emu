@@ -63,7 +63,7 @@ LatteOverlayFrameGenRates LatteOverlay_GetFrameGenDisplayRates()
 	if (HostTuning::Get().frameGeneration.load())
 	{
 		const auto rates = MetalFrameGen::DisplayRates();
-		return {rates.output, rates.generated, g_overlayShowFrameGenBreakdown.load(std::memory_order_relaxed)};
+		return {rates.output, rates.generated, rates.game, g_overlayShowFrameGenBreakdown.load(std::memory_order_relaxed)};
 	}
 #endif
 	return {};
@@ -125,7 +125,7 @@ void LatteOverlay_renderOverlay(ImVec2& position, ImVec2& pivot, sint32 directio
 				if (display.output > 0.0)
 				{
 					if (display.showBreakdown)
-						ImGui::Text("FPS: %.1f (FG +%.1f)", display.output, display.generated);
+						ImGui::Text("FPS: %.1f (game %.1f + FG %.1f)", display.output, display.game, display.generated);
 					else
 						ImGui::Text("FPS: %.1f", display.output);
 				}
@@ -721,7 +721,7 @@ static void OverlayNative_CollectStats(std::vector<std::string>& stats)
 		if (display.output > 0.0)
 		{
 			if (display.showBreakdown)
-				stats.emplace_back(OverlayNativeFormat("FPS: %.1f (FG +%.1f)", display.output, display.generated));
+				stats.emplace_back(OverlayNativeFormat("FPS: %.1f (game %.1f + FG %.1f)", display.output, display.game, display.generated));
 			else
 				stats.emplace_back(OverlayNativeFormat("FPS: %.1f", display.output));
 		}

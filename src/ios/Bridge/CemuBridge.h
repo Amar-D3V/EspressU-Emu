@@ -67,7 +67,8 @@ double cemu_bridge_get_fps(void);
 
 typedef struct {
     double output;
-    double generated;
+    double generated;   // shown per second beyond the game's own frames
+    double game;        // frames per second the game delivered
     bool show_breakdown;
 } CemuBridgeDisplayRates;
 
@@ -226,10 +227,6 @@ double cemu_bridge_device_temperature_celsius(void);
 
 void cemu_bridge_set_thermal_throttle_micros(uint32_t micros);
 
-void cemu_bridge_set_multicore_enabled(bool enabled);
-
-void cemu_bridge_set_cpu_core_mode(int mode);
-
 void cemu_bridge_set_cpu_auto_demoted(bool demoted);
 
 int cemu_bridge_cpu_cores_running(void);
@@ -241,8 +238,6 @@ const char* cemu_bridge_perf_line(void);
 
 const char* cemu_bridge_device_summary(void);
 
-void cemu_bridge_set_low_power_mode(bool enabled);
-bool cemu_bridge_low_power_mode(void);
 bool cemu_bridge_favour_accuracy(void);
 
 void cemu_bridge_set_async_shader_compile(bool enabled);
