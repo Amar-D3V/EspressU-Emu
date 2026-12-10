@@ -23,16 +23,18 @@ struct EspressUOnboardingView: View {
     private var isLastPage: Bool { page == pageCount - 1 }
 
     var body: some View {
-        ZStack {
-            EspressUBackground()
+        // The bottom bar sits in a plain VStack under the pages instead of a safe area inset, so its place
+        // never depends on how the paged TabView measured the safe area while the cover was appearing.
+        VStack(spacing: 0) {
             TabView(selection: $page) {
                 welcomePage.tag(0)
                 controllerPage.tag(1)
                 speedPage.tag(2)
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
+            bottomBar
         }
-        .safeAreaInset(edge: .bottom, spacing: 0) { bottomBar }
+        .background(EspressUBackground())
         .onAppear {
             input.onCommand = handle
             input.isExclusive = true
@@ -284,11 +286,17 @@ struct EspressUOnboardingView: View {
             .padding(.bottom, 4)
             .accessibilityHidden(true)
 
+            // Solid capsule like the pair button: the interactive glass style could render greyed out and
+            // swallow taps while the cover was still settling on first launch.
             Button(action: advance) {
                 Text(primaryTitle)
-                    .frame(maxWidth: .infinity, minHeight: 28)
+                    .font(EspressUTheme.Font.primaryButton)
+                    .foregroundColor(EspressUTheme.onAccent)
+                    .frame(maxWidth: .infinity, minHeight: 50)
+                    .background(EspressUTheme.pixelBlue, in: Capsule())
+                    .contentShape(Capsule())
             }
-            .buttonStyle(EspressUPrimaryButtonStyle())
+            .buttonStyle(.plain)
             .controllerFocusRing(isFocused("next"), shape: Capsule())
             .accessibilityHint(isLastPage ? loc("Finishes the guide and opens your library.") : loc("Goes to the next page."))
 
