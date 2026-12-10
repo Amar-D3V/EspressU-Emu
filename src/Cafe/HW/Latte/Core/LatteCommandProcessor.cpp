@@ -59,6 +59,10 @@ public:
 		m_vertexBufferChanged = true;
 		m_uniformBufferChanged = true;
 		g_renderer->draw_beginSequence();
+#ifdef ENABLE_METAL
+		if (g_renderer->GetType() == RendererAPI::Metal)
+			captureVertexBufferStrides();
+#endif
 	}
 
 	void executeDraw(uint32 count, bool isAutoIndex, MPTR physIndices)
@@ -96,6 +100,12 @@ public:
 	void notifyModifiedVertexBuffer()
 	{
 		m_vertexBufferChanged = true;
+#ifdef ENABLE_METAL
+		// Metal decides per draw whether vertices are fetched manually, which depends on the strides.
+		// A stride change inside a draw pass needs a fresh pass so the pipeline is rebuilt.
+		if (g_renderer->GetType() == RendererAPI::Metal && vertexBufferStridesChanged())
+			endDrawPass();
+#endif
 	}
 
 	void notifyModifiedUniformBuffer()
@@ -121,6 +131,25 @@ public:
 	}
 
 private:
+#ifdef ENABLE_METAL
+	void captureVertexBufferStrides()
+	{
+		for (uint32 i = 0; i < LATTE_MAX_VERTEX_BUFFERS; ++i)
+			m_vertexBufferStrides[i] = (LatteGPUState.contextRegister[mmSQ_VTX_ATTRIBUTE_BLOCK_START + i * 7 + 2] >> 11) & 0xffff;
+	}
+
+	bool vertexBufferStridesChanged() const
+	{
+		for (uint32 i = 0; i < LATTE_MAX_VERTEX_BUFFERS; ++i)
+		{
+			if (m_vertexBufferStrides[i] != ((LatteGPUState.contextRegister[mmSQ_VTX_ATTRIBUTE_BLOCK_START + i * 7 + 2] >> 11) & 0xffff))
+				return true;
+		}
+		return false;
+	}
+
+	uint32 m_vertexBufferStrides[LATTE_MAX_VERTEX_BUFFERS]{};
+#endif
 	bool m_drawPassActive{ false };
 	bool m_isFirstDraw{false};
 	bool m_vertexBufferChanged{ false };

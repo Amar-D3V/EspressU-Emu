@@ -91,7 +91,7 @@ struct ContentView: View {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { showOnboarding = true }
         }
         .fullScreenCover(isPresented: $showOnboarding, onDismiss: { onboardingCompleted = true }) {
-            EspressUOnboardingView(gameManager: gameManager) {
+            EspressUOnboardingView {
                 onboardingCompleted = true
                 showOnboarding = false
             }
@@ -529,7 +529,7 @@ struct GameBrowserView: View {
                 importFile: { beginImport(contentTypes: Self.fileImportTypes) },
                 importFolder: { beginImport(contentTypes: Self.folderImportTypes) },
                 importPickedGame: { handleImport(.success([$0])) },
-                importPickedContent: { runDlcUpdateImport(from: $0, kind: $1, longPressedGame: nil, manualMatch: nil) },
+                importPickedContent: { runDlcUpdateImport(from: $0, kind: $1, longPressedGame: nil, manualMatch: nil, autoDetect: true) },
                 importKeys: { beginKeysImport() },
                 linkFolder: { beginLink(contentTypes: Self.folderImportTypes) },
                 linkFile: { beginLink(contentTypes: Self.fileImportTypes) },
@@ -750,6 +750,11 @@ struct GameBrowserView: View {
     }
 
     private func playGame(_ game: GameMetadata) {
+        // The last game may still be closing in the background; start this one as soon as that is done
+        if gameManager.isQuitting {
+            gameManager.whenQuitDone { playGame(game) }
+            return
+        }
         guard gameManager.emulationState == .idle else { return }
         if game.isExternal {
             Task {
@@ -1021,7 +1026,8 @@ struct GameBrowserView: View {
         from url: URL,
         kind: DlcUpdateImport.ContentKind,
         longPressedGame: GameMetadata?,
-        manualMatch: GameMetadata?
+        manualMatch: GameMetadata?,
+        autoDetect: Bool = false
     ) {
         Task {
             do {
@@ -1035,6 +1041,9 @@ struct GameBrowserView: View {
                     dlcUpdateSuccessMessage = locf("Added %@ for \"%@\".", kind.displayName, matched.title)
                 }
                 DocumentImport.discardPickerCopy(url)
+            } catch DlcUpdateImport.ImportError.wrongType where autoDetect && kind == .update {
+                // One entry for both: it wasn't an update, so try it as DLC.
+                runDlcUpdateImport(from: url, kind: .dlc, longPressedGame: longPressedGame, manualMatch: manualMatch)
             } catch DlcUpdateImport.ImportError.noBaseGameMatch {
                 if let longPressedGame {
                     pendingManualMatchConfirmation = (source: url, kind: kind, game: longPressedGame)
@@ -1241,7 +1250,7 @@ struct SearchBarPolished: View {
         .espressUSurface(Capsule())
         .onAppear {
             if autoFocus {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { focused = true }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) { focused = true }
             }
         }
         .onValueChange(of: focused) { isFocused in
@@ -1617,23 +1626,20 @@ struct EmulatorViewOptimized: View {
 
                     if gameManager.emulationState == .running {
                         InGameBlowButton(enabled: !isPaused)
-                        HStack(spacing: 6) {
-                            Circle()
-                                .fill((gameManager.frameGenDisplayRate?.output ?? Double(gameManager.frameRate)) >= 20
-                                      ? Color.green : EspressUTheme.alertOnDark)
-                                .frame(width: 8, height: 8)
-                            Text(loc(gameManager.frameRateHUDText))
-                                .font(.footnote.weight(.semibold))
-                                .monospacedDigit()
-                                .foregroundColor(.white)
-                                .lineLimit(1)
+                        if let gameText = gameManager.gameFrameRateHUDText {
+                            // Frame generation on: what the screen shows (marked FG), then
+                            // what the game itself renders.
+                            frameRateBubble(text: gameManager.frameRateHUDText, badge: "FG",
+                                            fps: gameManager.frameGenDisplayRate?.output ?? 0,
+                                            label: "Frame rate with frame generation")
+                            frameRateBubble(text: gameText, badge: nil,
+                                            fps: gameManager.frameGenDisplayRate?.game ?? 0,
+                                            label: "Game frame rate")
+                        } else {
+                            frameRateBubble(text: gameManager.frameRateHUDText, badge: nil,
+                                            fps: gameManager.frameGenDisplayRate?.output ?? Double(gameManager.frameRate),
+                                            label: "Frame rate")
                         }
-                        .padding(.horizontal, 14)
-                        .frame(height: 40)
-                        .espressUSurface(Capsule())
-                        .accessibilityElement(children: .ignore)
-                        .accessibilityLabel("Frame rate")
-                        .accessibilityValue(gameManager.frameRateHUDText)
                     }
                 }
                 .environment(\.colorScheme, .dark)
@@ -1913,6 +1919,33 @@ struct EmulatorViewOptimized: View {
 
     private func setTopBarHidden(_ hidden: Bool) {
         withAnimation(.easeInOut(duration: 0.25)) { topBarHidden = hidden }
+    }
+
+    private func frameRateBubble(text: String, badge: String?, fps: Double, label: String) -> some View {
+        HStack(spacing: 6) {
+            Circle()
+                .fill(fps >= 20 ? Color.green : EspressUTheme.alertOnDark)
+                .frame(width: 8, height: 8)
+            Text(loc(text))
+                .font(.footnote.weight(.semibold))
+                .monospacedDigit()
+                .foregroundColor(.white)
+                .lineLimit(1)
+            if let badge {
+                Text(badge)
+                    .font(.caption2.weight(.bold))
+                    .foregroundColor(.black)
+                    .padding(.horizontal, 5)
+                    .padding(.vertical, 2)
+                    .background(Capsule().fill(Color.white.opacity(0.85)))
+            }
+        }
+        .padding(.horizontal, 14)
+        .frame(height: 40)
+        .espressUSurface(Capsule())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(label)
+        .accessibilityValue(text)
     }
 
     @ViewBuilder private var topBarRevealHandle: some View {

@@ -164,6 +164,8 @@ enum LibraryMetadataCache {
 @MainActor
 class GameManager: ObservableObject {
     @Published private(set) var isQuitting = false
+    /// A game the player tapped while the last one was still closing; it starts as soon as closing is done
+    private var launchAfterQuit: (() -> Void)?
     @Published var games: [GameMetadata] = [] {
         didSet {
             DuplicateInstalls.shared.update(games)
@@ -1037,9 +1039,7 @@ class GameManager: ObservableObject {
             PerGameSettingsStore.shared.applyFullSpeedRenders(for: game.settingsKey)
             cemu_bridge_set_async_shader_compile(
                 PerGameSettingsStore.shared.effectivePreCompileShaders(for: game.settingsKey))
-            cemu_bridge_set_low_power_mode(PerGameSettingsStore.shared.effectiveOneCoreMode(for: game.settingsKey))
             MotionSettings.applyToBridge()
-            cemu_bridge_set_cpu_core_mode(PerGameSettingsStore.shared.effectiveCoreMode(for: game.settingsKey).bridgeValue)
             cemu_bridge_set_cpu_auto_demoted(AutoCoreHistory.isDemotedAtLaunch(gameID: game.settingsKey))
             cemu_bridge_set_vsync_enabled(
                 UserDefaults.standard.object(forKey: "espressu.render.vsync") as? Bool ?? true)
@@ -1245,7 +1245,21 @@ class GameManager: ObservableObject {
                 self.currentGame = nil
                 ActiveGameSettings.end()
                 self.isQuitting = false
+                if let launch = self.launchAfterQuit {
+                    self.launchAfterQuit = nil
+                    launch()
+                }
             }
+        }
+    }
+
+    /// Runs `launch` once the game that is closing has fully stopped (right away when nothing is closing).
+    /// Only the latest tap counts.
+    func whenQuitDone(_ launch: @escaping () -> Void) {
+        if isQuitting {
+            launchAfterQuit = launch
+        } else {
+            launch()
         }
     }
 
@@ -1291,14 +1305,19 @@ class GameManager: ObservableObject {
         return frameRate
     }
 
+    /// The frame rate on screen; with frame generation this includes generated frames.
     var frameRateHUDText: String {
         if let frameGenDisplayRate {
-            if let generated = frameGenDisplayRate.generated {
-                return String(format: "%.1f FPS (FG +%.1f)", frameGenDisplayRate.output, generated)
-            }
-            return String(format: "%.1f FPS", frameGenDisplayRate.output)
+            return String(format: "%.0f FPS", frameGenDisplayRate.output)
         }
         return progress.hudText(wholeFramesPerSecond: frameRate)
+    }
+
+    /// The game's own frame rate, shown in a second bubble while frame generation
+    /// adds frames (and the breakdown is turned on).
+    var gameFrameRateHUDText: String? {
+        guard let frameGenDisplayRate, frameGenDisplayRate.generated != nil else { return nil }
+        return String(format: "%.0f FPS", frameGenDisplayRate.game)
     }
 
     private func startFrameRateMonitor() {
@@ -1375,12 +1394,14 @@ class GameManager: ObservableObject {
 
 struct FrameGenDisplayRate: Equatable {
     var output: Double
+    var game: Double
     var generated: Double?
 
     static func read() -> Self? {
         let rates = cemu_bridge_get_framegen_display_rates()
         guard rates.output > 0 else { return nil }
         return Self(output: (rates.output * 10).rounded() / 10,
+                    game: (rates.game * 10).rounded() / 10,
                     generated: rates.show_breakdown ? (rates.generated * 10).rounded() / 10 : nil)
     }
 }
@@ -1435,11 +1456,9 @@ final class TitleSwitchSettings {
     static func apply(titleId: UInt64) {
         let id = GameMetadata.settingsKey(forTitleId: cemu_bridge_derive_base_title_id(titleId))
         cemu_bridge_set_cpu_auto_demoted(AutoCoreHistory.isDemoted(gameID: id))
-        cemu_bridge_set_cpu_core_mode(PerGameSettingsStore.shared.effectiveCoreMode(for: id).bridgeValue)
         cemu_bridge_set_favour_accuracy(PerGameSettingsStore.shared.effectiveFavourAccuracy(for: id))
         cemu_bridge_set_favour_performance(PerGameSettingsStore.shared.effectiveFavourPerformance(for: id))
         PerGameSettingsStore.shared.applyFullSpeedRenders(for: id)
-        cemu_bridge_set_low_power_mode(PerGameSettingsStore.shared.effectiveOneCoreMode(for: id))
         cemu_bridge_set_async_shader_compile(PerGameSettingsStore.shared.effectivePreCompileShaders(for: id))
         cemu_bridge_set_overlay_position(Int32(PerGameSettingsStore.shared.effectiveOverlayPosition(for: id).rawValue))
         let filters = PerGameSettingsStore.shared.filtersToPush(for: id)

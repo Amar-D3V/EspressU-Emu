@@ -28,10 +28,6 @@ extension PerGameSettingsStore {
             ?? FullSpeedRenders.defaultShaderMode.rawValue) ?? FullSpeedRenders.defaultShaderMode
     }
 
-    var globalOneCoreMode: Bool {
-        UserDefaults.standard.object(forKey: OneCoreMode.storageKey) as? Bool ?? OneCoreMode.defaultValue
-    }
-
     var globalUpscaleFilter: ScaleFilter {
         ScaleFilter(rawValue: UserDefaults.standard.object(forKey: UpscaleFilterSetting.storageKey) as? Int
             ?? UpscaleFilterSetting.defaultValue.rawValue) ?? UpscaleFilterSetting.defaultValue
@@ -77,10 +73,6 @@ extension PerGameSettingsStore {
     func effectiveFullSpeedShaderMode(for gameID: String) -> FullSpeedRenders.ShaderMode {
         activeOverrides(for: gameID).fullSpeedShaderMode.flatMap(FullSpeedRenders.ShaderMode.init(rawValue:))
             ?? globalFullSpeedShaderMode
-    }
-
-    func effectiveOneCoreMode(for gameID: String) -> Bool {
-        activeOverrides(for: gameID).oneCoreMode ?? globalOneCoreMode
     }
 
     func effectiveOverlayPosition(for gameID: String) -> ScreenPosition {
@@ -258,15 +250,6 @@ struct AdvancedGameOptionsSection: View {
                 ForEach(FullSpeedRenders.ShaderMode.allCases) { mode in
                     Text(loc(mode.title)).tag(mode.rawValue)
                 }
-            }
-        }
-        AdvancedOverrideRow(
-            title: loc("One-core mode"),
-            caption: caption(pinned: own.oneCoreMode != nil, settingsValue: onOff(store.globalOneCoreMode)),
-            selection: toggleChoice(\.oneCoreMode)
-        ) {
-            ForEach(Choice.allCases) { choice in
-                Text(loc(choice.title)).tag(choice)
             }
         }
     }

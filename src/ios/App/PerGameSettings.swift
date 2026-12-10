@@ -15,15 +15,12 @@ struct GameOverrides: Codable, Equatable {
 
     var favourAccuracy: Bool?
 
-    var coreMode: String?
-
     var renderScale: String?
     var upscaleFilter: Int?
     var downscaleFilter: Int?
     var favourPerformance: Bool?
     var fullSpeedRenders: Bool?
     var fullSpeedShaderMode: Int?
-    var oneCoreMode: Bool?
     var screenLayout: String?
     var autoHideControls: Bool?
     var performanceOverlay: Bool?
@@ -78,19 +75,6 @@ final class PerGameSettingsStore: ObservableObject {
     func setFavourAccuracy(_ value: Bool?, for gameID: String) {
         var next = overrides(for: gameID)
         next.favourAccuracy = value
-        write(next, for: gameID)
-    }
-
-    func effectiveCoreMode(for gameID: String) -> CoreMode {
-        if let raw = activeOverrides(for: gameID).coreMode, let mode = CoreMode(rawValue: raw) {
-            return mode
-        }
-        return CoreMode.current
-    }
-
-    func setCoreMode(_ value: CoreMode?, for gameID: String) {
-        var next = overrides(for: gameID)
-        next.coreMode = value?.rawValue
         write(next, for: gameID)
     }
 
@@ -268,15 +252,6 @@ struct GameOptionsView: View {
         binding(for: \.favourAccuracy) { store.setFavourAccuracy($0, for: game.settingsKey) }
     }
 
-    private var coreModeChoice: Binding<String> {
-        Binding(
-            get: {
-                guard let raw = store.overrides(for: game.settingsKey).coreMode, CoreMode(rawValue: raw) != nil else { return "" }
-                return raw
-            },
-            set: { store.setCoreMode(CoreMode(rawValue: $0), for: game.settingsKey) })
-    }
-
     private func caption(pinned: Bool, settingsValue: String) -> String {
         pinned
             ? locf("Set for this game only. Settings has it %@.", settingsValue)
@@ -293,20 +268,6 @@ struct GameOptionsView: View {
                 settingsValue: store.globalFavourAccuracy ? "on" : "off")
     }
 
-    private var coreModeCaption: String {
-        guard DeviceCapabilities.current.multicoreViable else { return DeviceCapabilities.oneCoreOnlyText }
-        let base = caption(pinned: store.overrides(for: game.settingsKey).coreMode != nil,
-                           settingsValue: locf("set to %@", CoreMode.current.title))
-        guard store.effectiveCoreMode(for: game.settingsKey) != .single else { return base }
-        if store.effectiveFavourAccuracy(for: game.settingsKey) {
-            return base + " Favour accuracy is on for this game, so it runs on one core whatever this says."
-        }
-        if OneCoreMode.isEnabled {
-            return base + " One-core mode is on in Settings, so games run on one core whatever this says."
-        }
-        return base
-    }
-
     private var overridesSection: some View {
         Section {
             OverridePickerRow(title: loc("Compile shaders in the background"), caption: shaderCaption, selection: shaderChoice) {
@@ -318,13 +279,6 @@ struct GameOptionsView: View {
                 OverridePickerRow(title: loc("Favour accuracy"), caption: favourAccuracyCaption, selection: favourAccuracyChoice) {
                     ForEach(TriState.allCases) { choice in
                         Text(loc(choice.title)).tag(choice)
-                    }
-                }
-                OverridePickerRow(title: loc("CPU cores"), caption: coreModeCaption, selection: coreModeChoice,
-                                  isDisabled: !DeviceCapabilities.current.multicoreViable) {
-                    Text("Use Global Default").tag("")
-                    ForEach(CoreMode.allCases) { mode in
-                        Text(loc(mode.title)).tag(mode.rawValue)
                     }
                 }
             }

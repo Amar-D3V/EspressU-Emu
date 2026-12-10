@@ -1,3 +1,8 @@
+// Copyright (c) 2026 EspressU (https://espressu.dev). EspressU Licence: non-commercial use only.
+// Anything that contains or is derived from this file must be fully open source, keep this file
+// under the EspressU Licence, keep this notice in every copy, and credit EspressU (https://espressu.dev).
+// Full text: LICENSES/EspressU-Licence.txt. Not covered by MPL-2.0.
+
 #include "Common/precompiled.h"
 #include "Cafe/HW/Latte/Renderer/Metal/MetalFrameGen.h"
 #include "Cafe/HW/Latte/Renderer/Metal/MetalFrameGenShaders.h"
@@ -23,6 +28,7 @@
 #include <deque>
 #include <mutex>
 #include <thread>
+#include <vector>
 
 namespace
 {
@@ -31,10 +37,16 @@ namespace
 	constexpr uint32_t kMatchingExtent = 320;
 	constexpr double kHistoryGap = 0.25;
 
-	struct Grid
+	// Matches the shaders' Params.
+	struct Params
+	{
+		float texel[2];
+		float t, unused;
+	};
+
+	struct MaskSize
 	{
 		uint32_t width, height;
-		float phase;
 	};
 
 	id<MTLTexture> makeTexture(id<MTLDevice> device, MTLPixelFormat format, uint32_t width, uint32_t height, MTLTextureUsage usage)
@@ -47,7 +59,7 @@ namespace
 
 	struct Pipelines
 	{
-		id<MTLComputePipelineState> regions, camera, refine, project;
+		id<MTLComputePipelineState> luma, match, scout, seeds, models, consensus, regularize, wide, propagate, upsample, project, hud;
 		std::array<id<MTLRenderPipelineState>, 2> copy{}, interpolate{};
 
 		bool Build(id<MTLDevice> device)
@@ -66,10 +78,18 @@ namespace
 					NSLog(@"EspressU frame generation %@: %@", name, failure);
 				return pipeline;
 			};
-			regions = compute(@"fg_regions");
-			camera = compute(@"fg_camera");
-			refine = compute(@"fg_refine");
+			luma = compute(@"fg_luma");
+			match = compute(@"fg_match");
+			scout = compute(@"fg_scout");
+			seeds = compute(@"fg_seeds");
+			models = compute(@"fg_models");
+			consensus = compute(@"fg_consensus");
+			regularize = compute(@"fg_regularize");
+			wide = compute(@"fg_wide");
+			propagate = compute(@"fg_propagate");
+			upsample = compute(@"fg_upsample");
 			project = compute(@"fg_project");
+			hud = compute(@"fg_hud");
 
 			auto vertex = [library newFunctionWithName:@"fg_vertex"];
 			auto makeRender = [&](NSString* name, MTLPixelFormat format) {
@@ -89,122 +109,211 @@ namespace
 				copy[i] = makeRender(@"fg_copy", format);
 				interpolate[i] = makeRender(@"fg_present", format);
 			}
-			return regions && camera && refine && project && copy[0] && copy[1] && interpolate[0] && interpolate[1];
+			return luma && match && scout && seeds && models && consensus && regularize && wide && propagate && upsample &&
+				project && hud && copy[0] && copy[1] && interpolate[0] && interpolate[1];
 		}
 	};
 
-	void dispatchGrid(id<MTLComputeCommandEncoder> encoder, id<MTLComputePipelineState> pipeline, uint32_t width, uint32_t height)
-	{
-		const NSUInteger x = pipeline.threadExecutionWidth;
-		const NSUInteger y = std::min<NSUInteger>(4, pipeline.maxTotalThreadsPerThreadgroup / x);
-		[encoder dispatchThreads:MTLSizeMake(width, height, 1) threadsPerThreadgroup:MTLSizeMake(x, y, 1)];
-	}
-
+	// The motion between one pair of source images, in both directions, plus the
+	// per-display-slot splat buffers and HUD mask.
 	struct Motion
 	{
+		static constexpr uint32_t kHypotheses = 384;
+
 		struct Direction
 		{
-			id<MTLTexture> regions, field;
-			id<MTLBuffer> model, projection;
+			id<MTLTexture> luma, local, scouts, seeds, models, camera, dense, wide, field, resolved;
+			id<MTLBuffer> splat;
 		};
 		std::array<Direction, 2> directions{};
-		Grid grid{};
+		uint32_t width = 0, height = 0;
+		id<MTLBuffer> mask;
+		uint32_t maskWidth = 0, maskHeight = 0;
 		uint64_t first = 0, second = 0;
 
 		bool Prepare(id<MTLDevice> device, id<MTLTexture> source)
 		{
 			const double scale = std::min(1.0, double(kMatchingExtent) / double(std::max(source.width, source.height)));
-			const uint32_t width = std::max(1u, uint32_t(source.width * scale));
-			const uint32_t height = std::max(1u, uint32_t(source.height * scale));
-			if (grid.width == width && grid.height == height && directions[1].projection)
-				return true;
-			*this = {};
-			grid = {width, height, 0.0f};
-			for (auto& direction : directions)
+			const uint32_t w = std::max(1u, uint32_t(std::ceil(source.width * scale)));
+			const uint32_t h = std::max(1u, uint32_t(std::ceil(source.height * scale)));
+			if (!(width == w && height == h && directions[1].splat))
 			{
+				directions = {};
+				width = w;
+				height = h;
+				first = second = 0;
 				constexpr auto usage = MTLTextureUsageShaderRead | MTLTextureUsageShaderWrite;
-				direction.regions = makeTexture(device, MTLPixelFormatRGBA16Float, (width + 7) / 8, (height + 7) / 8, usage);
-				direction.field = makeTexture(device, MTLPixelFormatRGBA16Float, (width + 3) / 4, (height + 3) / 4, usage);
-				direction.model = [device newBufferWithLength:24 options:MTLResourceStorageModePrivate];
-				direction.projection = [device newBufferWithLength:size_t(width) * height * sizeof(uint32_t) options:MTLResourceStorageModePrivate];
-				if (!direction.regions || !direction.field || !direction.model || !direction.projection)
+				const uint32_t regions[2] = {(w + 7) / 8, (h + 7) / 8}, cells[2] = {(w + 3) / 4, (h + 3) / 4};
+				for (auto& d : directions)
 				{
-					*this = {};
-					return false;
+					d.luma = makeTexture(device, MTLPixelFormatR16Float, w, h, usage);
+					d.local = makeTexture(device, MTLPixelFormatRGBA32Float, regions[0], regions[1], usage);
+					d.scouts = makeTexture(device, MTLPixelFormatRGBA16Float, regions[0], regions[1], usage);
+					d.seeds = makeTexture(device, MTLPixelFormatRGBA32Float, 3, kHypotheses, usage);
+					d.models = makeTexture(device, MTLPixelFormatRGBA16Float, 3, kHypotheses, usage);
+					d.camera = makeTexture(device, MTLPixelFormatRGBA16Float, 3, 1, usage);
+					d.dense = makeTexture(device, MTLPixelFormatRGBA16Float, cells[0], cells[1], usage);
+					d.wide = makeTexture(device, MTLPixelFormatRGBA16Float, (w + 15) / 16, (h + 15) / 16, usage);
+					d.field = makeTexture(device, MTLPixelFormatRGBA16Float, cells[0], cells[1], usage);
+					d.resolved = makeTexture(device, MTLPixelFormatRGBA16Float, w, h, usage);
+					d.splat = [device newBufferWithLength:size_t(w) * h * sizeof(uint32_t) options:MTLResourceStorageModePrivate];
+					if (!d.luma || !d.local || !d.scouts || !d.seeds || !d.models || !d.camera || !d.dense || !d.wide || !d.field || !d.resolved || !d.splat)
+					{
+						directions = {};
+						width = height = 0;
+						return false;
+					}
 				}
 			}
-			return true;
+			const uint32_t outW = (uint32_t)source.width, outH = (uint32_t)source.height;
+			if (!mask || maskWidth != outW || maskHeight != outH)
+			{
+				mask = [device newBufferWithLength:size_t(outW) * outH options:MTLResourceStorageModePrivate];
+				maskWidth = outW;
+				maskHeight = outH;
+			}
+			return mask != nil;
 		}
 
+		// All stages of both directions in one concurrent compute pass. The two
+		// directions share nothing (except the consensus), so each stage of one
+		// overlaps the same stage of the other; barriers separate the stages.
 		void Analyze(id<MTLCommandBuffer> command, const Pipelines& pipelines, id<MTLTexture> a, id<MTLTexture> b, uint64_t idA, uint64_t idB)
 		{
 			if (first == idA && second == idB)
 				return;
 			first = idA;
 			second = idB;
-			for (auto& direction : directions)
+			auto encoder = [command computeCommandEncoderWithDispatchType:MTLDispatchTypeConcurrent];
+			const id<MTLTexture> from[2] = {a, b}, to[2] = {b, a};
+			auto barrier = [&] { [encoder memoryBarrierWithScope:MTLBarrierScopeTextures | MTLBarrierScopeBuffers]; };
+			auto bind = [&](id<MTLComputePipelineState> pipeline, size_t i, id<MTLTexture> t0, id<MTLTexture> t1, id<MTLTexture> t2,
+							 id<MTLTexture> t3 = nil, id<MTLTexture> t4 = nil) {
+				[encoder setComputePipelineState:pipeline];
+				[encoder setTexture:t0 atIndex:0];
+				[encoder setTexture:t1 atIndex:1];
+				[encoder setTexture:t2 atIndex:2];
+				[encoder setTexture:t3 atIndex:3];
+				[encoder setTexture:t4 atIndex:4];
+				[encoder setTexture:from[i] atIndex:5];
+				[encoder setTexture:to[i] atIndex:6];
+			};
+			auto threads = [&](uint32_t x, uint32_t y) {
+				[encoder dispatchThreads:MTLSizeMake(x, y, 1) threadsPerThreadgroup:y == 1 ? MTLSizeMake(64, 1, 1) : MTLSizeMake(8, 8, 1)];
+			};
+			auto groups = [&](uint32_t x, uint32_t y, uint32_t perGroup) {
+				[encoder dispatchThreadgroups:MTLSizeMake(x, y, 1) threadsPerThreadgroup:MTLSizeMake(perGroup, 1, 1)];
+			};
+			auto& d = directions;
+			const uint32_t regionsW = (uint32_t)d[0].local.width, regionsH = (uint32_t)d[0].local.height;
+			const uint32_t cellsW = (uint32_t)d[0].dense.width, cellsH = (uint32_t)d[0].dense.height;
+
+			for (size_t i = 0; i < 2; ++i)
 			{
-				auto regionEncoder = [command computeCommandEncoder];
-				[regionEncoder setComputePipelineState:pipelines.regions];
-				[regionEncoder setTexture:a atIndex:0];
-				[regionEncoder setTexture:b atIndex:1];
-				[regionEncoder setTexture:direction.regions atIndex:2];
-				[regionEncoder setBytes:&grid length:sizeof(grid) atIndex:0];
-				dispatchGrid(regionEncoder, pipelines.regions, (uint32_t)direction.regions.width, (uint32_t)direction.regions.height);
-				[regionEncoder endEncoding];
-
-				auto cameraEncoder = [command computeCommandEncoder];
-				[cameraEncoder setComputePipelineState:pipelines.camera];
-				[cameraEncoder setTexture:direction.regions atIndex:0];
-				[cameraEncoder setBuffer:direction.model offset:0 atIndex:0];
-				[cameraEncoder dispatchThreadgroups:MTLSizeMake(1, 1, 1) threadsPerThreadgroup:MTLSizeMake(32, 1, 1)];
-				[cameraEncoder endEncoding];
-
-				auto refineEncoder = [command computeCommandEncoder];
-				[refineEncoder setComputePipelineState:pipelines.refine];
-				[refineEncoder setTexture:a atIndex:0];
-				[refineEncoder setTexture:b atIndex:1];
-				[refineEncoder setTexture:direction.regions atIndex:2];
-				[refineEncoder setTexture:direction.field atIndex:3];
-				[refineEncoder setBytes:&grid length:sizeof(grid) atIndex:0];
-				[refineEncoder setBuffer:direction.model offset:0 atIndex:1];
-				dispatchGrid(refineEncoder, pipelines.refine, (uint32_t)direction.field.width, (uint32_t)direction.field.height);
-				[refineEncoder endEncoding];
-				std::swap(a, b);
+				bind(pipelines.luma, i, from[i], d[i].luma, nil);
+				threads(width, height);
 			}
+			barrier();
+			for (size_t i = 0; i < 2; ++i)
+			{
+				bind(pipelines.match, i, d[i].luma, nil, d[i].local);
+				groups((regionsW + 1) / 2, regionsH, 64);
+			}
+			barrier();
+			for (size_t i = 0; i < 2; ++i)
+			{
+				bind(pipelines.scout, i, d[i].local, d[i].luma, d[i].scouts);
+				groups((regionsW + 3) / 4, (regionsH + 3) / 4, 256);
+			}
+			barrier();
+			for (size_t i = 0; i < 2; ++i)
+			{
+				bind(pipelines.seeds, i, d[i].scouts, d[i].seeds, nil);
+				threads(kHypotheses, 1);
+			}
+			barrier();
+			for (size_t i = 0; i < 2; ++i)
+			{
+				bind(pipelines.models, i, d[i].seeds, d[i].models, d[i].scouts, d[i].luma);
+				groups(kHypotheses, 1, 64);
+			}
+			barrier();
+			bind(pipelines.consensus, 0, d[0].models, d[1].models, d[0].camera, d[1].camera, d[0].luma);
+			threads(1, 1);
+			barrier();
+			for (size_t i = 0; i < 2; ++i)
+			{
+				bind(pipelines.regularize, i, d[i].scouts, d[i].luma, d[i].dense, d[i].camera);
+				groups((cellsW + 1) / 2, cellsH, 64);
+			}
+			barrier();
+			for (size_t i = 0; i < 2; ++i)
+			{
+				bind(pipelines.wide, i, d[i].dense, d[i].luma, d[i].wide, d[i].camera);
+				groups((uint32_t)d[i].wide.width, (uint32_t)d[i].wide.height, 64);
+			}
+			barrier();
+			for (size_t i = 0; i < 2; ++i)
+			{
+				bind(pipelines.propagate, i, d[i].wide, d[i].luma, d[i].field, d[i].camera, d[i].dense);
+				groups((cellsW + 1) / 2, cellsH, 64);
+			}
+			barrier();
+			for (size_t i = 0; i < 2; ++i)
+			{
+				bind(pipelines.upsample, i, d[i].field, nil, d[i].resolved);
+				threads(width, height);
+			}
+			[encoder endEncoding];
 		}
 
-		void Project(id<MTLCommandBuffer> command, const Pipelines& pipelines, id<MTLTexture> a, id<MTLTexture> b, float phase)
+		// Per display slot: splat both directions to time t and build the HUD mask.
+		void Project(id<MTLCommandBuffer> command, const Pipelines& pipelines, id<MTLTexture> a, id<MTLTexture> b, float t)
 		{
 			auto clear = [command blitCommandEncoder];
-			for (const auto& direction : directions)
-				[clear fillBuffer:direction.projection range:NSMakeRange(0, direction.projection.length) value:0];
+			for (const auto& d : directions)
+				[clear fillBuffer:d.splat range:NSMakeRange(0, d.splat.length) value:0];
+			[clear fillBuffer:mask range:NSMakeRange(0, mask.length) value:0];
 			[clear endEncoding];
 
-			Grid params = grid;
-			for (size_t i = 0; i < directions.size(); ++i)
+			auto encoder = [command computeCommandEncoderWithDispatchType:MTLDispatchTypeConcurrent];
+			[encoder setComputePipelineState:pipelines.project];
+			for (size_t i = 0; i < 2; ++i)
 			{
-				auto encoder = [command computeCommandEncoder];
-				params.phase = i == 0 ? phase : 1.0f - phase;
-				[encoder setComputePipelineState:pipelines.project];
-				[encoder setTexture:a atIndex:0];
-				[encoder setTexture:b atIndex:1];
-				[encoder setTexture:directions[i].field atIndex:2];
-				[encoder setTexture:directions[1 - i].field atIndex:3];
+				const Params params{{1.0f / width, 1.0f / height}, i == 0 ? t : 1.0f - t, 0.0f};
+				[encoder setTexture:i == 0 ? a : b atIndex:0];
+				[encoder setTexture:i == 0 ? b : a atIndex:1];
+				[encoder setTexture:directions[i].resolved atIndex:2];
+				[encoder setTexture:directions[1 - i].resolved atIndex:3];
+				[encoder setTexture:directions[i].camera atIndex:4];
 				[encoder setBytes:&params length:sizeof(params) atIndex:0];
-				[encoder setBuffer:directions[i].projection offset:0 atIndex:1];
-				dispatchGrid(encoder, pipelines.project, grid.width, grid.height);
-				[encoder endEncoding];
-				std::swap(a, b);
+				[encoder setBuffer:directions[i].splat offset:0 atIndex:1];
+				[encoder dispatchThreads:MTLSizeMake(width, height, 1) threadsPerThreadgroup:MTLSizeMake(8, 8, 1)];
 			}
+			const MaskSize size{maskWidth, maskHeight};
+			[encoder setComputePipelineState:pipelines.hud];
+			[encoder setTexture:a atIndex:0];
+			[encoder setTexture:b atIndex:1];
+			[encoder setBuffer:mask offset:0 atIndex:0];
+			[encoder setBytes:&size length:sizeof(size) atIndex:1];
+			[encoder dispatchThreads:MTLSizeMake(maskWidth, maskHeight, 1) threadsPerThreadgroup:MTLSizeMake(8, 8, 1)];
+			[encoder endEncoding];
 		}
-	};
 
-	struct Image
-	{
-		id<MTLTexture> texture;
-		uint64_t id = 0;
-		double time = 0.0;
+		void Bind(id<MTLRenderCommandEncoder> render, id<MTLTexture> a, id<MTLTexture> b, float t) const
+		{
+			const Params params{{1.0f / width, 1.0f / height}, t, 0.0f};
+			const MaskSize size{maskWidth, maskHeight};
+			[render setFragmentTexture:a atIndex:0];
+			[render setFragmentTexture:b atIndex:1];
+			[render setFragmentTexture:directions[0].resolved atIndex:2];
+			[render setFragmentTexture:directions[1].resolved atIndex:3];
+			[render setFragmentBytes:&params length:sizeof(params) atIndex:0];
+			[render setFragmentBuffer:directions[0].splat offset:0 atIndex:1];
+			[render setFragmentBuffer:directions[1].splat offset:0 atIndex:2];
+			[render setFragmentBuffer:mask offset:0 atIndex:3];
+			[render setFragmentBytes:&size length:sizeof(size) atIndex:4];
+		}
 	};
 
 	struct DisplayMeter
@@ -212,6 +321,7 @@ namespace
 		std::mutex mutex;
 		uint64_t session = 0;
 		std::deque<std::pair<double, bool>> presentations;
+		std::deque<double> sources;
 
 		uint64_t Reset()
 		{
@@ -245,9 +355,28 @@ namespace
 			const double span = presentations.back().first - presentations.front().first;
 			if (span < 0.1)
 				return {};
-			const size_t generated = std::count_if(std::next(presentations.begin()), presentations.end(),
-				[](const auto& entry) { return entry.second; });
-			return {double(presentations.size() - 1) / span, double(generated) / span};
+			// What frame generation adds is what the screen shows beyond what the game
+			// delivers. Counting the presents that were interpolated instead says "all
+			// of them" whenever the game rate does not divide the display rate (27 fps
+			// on 60 Hz): no slot then lands exactly on a game frame, though every game
+			// frame still reaches the screen inside the blends.
+			while (!sources.empty() && now - sources.front() > 1.0)
+				sources.pop_front();
+			const double output = double(presentations.size() - 1) / span;
+			double game = 0.0;
+			if (sources.size() >= 2 && sources.back() - sources.front() >= 0.1)
+				game = double(sources.size() - 1) / (sources.back() - sources.front());
+			game = std::min(game, output);
+			return {output, std::max(0.0, output - game), game};
+		}
+
+		// A game frame handed to the frame generator.
+		void Source(double time)
+		{
+			std::lock_guard lock(mutex);
+			while (!sources.empty() && time - sources.front() > 1.0)
+				sources.pop_front();
+			sources.push_back(time);
 		}
 	};
 
@@ -257,54 +386,155 @@ namespace
 		return value;
 	}
 
+
+	// One captured TV image. It counts as ready only once the game's command buffer
+	// that drew it has finished on the GPU; that is read from the buffer itself on
+	// each display tick, never from a completion handler, which runs late when the
+	// CPU is saturated (the interpreter).
+	struct Image
+	{
+		id<MTLTexture> texture;
+		id<MTLCommandBuffer> producer;
+		uint64_t id = 0;
+		double time = 0.0;
+		bool measured = false;
+	};
+
+	// The display timeline the generated pictures are sampled on.
+	struct Timeline
+	{
+		double interval = 0.0, lastSubmit = 0.0, playback = 0.0, phaseOffset = 0.0;
+		uint32_t samples = 0;
+		std::array<double, 30> readyDelays{};
+		size_t nextDelay = 0;
+
+		void Reset()
+		{
+			*this = {};
+		}
+
+		// Returns true when the source timing broke (a hitch or a pause): the
+		// history then no longer describes one continuous motion.
+		bool Submitted(double time)
+		{
+			const double delta = time - lastSubmit;
+			const bool broken = lastSubmit > 0.0 && (delta <= 0.0 || delta > kHistoryGap);
+			if (broken)
+				Reset();
+			else if (lastSubmit > 0.0 && delta >= 1.0 / 240.0)
+			{
+				interval = samples ? 0.9 * interval + 0.1 * delta : delta;
+				++samples;
+			}
+			lastSubmit = time;
+			return broken;
+		}
+
+		void Ready(double delay)
+		{
+			readyDelays[nextDelay] = std::clamp(delay, 0.0, 0.15);
+			nextDelay = (nextDelay + 1) % readyDelays.size();
+		}
+
+		// The slowest recent image, not the average: planning with the average
+		// leaves every slower than average image late, and each late image costs a
+		// generated picture.
+		double ReadyDelay() const
+		{
+			return *std::max_element(readyDelays.begin(), readyDelays.end());
+		}
+
+		bool Interpolates(double period) const
+		{
+			return samples >= 2 && interval > period * 1.15;
+		}
+
+		// How many display slots one source frame spans when that is a steady whole
+		// number (60 -> 120: 2), else 0.
+		unsigned Steps(double period) const
+		{
+			if (!Interpolates(period))
+				return 0;
+			const double ratio = interval / period, steps = std::round(ratio);
+			return steps >= 2.0 && std::abs(ratio - steps) <= 0.03 * steps ? unsigned(steps) : 0u;
+		}
+
+		// The source time shown at this display time. It trails the display by one
+		// source interval plus the slowest recent GPU completion, so both images of
+		// the pair exist. It never moves backwards: when images arrive later than
+		// before, the picture holds until the reserve has grown back.
+		double Playback(double displayTime, double period)
+		{
+			const double desired = displayTime - (interval + std::min(ReadyDelay(), interval) + period + 0.002) + phaseOffset;
+			playback = std::max(playback, desired);
+			return playback;
+		}
+
+		// With a whole number of slots per source frame, slots should land exactly on
+		// the originals and the even steps in between. A position halfway between two
+		// steps would flip between them and show one original twice, so the timeline
+		// drifts slowly onto the grid.
+		void Nudge(double seconds)
+		{
+			phaseOffset = std::clamp(phaseOffset + 0.2 * seconds, -0.5 * interval, 0.5 * interval);
+		}
+	};
+
+
 	struct Presenter
 	{
 		id<MTLDevice> device;
 		CAMetalLayer* layer;
 		id<MTLCommandQueue> queue;
 		Pipelines pipelines;
-		Motion motion;
+		// Playback trails the newest image by up to two source intervals, so the pair
+		// on screen can be two pairs behind the one the prefetch analyses. With two
+		// slots the prefetch then evicted the pair still being shown, and every present
+		// re-ran the whole analysis inline.
+		std::array<Motion, 3> motions;
+		size_t lastMotion = 0;
 		std::mutex mutex;
 		std::condition_variable wake;
 		std::deque<std::shared_ptr<Image>> history;
+		Timeline timeline;
 		std::atomic<bool> ready{false}, failed{false}, stopped{false};
 		std::atomic<unsigned> inFlight{0};
-		std::atomic<double> gpuCooldownUntil{0.0};
-		uint64_t generation = 0, meterSession = 0, tick = 0;
-		double target = 0.0, refresh = 1.0 / 60.0, interval = 0.0, gpuLag = 0.0;
-		uint64_t lastReal = 0, presentedGeneration = 0;
-		double lastSourceTime = 0.0;
+		std::array<id<MTLCommandBuffer>, 4> recent{};
+		size_t recentNext = 0;
 
-		void Publish(const std::shared_ptr<Image>& image, uint64_t epoch, bool success)
+		// Presents still on the GPU, read from the buffers themselves: completion
+		// handlers run late on a saturated CPU (the interpreter) and would make the
+		// queue look full.
+		unsigned Pending() const
+		{
+			unsigned pending = 0;
+			for (id<MTLCommandBuffer> command : recent)
+				if (command && command.status < MTLCommandBufferStatusCompleted)
+					++pending;
+			return pending;
+		}
+		uint64_t generation = 0, meterSession = 0, tick = 0;
+		double target = 0.0, refresh = 1.0 / 60.0;
+		// What the display shows: the original image id, or the pair and step of a
+		// generated picture, so the same picture is never sent twice.
+		uint64_t shownFirst = 0, shownSecond = 0, shownGeneration = 0;
+		double shownPosition = -1.0;
+		double lastSlot = 0.0;
+
+		void Submit(const std::shared_ptr<Image>& image)
 		{
 			std::lock_guard lock(mutex);
-			if (stopped.load() || generation != epoch)
+			if (stopped.load())
 				return;
-			if (!success)
+			if (timeline.Submitted(image->time))
 			{
-				failed.store(true);
-				HostTuning::Count(HostTuning::GetStats().fgFailures);
-				return;
+				history.clear();
+				++generation;
+				meterSession = meter().Reset();
 			}
-			if (!history.empty())
-			{
-				const double delta = image->time - history.back()->time;
-				if (delta <= 0.0)
-					return;
-				if (delta > kHistoryGap)
-				{
-					history.clear();
-					interval = 0.0;
-					++generation;
-					meterSession = meter().Reset();
-				}
-				else
-					interval = interval == 0.0 ? delta : 0.9 * interval + 0.1 * delta;
-			}
-			const double latency = std::clamp(CACurrentMediaTime() - image->time, 0.0, 0.15);
-			gpuLag = gpuLag == 0.0 ? latency : 0.9 * gpuLag + 0.1 * latency;
 			history.push_back(image);
-			if (history.size() > kHistory)
+			// One more than a pair needs plus the newest, which may still be on the GPU.
+			while (history.size() > kHistory)
 				history.pop_front();
 		}
 
@@ -318,6 +548,7 @@ namespace
 				refresh = displayPeriod;
 				++tick;
 			}
+			HostTuning::Count(HostTuning::GetStats().fgTicks);
 			wake.notify_one();
 		}
 	};
@@ -334,6 +565,7 @@ namespace
 {
 	std::weak_ptr<Presenter> _presenter;
 	CADisplayLink* _link;
+	NSThread* _thread;
 }
 
 - (instancetype)initWithPresenter:(std::weak_ptr<Presenter>)presenter
@@ -343,26 +575,68 @@ namespace
 	return self;
 }
 
+// The display link runs on its own thread: on the main run loop its callbacks wait
+// behind UI work, and every late or skipped callback is a lost display slot.
+- (void)runClock
+{
+	@autoreleasepool
+	{
+		pthread_set_qos_class_self_np(QOS_CLASS_USER_INTERACTIVE, 0);
+		NSRunLoop* loop = NSRunLoop.currentRunLoop;
+		[loop addPort:[NSMachPort port] forMode:NSDefaultRunLoopMode];
+		while (!NSThread.currentThread.cancelled)
+		{
+			@autoreleasepool
+			{
+				[loop runMode:NSDefaultRunLoopMode beforeDate:NSDate.distantFuture];
+			}
+		}
+	}
+}
+
+- (void)attach:(CADisplayLink*)link
+{
+	if (NSThread.currentThread.cancelled)
+	{
+		[link invalidate];
+		return;
+	}
+	_link = link;
+	[link addToRunLoop:NSRunLoop.currentRunLoop forMode:NSDefaultRunLoopMode];
+}
+
+- (void)detach
+{
+	[_link invalidate];
+	_link = nil;
+	CFRunLoopStop(CFRunLoopGetCurrent());
+}
+
 - (void)start
 {
 	auto presenter = _presenter.lock();
-	if (!presenter || presenter->stopped.load())
+	if (!presenter || presenter->stopped.load() || _thread)
 		return;
 	id delegate = presenter->layer.delegate;
 	UIView* view = [delegate isKindOfClass:UIView.class] ? (UIView*)delegate : nil;
 	UIWindowScene* scene = view.window.windowScene;
+	CADisplayLink* link = nil;
 	// UIWindowScene's own display link only exists in the iOS 27 SDK; older SDKs (the CI's Xcode 26) use the screen's one
 #if defined(__IPHONE_27_0) && __IPHONE_OS_VERSION_MAX_ALLOWED >= __IPHONE_27_0
 	if (@available(iOS 27.0, *))
-		_link = [scene displayLinkWithTarget:self selector:@selector(tick:)];
+		link = [scene displayLinkWithTarget:self selector:@selector(tick:)];
 	else
 #endif
-		_link = [scene.screen displayLinkWithTarget:self selector:@selector(tick:)];
-	if (!_link)
-		_link = [CADisplayLink displayLinkWithTarget:self selector:@selector(tick:)];
+		link = [scene.screen displayLinkWithTarget:self selector:@selector(tick:)];
+	if (!link)
+		link = [CADisplayLink displayLinkWithTarget:self selector:@selector(tick:)];
 	const float maximum = scene ? float(scene.screen.maximumFramesPerSecond) : 120.0f;
-	_link.preferredFrameRateRange = CAFrameRateRangeMake(std::min(60.0f, maximum), maximum, maximum);
-	[_link addToRunLoop:NSRunLoop.mainRunLoop forMode:NSRunLoopCommonModes];
+	link.preferredFrameRateRange = CAFrameRateRangeMake(std::min(60.0f, maximum), maximum, maximum);
+	_thread = [[NSThread alloc] initWithTarget:self selector:@selector(runClock) object:nil];
+	_thread.name = @"EspressU frame generation clock";
+	_thread.qualityOfService = NSQualityOfServiceUserInteractive;
+	[_thread start];
+	[self performSelector:@selector(attach:) onThread:_thread withObject:link waitUntilDone:NO];
 }
 
 - (void)tick:(CADisplayLink*)link
@@ -373,77 +647,46 @@ namespace
 
 - (void)stop
 {
-	[_link invalidate];
-	_link = nil;
+	if (!_thread)
+		return;
+	[_thread cancel];
+	[self performSelector:@selector(detach) onThread:_thread withObject:nil waitUntilDone:NO];
+	_thread = nil;
 }
 @end
 #endif
 
 namespace
 {
-	void Present(const std::shared_ptr<Presenter>& state)
+	Motion* MotionFor(Presenter& state, const std::shared_ptr<Image>& a, const std::shared_ptr<Image>& b)
 	{
-		std::shared_ptr<Image> a, b;
-		double phase = 0.0, target = 0.0, refresh = 0.0, sourceTime = 0.0;
-		uint64_t generation = 0, epoch = 0;
-		bool interpolate = false;
-		{
-			std::lock_guard lock(state->mutex);
-			if (state->history.empty() || state->failed.load() ||
-				CACurrentMediaTime() - state->history.back()->time > kHistoryGap)
-				return;
+		for (auto& motion : state.motions)
+			if (motion.first == a->id && motion.second == b->id)
+				return &motion;
+		state.lastMotion = (state.lastMotion + 1) % state.motions.size();
+		return &state.motions[state.lastMotion];
+	}
 
-			target = state->target;
-			refresh = state->refresh;
-			generation = state->generation;
-			epoch = state->meterSession;
-			if (generation != state->presentedGeneration)
-			{
-				state->presentedGeneration = generation;
-				state->lastReal = 0;
-				state->lastSourceTime = 0.0;
-			}
-			b = state->history.back();
-			sourceTime = b->time;
-			if (state->interval > state->refresh * 1.15 && state->history.size() >= 2 &&
-				target >= state->gpuCooldownUntil.load() &&
-				NSProcessInfo.processInfo.thermalState < NSProcessInfoThermalStateSerious)
-			{
-				const double sample = target - state->refresh - state->interval - std::min(state->gpuLag, state->interval);
-				for (size_t i = 1; i < state->history.size(); ++i)
-				{
-					const auto& first = state->history[i - 1];
-					const auto& second = state->history[i];
-					if (sample < first->time || sample > second->time)
-						continue;
-					phase = (sample - first->time) / (second->time - first->time);
-					a = first;
-					b = second;
-					sourceTime = sample;
-					// Give each source image its nearest display slot. At
-					// 30 -> 60 the other slot is the interpolated picture.
-					const double snap = refresh * 0.5;
-					const bool showFirst = sample - first->time <= snap;
-					interpolate = !showFirst && second->time - sample > snap;
-					if (showFirst)
-						b = a;
-					break;
-				}
-				// Once playing on the delayed timeline, an underrun holds the
-				// previous picture rather than jumping ahead to the newest one.
-				if (!a && state->lastSourceTime > 0.0 && sample < b->time)
-					return;
-			}
-			if (sourceTime <= state->lastSourceTime || (!interpolate && b->id == state->lastReal))
-				return;
-		}
-
-		if (state->inFlight.load() >= 2 || CACurrentMediaTime() > target)
+	// Blocks take the presenter by value: GPU callbacks can outlive the presenter
+	// thread, and a captured reference would then point at freed memory.
+	void Present(std::shared_ptr<Presenter> state)
+	{
+		if (state->failed.load())
+			return;
+		if (state->Pending() >= 2)
 		{
 			HostTuning::Count(HostTuning::GetStats().fgBacklog);
 			return;
 		}
+		// Take the drawable first and let it pace the presenter. The layer has three:
+		// one on screen, one queued, and the third comes free only at a refresh, so
+		// nextDrawable returns around a vsync (reports: ~7-9 ms of 8.3). Choosing the
+		// picture before that wait made it late by the time it could be drawn; chosen
+		// after it, it is meant for a slot that is still ahead.
+		const double waitStart = CACurrentMediaTime();
 		auto drawable = [state->layer nextDrawable];
+		HostTuning::Count(HostTuning::GetStats().fgDrawableWaitUs, uint64_t((CACurrentMediaTime() - waitStart) * 1e6));
+		HostTuning::Count(HostTuning::GetStats().fgDrawableCalls);
 		if (!drawable)
 		{
 			HostTuning::Count(HostTuning::GetStats().fgDrawableWaits);
@@ -452,31 +695,131 @@ namespace
 		if (state->stopped.load() || state->failed.load() || PerfTelemetry::AppInBackground().load() ||
 			!(WindowSystem::GetWindowInfo().visible_outputs.load() & 1u))
 			return;
-		if (CACurrentMediaTime() > target + refresh)
+
+		std::shared_ptr<Image> a, b;
+		double position = 1.0, target = 0.0, refresh = 0.0;
+		uint64_t generation = 0, epoch = 0;
+		unsigned steps = 0;
 		{
-			HostTuning::Count(HostTuning::GetStats().fgBacklog);
-			return;
+			std::lock_guard lock(state->mutex);
+			refresh = state->refresh;
+			// The first display slot at least a fifth of a refresh from now (the GPU work
+			// takes ~1 ms), and never one that already has a picture.
+			const double now = CACurrentMediaTime();
+			target = state->target;
+			if (target < now + 0.2 * refresh)
+				target += std::ceil((now + 0.2 * refresh - target) / refresh) * refresh;
+			if (target < state->lastSlot + 0.5 * refresh)
+				target = state->lastSlot + refresh;
+			generation = state->generation;
+			epoch = state->meterSession;
+			if (state->shownGeneration != generation)
+			{
+				state->shownGeneration = generation;
+				state->shownFirst = state->shownSecond = 0;
+				state->shownPosition = -1.0;
+			}
+
+			// Collect the images the GPU has finished, oldest first.
+			std::vector<std::shared_ptr<Image>> ready;
+			for (const auto& image : state->history)
+			{
+				const auto status = image->producer.status;
+				if (status == MTLCommandBufferStatusError)
+					continue;
+				if (status != MTLCommandBufferStatusCompleted)
+					break;
+				if (!image->measured)
+				{
+					image->measured = true;
+					const double end = image->producer.GPUEndTime;
+					if (end > 0.0)
+						state->timeline.Ready(end - image->time);
+				}
+				ready.push_back(image);
+			}
+			if (ready.empty() || CACurrentMediaTime() - ready.back()->time > kHistoryGap)
+				return;
+
+			if (!state->timeline.Interpolates(refresh))
+			{
+				// The game already runs at the display rate: show the newest image.
+				a = b = ready.back();
+			}
+			else
+			{
+				const double playback = state->timeline.Playback(target, refresh);
+				if (playback <= ready.front()->time)
+				{
+					a = b = ready.front();
+					HostTuning::Count(HostTuning::GetStats().fgStarved);
+				}
+				else
+				{
+					a = b = ready.back();
+					for (size_t i = 1; i < ready.size(); ++i)
+					{
+						if (playback > ready[i]->time)
+							continue;
+						a = ready[i - 1];
+						b = ready[i];
+						const double span = b->time - a->time;
+						position = span > 0.0 ? std::clamp((playback - a->time) / span, 0.0, 1.0) : 1.0;
+						break;
+					}
+					if (a == b)
+						HostTuning::Count(HostTuning::GetStats().fgStarved);
+				}
+				steps = state->timeline.Steps(refresh);
+				if (steps && a != b)
+				{
+					const double locked = std::round(position * steps) / steps;
+					state->timeline.Nudge((locked - position) * (b->time - a->time));
+					position = locked;
+				}
+			}
+			if (position <= 0.001)
+				b = a;
+			if (position >= 0.999 || a == b)
+			{
+				a = b;
+				position = 1.0;
+			}
+			// The display keeps showing the last picture: sending it again would only
+			// hold another drawable from the three the layer has.
+			if (a->id == state->shownFirst && b->id == state->shownSecond && std::abs(position - state->shownPosition) < 1e-3)
+			{
+				HostTuning::Count(HostTuning::GetStats().fgRepeated);
+				return;
+			}
 		}
 
 		auto output = drawable.texture;
 		if (output.width != b->texture.width || output.height != b->texture.height ||
 			output.pixelFormat != b->texture.pixelFormat)
 			return;
-		{
-			std::lock_guard lock(state->mutex);
-			if (generation != state->generation)
-				return;
-		}
 
 		auto command = [state->queue commandBuffer];
 		if (!command)
 			return;
 		const size_t format = output.pixelFormat == MTLPixelFormatBGRA8Unorm_sRGB ? 1 : 0;
-		interpolate = interpolate && state->motion.Prepare(state->device, b->texture);
+		bool interpolate = a != b;
+		Motion* motion = nullptr;
 		if (interpolate)
 		{
-			state->motion.Analyze(command, state->pipelines, a->texture, b->texture, a->id, b->id);
-			state->motion.Project(command, state->pipelines, a->texture, b->texture, float(phase));
+			motion = MotionFor(*state, a, b);
+			interpolate = motion->Prepare(state->device, b->texture);
+			if (interpolate)
+			{
+				motion->Analyze(command, state->pipelines, a->texture, b->texture, a->id, b->id);
+				motion->Project(command, state->pipelines, a->texture, b->texture, float(position));
+			}
+			else
+			{
+				a = position < 0.5 ? a : b;
+				b = a;
+				position = 1.0;
+			}
 		}
 
 		auto pass = [MTLRenderPassDescriptor renderPassDescriptor];
@@ -493,15 +836,7 @@ namespace
 		[render setRenderPipelineState:interpolate ? state->pipelines.interpolate[format] : state->pipelines.copy[format]];
 		if (interpolate)
 		{
-			Grid params = state->motion.grid;
-			params.phase = float(phase);
-			[render setFragmentTexture:a->texture atIndex:0];
-			[render setFragmentTexture:b->texture atIndex:1];
-			[render setFragmentTexture:state->motion.directions[0].field atIndex:2];
-			[render setFragmentTexture:state->motion.directions[1].field atIndex:3];
-			[render setFragmentBytes:&params length:sizeof(params) atIndex:0];
-			[render setFragmentBuffer:state->motion.directions[0].projection offset:0 atIndex:1];
-			[render setFragmentBuffer:state->motion.directions[1].projection offset:0 atIndex:2];
+			motion->Bind(render, a->texture, b->texture, float(position));
 		}
 		else
 			[render setFragmentTexture:b->texture atIndex:0];
@@ -518,35 +853,95 @@ namespace
 				state->failed.store(true);
 				HostTuning::Count(HostTuning::GetStats().fgFailures);
 			}
-			else if (interpolate && finished.GPUEndTime - finished.GPUStartTime > refresh * 0.8)
-				state->gpuCooldownUntil.store(CACurrentMediaTime() + 0.5);
+			else if (interpolate && finished.GPUEndTime > finished.GPUStartTime)
+			{
+				HostTuning::Count(HostTuning::GetStats().fgGenerateUs, uint64_t((finished.GPUEndTime - finished.GPUStartTime) * 1e6));
+				HostTuning::Count(HostTuning::GetStats().fgGenerateCount);
+			}
 		}];
 		[drawable addPresentedHandler:^(id<MTLDrawable> shown) {
 			const double time = shown.presentedTime;
-			if (time > 0.0 && !state->stopped.load())
+			if (state->stopped.load())
+				return;
+			if (!(time > 0.0))
 			{
-				meter().Record(epoch, time, interpolate);
-				PerfTelemetry::Get().tvPresents.fetch_add(1, std::memory_order_relaxed);
-				LatteWait::Get().presentedFrames.fetch_add(1, std::memory_order_relaxed);
-				if (interpolate)
-					HostTuning::Count(HostTuning::GetStats().fgGenerated);
+				HostTuning::Count(HostTuning::GetStats().fgNotShown);
+				return;
 			}
+			meter().Record(epoch, time, interpolate);
+			PerfTelemetry::Get().tvPresents.fetch_add(1, std::memory_order_relaxed);
+			LatteWait::Get().presentedFrames.fetch_add(1, std::memory_order_relaxed);
+			if (interpolate)
+				HostTuning::Count(HostTuning::GetStats().fgGenerated);
 		}];
 
 		{
 			std::lock_guard lock(state->mutex);
 			if (state->stopped.load() || generation != state->generation)
 				return;
+			state->shownFirst = a->id;
+			state->shownSecond = b->id;
+			state->shownPosition = position;
+			state->lastSlot = target;
 		}
 		state->inFlight.fetch_add(1);
-		state->lastSourceTime = sourceTime;
-		if (!interpolate)
-			state->lastReal = b->id;
-		[command presentDrawable:drawable atTime:std::max(target, CACurrentMediaTime())];
+		state->recent[state->recentNext] = command;
+		state->recentNext = (state->recentNext + 1) % state->recent.size();
+		// Present as soon as the GPU is done, i.e. at the next vsync, which is the slot
+		// the picture was made for. Scheduling it further out with atTime: only kept
+		// more drawables queued: nextDrawable then waited ~11 ms and the output settled
+		// at ~90 fps on a 120 Hz display.
+		[command presentDrawable:drawable];
 		[command commit];
 	}
 
-	void RunPresenter(const std::shared_ptr<Presenter>& state)
+	// Runs the motion analysis of the newest finished pair as soon as it exists, in
+	// its own command buffer, so the generated pictures only pay for projecting.
+	void Prefetch(std::shared_ptr<Presenter> state)
+	{
+		std::shared_ptr<Image> a, b;
+		{
+			std::lock_guard lock(state->mutex);
+			if (state->failed.load() || !state->timeline.Interpolates(state->refresh))
+				return;
+			for (const auto& image : state->history)
+			{
+				if (image->producer.status != MTLCommandBufferStatusCompleted)
+					break;
+				a = b;
+				b = image;
+			}
+			if (!a || !b)
+				return;
+		}
+		for (const auto& motion : state->motions)
+			if (motion.first == a->id && motion.second == b->id)
+				return;
+		auto* motion = MotionFor(*state, a, b);
+		if (!motion->Prepare(state->device, b->texture))
+			return;
+		auto command = [state->queue commandBuffer];
+		if (!command)
+			return;
+		motion->Analyze(command, state->pipelines, a->texture, b->texture, a->id, b->id);
+		[command addCompletedHandler:^(id<MTLCommandBuffer> finished) {
+			(void)a;
+			(void)b;
+			if (finished.status == MTLCommandBufferStatusError)
+			{
+				state->failed.store(true);
+				HostTuning::Count(HostTuning::GetStats().fgFailures);
+			}
+			else if (finished.GPUEndTime > finished.GPUStartTime)
+			{
+				HostTuning::Count(HostTuning::GetStats().fgAnalysisUs, uint64_t((finished.GPUEndTime - finished.GPUStartTime) * 1e6));
+				HostTuning::Count(HostTuning::GetStats().fgAnalysisCount);
+			}
+		}];
+		[command commit];
+	}
+
+	void RunPresenter(std::shared_ptr<Presenter> state)
 	{
 		@autoreleasepool
 		{
@@ -568,13 +963,18 @@ namespace
 			state->wake.wait(lock, [&] { return state->stopped.load() || seen != state->tick; });
 			if (state->stopped.load())
 				break;
+			if (seen != 0 && state->tick > seen + 1)
+				HostTuning::GetStats().fgMissedTicks.fetch_add(state->tick - seen - 1, std::memory_order_relaxed);
 			seen = state->tick;
 			lock.unlock();
 			@autoreleasepool
 			{
 				if (!PerfTelemetry::AppInBackground().load() &&
 					(WindowSystem::GetWindowInfo().visible_outputs.load() & 1u))
+				{
+					Prefetch(state);
 					Present(state);
+				}
 			}
 			lock.lock();
 		}
@@ -683,7 +1083,7 @@ MTL::Texture* MetalFrameGen::BeginCapture(uint32_t width, uint32_t height, bool 
 		state.active = true;
 		return (MTL::Texture*)(__bridge void*)slot->texture;
 	}
-	HostTuning::Count(HostTuning::GetStats().fgBacklog);
+	HostTuning::Count(HostTuning::GetStats().fgCaptureFull);
 	return nullptr;
 }
 
@@ -696,20 +1096,14 @@ void MetalFrameGen::SubmitCapture(MTL::CommandBuffer* commandBuffer)
 {
 	auto& state = *m_state;
 	auto image = std::move(state.capture);
-	if (!image)
+	if (!image || !commandBuffer)
 		return;
 	image->id = ++state.nextID;
 	image->time = CACurrentMediaTime();
-	auto presenter = state.presenter;
-	uint64_t generation;
-	{
-		std::lock_guard lock(presenter->mutex);
-		generation = presenter->generation;
-	}
-	auto command = (__bridge id<MTLCommandBuffer>)(void*)commandBuffer;
-	[command addCompletedHandler:^(id<MTLCommandBuffer> done) {
-		presenter->Publish(image, generation, done.status == MTLCommandBufferStatusCompleted);
-	}];
+	image->producer = (__bridge id<MTLCommandBuffer>)(void*)commandBuffer;
+	image->measured = false;
+	meter().Source(image->time);
+	state.presenter->Submit(image);
 }
 
 void MetalFrameGen::RelieveMemoryPressure()
@@ -727,8 +1121,7 @@ void MetalFrameGen::InvalidateHistory()
 	std::lock_guard lock(state.presenter->mutex);
 	++state.presenter->generation;
 	state.presenter->history.clear();
-	state.presenter->interval = 0.0;
-	state.presenter->gpuLag = 0.0;
+	state.presenter->timeline.Reset();
 	state.presenter->meterSession = meter().Reset();
 }
 
