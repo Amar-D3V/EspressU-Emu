@@ -15,7 +15,9 @@ struct ContentView: View {
     @StateObject var gameManager = GameManager()
     @Environment(\.scenePhase) private var appScenePhase
     @AppStorage(OnboardingState.completedKey) private var onboardingCompleted = false
-    @State private var showOnboarding = OnboardingState.shouldPresentOnFirstLaunch
+    // Starts false: presenting a full-screen cover in the app's very first frame can leave it laid out
+    // before the window's safe area is known (misplaced, greyed-out button). It is shown right after launch.
+    @State private var showOnboarding = false
     @State private var selectedGame: GameMetadata?
     @State private var showingGameBrowser = true
     @State private var showingFavorites = false
@@ -89,6 +91,11 @@ struct ContentView: View {
         .stikJITOverlay()
         .onReceive(NotificationCenter.default.publisher(for: .espressuReopenOnboarding)) { _ in
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { showOnboarding = true }
+        }
+        .task {
+            guard OnboardingState.shouldPresentOnFirstLaunch, !showOnboarding else { return }
+            try? await Task.sleep(nanoseconds: 350_000_000)
+            if OnboardingState.shouldPresentOnFirstLaunch { showOnboarding = true }
         }
         .fullScreenCover(isPresented: $showOnboarding, onDismiss: { onboardingCompleted = true }) {
             EspressUOnboardingView {
