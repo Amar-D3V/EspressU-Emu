@@ -11589,6 +11589,83 @@
         }
       }
     },
+    "Before you play" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bevor du spielst"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Before you play"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antes de jugar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avant de jouer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prima di giocare"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プレイする前に"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "플레이하기 전에"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voordat je speelt"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antes de jogar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перед игрой"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开始游戏前"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始遊戲前"
+          }
+        }
+      }
+    },
     "Bicubic" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -16058,6 +16135,83 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "請關閉 EspressU，從主螢幕重新開啟，然後啟動遊戲。"
+          }
+        }
+      }
+    },
+    "Close other apps first. Long sessions get warm." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schließ zuerst andere Apps. Bei langen Sitzungen wird das Gerät warm."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close other apps first. Long sessions get warm."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cierra antes otras apps. En sesiones largas el dispositivo se calienta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermez d'abord les autres apps. L'appareil chauffe lors de longues sessions."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiudi prima le altre app. Nelle sessioni lunghe il dispositivo si scalda."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先にほかのアプリを終了してください。長時間のプレイでは端末が熱くなります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "먼저 다른 앱을 종료하세요. 오래 플레이하면 기기가 뜨거워집니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sluit eerst andere apps. Bij lange sessies wordt het apparaat warm."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feche outros apps primeiro. Em sessões longas o aparelho esquenta."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сначала закройте другие приложения. При долгой игре устройство нагревается."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请先关闭其他 App。长时间游戏设备会发热。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請先關閉其他 App。長時間遊戲裝置會發熱。"
           }
         }
       }
@@ -23304,6 +23458,83 @@
         }
       }
     },
+    "Decrypted games only" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur entschlüsselte Spiele"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decrypted games only"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo juegos descifrados"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeux déchiffrés uniquement"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo giochi decrittati"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "復号済みゲームのみ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "복호화된 게임만 지원"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alleen ontsleutelde games"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Somente jogos descriptografados"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Только расшифрованные игры"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仅支持已解密的游戏"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "僅支援已解密的遊戲"
+          }
+        }
+      }
+    },
     "Default (%@)" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -25789,6 +26020,83 @@
         }
       }
     },
+    "Encrypted dumps will not load. EspressU does not decrypt anything." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verschlüsselte Dumps werden nicht geladen. EspressU entschlüsselt nichts."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encrypted dumps will not load. EspressU does not decrypt anything."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las copias cifradas no se cargan. EspressU no descifra nada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les copies chiffrées ne se chargent pas. EspressU ne déchiffre rien."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I dump crittografati non si caricano. EspressU non decritta nulla."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暗号化されたダンプは読み込めません。EspressUは復号を行いません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "암호화된 덤프는 불러오지 못합니다. EspressU는 아무것도 복호화하지 않습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versleutelde dumps worden niet geladen. EspressU ontsleutelt niets."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cópias criptografadas não carregam. O EspressU não descriptografa nada."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зашифрованные дампы не загружаются. EspressU ничего не расшифровывает."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加密的转储无法加载。EspressU 不会解密任何内容。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加密的傾印無法載入。EspressU 不會解密任何內容。"
+          }
+        }
+      }
+    },
     "Enhancements" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -27280,6 +27588,83 @@
         }
       }
     },
+    "EspressU doesn't include any games. Add your own from the Library afterwards." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU enthält keine Spiele. Füg deine eigenen danach in der Bibliothek hinzu."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU doesn't include any games. Add your own from the Library afterwards."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU no incluye juegos. Añade los tuyos después desde la biblioteca."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU n'inclut aucun jeu. Ajoutez les vôtres ensuite depuis la bibliothèque."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU non include giochi. Aggiungi i tuoi dalla libreria in seguito."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressUにゲームは含まれていません。あとでライブラリから自分のゲームを追加してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU에는 게임이 포함되어 있지 않습니다. 나중에 보관함에서 내 게임을 추가하세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU bevat geen games. Voeg daarna je eigen games toe via de bibliotheek."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O EspressU não inclui jogos. Adicione os seus depois pela biblioteca."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU не содержит игр. Добавьте свои позже из библиотеки."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU 不包含任何游戏。稍后在游戏库中添加你自己的游戏。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU 不包含任何遊戲。稍後在遊戲庫中加入你自己的遊戲。"
+          }
+        }
+      }
+    },
     "EspressU has to be closed and reopened before it can start another game." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -27631,6 +28016,83 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "EspressU 透過它連線到裝置。Wi-Fi 效果最好。"
+          }
+        }
+      }
+    },
+    "EspressU runs games on the CPU interpreter. Performance depends on the game and your device, and some games will run slowly." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU führt Spiele mit dem CPU-Interpreter aus. Die Leistung hängt vom Spiel und deinem Gerät ab, manche Spiele laufen langsam."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU runs games on the CPU interpreter. Performance depends on the game and your device, and some games will run slowly."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU ejecuta los juegos con el intérprete de CPU. El rendimiento depende del juego y de tu dispositivo, y algunos juegos irán lentos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU exécute les jeux avec l'interpréteur CPU. Les performances dépendent du jeu et de votre appareil, et certains jeux seront lents."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU esegue i giochi con l'interprete della CPU. Le prestazioni dipendono dal gioco e dal dispositivo e alcuni giochi saranno lenti."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressUはCPUインタープリタでゲームを実行します。性能はゲームと端末によって異なり、一部のゲームは動作が遅くなります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU는 CPU 인터프리터로 게임을 실행합니다. 성능은 게임과 기기에 따라 다르며 일부 게임은 느리게 실행됩니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU draait games met de CPU-interpreter. De prestaties hangen af van de game en je apparaat, en sommige games zijn traag."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O EspressU executa os jogos com o interpretador de CPU. O desempenho depende do jogo e do aparelho, e alguns jogos ficam lentos."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU запускает игры через интерпретатор процессора. Скорость зависит от игры и устройства, некоторые игры будут идти медленно."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU 使用 CPU 解释器运行游戏。性能取决于游戏和设备，部分游戏会运行缓慢。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU 使用 CPU 直譯器執行遊戲。效能取決於遊戲和裝置，部分遊戲會執行緩慢。"
           }
         }
       }
@@ -32818,6 +33280,83 @@
         }
       }
     },
+    "Free up memory" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speicher freimachen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free up memory"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Libera memoria"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Libérez de la mémoire"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Libera memoria"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メモリを空ける"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "메모리 확보"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maak geheugen vrij"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Libere memória"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Освободите память"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "释放内存"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "釋放記憶體"
+          }
+        }
+      }
+    },
     "Freed %@." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -36440,7 +36979,6 @@
         }
       }
     },
-    "Good to know" : {},
     "Graphics" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -62780,6 +63318,83 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "使用手柄遊玩"
+          }
+        }
+      }
+    },
+    "Play your own decrypted games and homebrew on your %@." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spiel deine eigenen entschlüsselten Spiele und Homebrew auf deinem %@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play your own decrypted games and homebrew on your %@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Juega a tus propios juegos descifrados y homebrew en tu %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jouez à vos propres jeux déchiffrés et homebrews sur votre %@."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gioca ai tuoi giochi decrittati e agli homebrew sul tuo %@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "復号済みの自分のゲームとHomebrewを%@でプレイしましょう。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "복호화한 내 게임과 홈브루를 %@에서 즐기세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speel je eigen ontsleutelde games en homebrew op je %@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jogue seus próprios jogos descriptografados e homebrew no seu %@."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Играйте в свои расшифрованные игры и homebrew на %@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在你的%@上畅玩自己已解密的游戏和自制程序。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在你的%@上暢玩自己已解密的遊戲和自製程式。"
           }
         }
       }
@@ -92393,6 +93008,83 @@
         }
       }
     },
+    "Use Add in the Library. A single .wua file is easiest, decrypted game folders and .rpx files work too." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nutze Hinzufügen in der Bibliothek. Eine einzelne .wua-Datei ist am einfachsten, entschlüsselte Spielordner und .rpx-Dateien gehen auch."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use Add in the Library. A single .wua file is easiest, decrypted game folders and .rpx files work too."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa Añadir en la biblioteca. Un solo archivo .wua es lo más fácil; también sirven carpetas descifradas y archivos .rpx."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilisez Ajouter dans la bibliothèque. Un seul fichier .wua est le plus simple ; les dossiers déchiffrés et les fichiers .rpx fonctionnent aussi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa Aggiungi nella libreria. Un singolo file .wua è la scelta più semplice; vanno bene anche cartelle decrittate e file .rpx."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ライブラリの「追加」を使います。.wuaファイル1つが一番簡単で、復号済みのゲームフォルダや.rpxファイルも使えます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보관함에서 추가를 사용하세요. .wua 파일 하나가 가장 쉽고, 복호화한 게임 폴더와 .rpx 파일도 됩니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gebruik Voeg toe in de bibliotheek. Eén .wua-bestand is het makkelijkst; ontsleutelde gamemappen en .rpx-bestanden werken ook."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use Adicionar na biblioteca. Um único arquivo .wua é o mais fácil; pastas descriptografadas e arquivos .rpx também funcionam."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Используйте «Добавить» в библиотеке. Проще всего один файл .wua; расшифрованные папки игр и файлы .rpx тоже подходят."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在游戏库中使用“添加”。单个 .wua 文件最简单，已解密的游戏文件夹和 .rpx 文件也可以。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在遊戲庫中使用「加入」。單一 .wua 檔案最簡單，已解密的遊戲資料夾和 .rpx 檔案也可以。"
+          }
+        }
+      }
+    },
     "Use an external display" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -97150,695 +97842,387 @@
         }
       }
     },
-    "Play your own decrypted games and homebrew on your %@." : {
+    ".wua or .rpx" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Play your own decrypted games and homebrew on your %@."
+            "value" : ".wua or .rpx"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Spiel deine eigenen entschlüsselten Spiele und Homebrew auf deinem %@."
+            "value" : ".wua oder .rpx"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Juega a tus propios juegos descifrados y homebrew en tu %@."
+            "value" : ".wua o .rpx"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jouez à vos propres jeux déchiffrés et homebrews sur votre %@."
+            "value" : ".wua ou .rpx"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gioca ai tuoi giochi decrittati e agli homebrew sul tuo %@."
+            "value" : ".wua o .rpx"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "復号済みの自分のゲームとHomebrewを%@でプレイしましょう。"
+            "value" : ".wuaまたは.rpx"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "복호화한 내 게임과 홈브루를 %@에서 즐기세요."
+            "value" : ".wua 또는 .rpx"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Speel je eigen ontsleutelde games en homebrew op je %@."
+            "value" : ".wua of .rpx"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jogue seus próprios jogos descriptografados e homebrew no seu %@."
+            "value" : ".wua ou .rpx"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Играйте в свои расшифрованные игры и homebrew на %@."
+            "value" : ".wua или .rpx"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在你的%@上畅玩自己已解密的游戏和自制程序。"
+            "value" : ".wua 或 .rpx"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在你的%@上暢玩自己已解密的遊戲和自製程式。"
+            "value" : ".wua 或 .rpx"
           }
         }
       }
     },
-    "EspressU doesn't include any games. Add your own from the Library afterwards." : {
+    "A decrypted game folder with code, content and meta" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "EspressU doesn't include any games. Add your own from the Library afterwards."
+            "value" : "A decrypted game folder with code, content and meta"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "EspressU enthält keine Spiele. Füg deine eigenen danach in der Bibliothek hinzu."
+            "value" : "Ein entschlüsselter Spielordner mit code, content und meta"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "EspressU no incluye juegos. Añade los tuyos después desde la biblioteca."
+            "value" : "Una carpeta de juego descifrada con code, content y meta"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "EspressU n'inclut aucun jeu. Ajoutez les vôtres ensuite depuis la bibliothèque."
+            "value" : "Un dossier de jeu déchiffré avec code, content et meta"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "EspressU non include giochi. Aggiungi i tuoi dalla libreria in seguito."
+            "value" : "Una cartella di gioco decrittata con code, content e meta"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "EspressUにゲームは含まれていません。あとでライブラリから自分のゲームを追加してください。"
+            "value" : "code、content、metaを含む復号済みゲームフォルダ"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "EspressU에는 게임이 포함되어 있지 않습니다. 나중에 보관함에서 내 게임을 추가하세요."
+            "value" : "code, content, meta가 있는 복호화된 게임 폴더"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "EspressU bevat geen games. Voeg daarna je eigen games toe via de bibliotheek."
+            "value" : "Een ontsleutelde gamemap met code, content en meta"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O EspressU não inclui jogos. Adicione os seus depois pela biblioteca."
+            "value" : "Uma pasta de jogo descriptografada com code, content e meta"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "EspressU не содержит игр. Добавьте свои позже из библиотеки."
+            "value" : "Расшифрованная папка игры с code, content и meta"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "EspressU 不包含任何游戏。稍后在游戏库中添加你自己的游戏。"
+            "value" : "包含 code、content 和 meta 的已解密游戏文件夹"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "EspressU 不包含任何遊戲。稍後在遊戲庫中加入你自己的遊戲。"
+            "value" : "包含 code、content 和 meta 的已解密遊戲資料夾"
           }
         }
       }
     },
-    "Before you play" : {
+    "Add games you own in a decrypted format. A single .wua file is easiest, game folders and .rpx files work too." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Before you play"
+            "value" : "Add games you own in a decrypted format. A single .wua file is easiest, game folders and .rpx files work too."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bevor du spielst"
+            "value" : "Füg Spiele, die dir gehören, in entschlüsselter Form hinzu. Eine einzelne .wua-Datei ist am einfachsten, Spielordner und .rpx-Dateien gehen auch."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Antes de jugar"
+            "value" : "Añade juegos que tengas en formato descifrado. Un solo archivo .wua es lo más fácil; también sirven carpetas de juego y archivos .rpx."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avant de jouer"
+            "value" : "Ajoutez vos jeux au format déchiffré. Un seul fichier .wua est le plus simple ; les dossiers de jeu et fichiers .rpx fonctionnent aussi."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prima di giocare"
+            "value" : "Aggiungi i tuoi giochi in formato decrittato. Un singolo file .wua è la scelta più semplice; vanno bene anche cartelle e file .rpx."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "プレイする前に"
+            "value" : "所有しているゲームを復号済みの形式で追加します。.wuaファイル1つが一番簡単で、ゲームフォルダや.rpxファイルも使えます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "플레이하기 전에"
+            "value" : "소유한 게임을 복호화된 형식으로 추가하세요. .wua 파일 하나가 가장 쉽고, 게임 폴더와 .rpx 파일도 됩니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Voordat je speelt"
+            "value" : "Voeg je eigen games toe in ontsleutelde vorm. Eén .wua-bestand is het makkelijkst; gamemappen en .rpx-bestanden werken ook."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Antes de jogar"
+            "value" : "Adicione seus jogos em formato descriptografado. Um único arquivo .wua é o mais fácil; pastas de jogo e arquivos .rpx também funcionam."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перед игрой"
+            "value" : "Добавьте свои игры в расшифрованном виде. Проще всего один файл .wua; папки игр и файлы .rpx тоже подходят."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "开始游戏前"
+            "value" : "添加你拥有的已解密游戏。单个 .wua 文件最简单，游戏文件夹和 .rpx 文件也可以。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "開始遊戲前"
+            "value" : "加入你擁有的已解密遊戲。單一 .wua 檔案最簡單，遊戲資料夾和 .rpx 檔案也可以。"
           }
         }
       }
     },
-    "EspressU runs games on the CPU interpreter. Performance depends on the game and your device, and some games will run slowly." : {
+    "EspressU doesn't include any games." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "EspressU runs games on the CPU interpreter. Performance depends on the game and your device, and some games will run slowly."
+            "value" : "EspressU doesn't include any games."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "EspressU führt Spiele mit dem CPU-Interpreter aus. Die Leistung hängt vom Spiel und deinem Gerät ab, manche Spiele laufen langsam."
+            "value" : "EspressU enthält keine Spiele."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "EspressU ejecuta los juegos con el intérprete de CPU. El rendimiento depende del juego y de tu dispositivo, y algunos juegos irán lentos."
+            "value" : "EspressU no incluye juegos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "EspressU exécute les jeux avec l'interpréteur CPU. Les performances dépendent du jeu et de votre appareil, et certains jeux seront lents."
+            "value" : "EspressU n'inclut aucun jeu."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "EspressU esegue i giochi con l'interprete della CPU. Le prestazioni dipendono dal gioco e dal dispositivo e alcuni giochi saranno lenti."
+            "value" : "EspressU non include giochi."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "EspressUはCPUインタープリタでゲームを実行します。性能はゲームと端末によって異なり、一部のゲームは動作が遅くなります。"
+            "value" : "EspressUにゲームは含まれていません。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "EspressU는 CPU 인터프리터로 게임을 실행합니다. 성능은 게임과 기기에 따라 다르며 일부 게임은 느리게 실행됩니다."
+            "value" : "EspressU에는 게임이 포함되어 있지 않습니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "EspressU draait games met de CPU-interpreter. De prestaties hangen af van de game en je apparaat, en sommige games zijn traag."
+            "value" : "EspressU bevat geen games."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O EspressU executa os jogos com o interpretador de CPU. O desempenho depende do jogo e do aparelho, e alguns jogos ficam lentos."
+            "value" : "O EspressU não inclui jogos."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "EspressU запускает игры через интерпретатор процессора. Скорость зависит от игры и устройства, некоторые игры будут идти медленно."
+            "value" : "EspressU не содержит игр."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "EspressU 使用 CPU 解释器运行游戏。性能取决于游戏和设备，部分游戏会运行缓慢。"
+            "value" : "EspressU 不包含任何游戏。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "EspressU 使用 CPU 直譯器執行遊戲。效能取決於遊戲和裝置，部分遊戲會執行緩慢。"
+            "value" : "EspressU 不包含任何遊戲。"
           }
         }
       }
     },
-    "Use Add in the Library. A single .wua file is easiest, decrypted game folders and .rpx files work too." : {
+    "You can also add games later in the Library." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Use Add in the Library. A single .wua file is easiest, decrypted game folders and .rpx files work too."
+            "value" : "You can also add games later in the Library."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nutze Hinzufügen in der Bibliothek. Eine einzelne .wua-Datei ist am einfachsten, entschlüsselte Spielordner und .rpx-Dateien gehen auch."
+            "value" : "Du kannst Spiele auch später in der Bibliothek hinzufügen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Usa Añadir en la biblioteca. Un solo archivo .wua es lo más fácil; también sirven carpetas descifradas y archivos .rpx."
+            "value" : "También puedes añadir juegos más tarde en la biblioteca."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Utilisez Ajouter dans la bibliothèque. Un seul fichier .wua est le plus simple ; les dossiers déchiffrés et les fichiers .rpx fonctionnent aussi."
+            "value" : "Vous pouvez aussi ajouter des jeux plus tard dans la bibliothèque."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Usa Aggiungi nella libreria. Un singolo file .wua è la scelta più semplice; vanno bene anche cartelle decrittate e file .rpx."
+            "value" : "Puoi aggiungere giochi anche più tardi nella libreria."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ライブラリの「追加」を使います。.wuaファイル1つが一番簡単で、復号済みのゲームフォルダや.rpxファイルも使えます。"
+            "value" : "ゲームはあとでライブラリから追加することもできます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "보관함에서 추가를 사용하세요. .wua 파일 하나가 가장 쉽고, 복호화한 게임 폴더와 .rpx 파일도 됩니다."
+            "value" : "게임은 나중에 보관함에서 추가할 수도 있습니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gebruik Voeg toe in de bibliotheek. Eén .wua-bestand is het makkelijkst; ontsleutelde gamemappen en .rpx-bestanden werken ook."
+            "value" : "Je kunt games ook later toevoegen in de bibliotheek."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Use Adicionar na biblioteca. Um único arquivo .wua é o mais fácil; pastas descriptografadas e arquivos .rpx também funcionam."
+            "value" : "Você também pode adicionar jogos depois na biblioteca."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Используйте «Добавить» в библиотеке. Проще всего один файл .wua; расшифрованные папки игр и файлы .rpx тоже подходят."
+            "value" : "Игры можно добавить и позже в библиотеке."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在游戏库中使用“添加”。单个 .wua 文件最简单，已解密的游戏文件夹和 .rpx 文件也可以。"
+            "value" : "你也可以稍后在游戏库中添加游戏。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在遊戲庫中使用「加入」。單一 .wua 檔案最簡單，已解密的遊戲資料夾和 .rpx 檔案也可以。"
-          }
-        }
-      }
-    },
-    "Decrypted games only" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Decrypted games only"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nur entschlüsselte Spiele"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Solo juegos descifrados"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jeux déchiffrés uniquement"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Solo giochi decrittati"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "復号済みゲームのみ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "복호화된 게임만 지원"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Alleen ontsleutelde games"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Somente jogos descriptografados"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Только расшифрованные игры"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "仅支持已解密的游戏"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "僅支援已解密的遊戲"
-          }
-        }
-      }
-    },
-    "Encrypted dumps will not load. EspressU does not decrypt anything." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Encrypted dumps will not load. EspressU does not decrypt anything."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verschlüsselte Dumps werden nicht geladen. EspressU entschlüsselt nichts."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Las copias cifradas no se cargan. EspressU no descifra nada."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les copies chiffrées ne se chargent pas. EspressU ne déchiffre rien."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "I dump crittografati non si caricano. EspressU non decritta nulla."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "暗号化されたダンプは読み込めません。EspressUは復号を行いません。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "암호화된 덤프는 불러오지 못합니다. EspressU는 아무것도 복호화하지 않습니다."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Versleutelde dumps worden niet geladen. EspressU ontsleutelt niets."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cópias criptografadas não carregam. O EspressU não descriptografa nada."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Зашифрованные дампы не загружаются. EspressU ничего не расшифровывает."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "加密的转储无法加载。EspressU 不会解密任何内容。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "加密的傾印無法載入。EspressU 不會解密任何內容。"
-          }
-        }
-      }
-    },
-    "Free up memory" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Free up memory"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Speicher freimachen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Libera memoria"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Libérez de la mémoire"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Libera memoria"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "メモリを空ける"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "메모리 확보"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Maak geheugen vrij"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Libere memória"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Освободите память"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "释放内存"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "釋放記憶體"
-          }
-        }
-      }
-    },
-    "Close other apps first. Long sessions get warm." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Close other apps first. Long sessions get warm."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Schließ zuerst andere Apps. Bei langen Sitzungen wird das Gerät warm."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cierra antes otras apps. En sesiones largas el dispositivo se calienta."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fermez d'abord les autres apps. L'appareil chauffe lors de longues sessions."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chiudi prima le altre app. Nelle sessioni lunghe il dispositivo si scalda."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "先にほかのアプリを終了してください。長時間のプレイでは端末が熱くなります。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "먼저 다른 앱을 종료하세요. 오래 플레이하면 기기가 뜨거워집니다."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sluit eerst andere apps. Bij lange sessies wordt het apparaat warm."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Feche outros apps primeiro. Em sessões longas o aparelho esquenta."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Сначала закройте другие приложения. При долгой игре устройство нагревается."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "请先关闭其他 App。长时间游戏设备会发热。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請先關閉其他 App。長時間遊戲裝置會發熱。"
+            "value" : "你也可以稍後在遊戲庫中加入遊戲。"
           }
         }
       }
