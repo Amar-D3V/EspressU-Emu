@@ -1665,5 +1665,6 @@
  "Game frame rate": "游戏帧率",
  "Using the automatic cover.": "正在使用自动封面。",
  "games": "游戏",
- "Version %@": "版本 %@"
+ "Version %@": "版本 %@",
+ "Couldn't create the account": "无法创建账户"
 }

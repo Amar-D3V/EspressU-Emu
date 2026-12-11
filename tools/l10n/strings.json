@@ -1087,6 +1087,7 @@
   "GameContentSection.swift"
  ],
  "Couldn't change the cover": [
+  "CoverArtPickerView.swift",
   "EspressUCoverPicker.swift"
  ],
  "Couldn't copy that file into Documents/Emulated Devices.": [
@@ -1104,7 +1105,11 @@
  "Couldn't create that account.": [
   "CreateAccountView.swift"
  ],
+ "Couldn't create the account": [
+  "CreateAccountView.swift"
+ ],
  "Couldn't delete": [
+  "Settings/AccountSettingsSection.swift",
   "Settings/EspressUSettingsSubpages.swift"
  ],
  "Couldn't delete that account.": [
@@ -1541,10 +1546,7 @@
   "DevicePairing.swift"
  ],
  "Error": [
-  "CoverArtPickerView.swift",
-  "CreateAccountView.swift",
-  "EmulatedDevicesView.swift",
-  "Settings/AccountSettingsSection.swift"
+  "EmulatedDevicesView.swift"
  ],
  "Espress": [
   "ContentView.swift"

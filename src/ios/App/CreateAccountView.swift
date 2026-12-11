@@ -120,7 +120,7 @@ struct CreateAccountView: View {
             if !ControllerPresence.isConnected() { nameFocused = true }
             countries = AccountCountry.loadAll()
         }
-        .alert("Error", isPresented: Binding(
+        .alert("Couldn't create the account", isPresented: Binding(
             get: { errorMessage != nil },
             set: { if !$0 { errorMessage = nil } }
         )) {

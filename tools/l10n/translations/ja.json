@@ -1665,5 +1665,6 @@
  "Game frame rate": "ゲームのフレームレート",
  "Using the automatic cover.": "自動カバーを使用中。",
  "games": "ゲーム",
- "Version %@": "バージョン %@"
+ "Version %@": "バージョン %@",
+ "Couldn't create the account": "アカウントを作成できませんでした"
 }

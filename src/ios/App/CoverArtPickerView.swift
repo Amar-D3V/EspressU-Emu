@@ -67,7 +67,7 @@ struct CoverArtPickerView: View {
             }
         }
         #endif
-        .alert("Error", isPresented: Binding(
+        .alert("Couldn't change the cover", isPresented: Binding(
             get: { errorMessage != nil },
             set: { if !$0 { errorMessage = nil } }
         )) {

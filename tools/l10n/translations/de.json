@@ -1665,5 +1665,6 @@
  "Game frame rate": "Bildrate des Spiels",
  "Using the automatic cover.": "Nutzt das automatische Cover.",
  "games": "Spiele",
- "Version %@": "Version %@"
+ "Version %@": "Version %@",
+ "Couldn't create the account": "Das Konto konnte nicht erstellt werden"
 }

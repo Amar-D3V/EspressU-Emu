@@ -95,7 +95,7 @@ struct AccountSettingsSection: View {
                 Text(locf("Are you sure you want to delete %@ (%@)?", account.displayName, account.persistentIdHex))
             }
         }
-        .alert("Error", isPresented: Binding(
+        .alert("Couldn't delete", isPresented: Binding(
             get: { errorMessage != nil },
             set: { if !$0 { errorMessage = nil } }
         )) {

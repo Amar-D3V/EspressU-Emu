@@ -1665,5 +1665,6 @@
  "Game frame rate": "Частота кадров игры",
  "Using the automatic cover.": "Используется автоматическая обложка.",
  "games": "игр",
- "Version %@": "Версия %@"
+ "Version %@": "Версия %@",
+ "Couldn't create the account": "Не удалось создать учётную запись"
 }
