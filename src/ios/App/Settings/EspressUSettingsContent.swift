@@ -37,19 +37,14 @@ extension EspressUSettingsView {
     }
 
     private var performanceGroups: [SettingsGroup] {
-        let cpu: [SettingsItem] = [
-            SettingsItem(id: "cpu.mode", title: loc("Running on"), detail: locBridge(String(cString: cemu_bridge_cpu_mode_detail())),
-                         control: .info(Self.cpuModeTitle, nil)),
-            SettingsItem(id: "cpu.memory", title: loc("Memory"), detail: locBridge(String(cString: cemu_bridge_memory_headroom_summary())),
-                         control: .info("", nil)),
-        ]
-
-        let heat: [SettingsItem] = [
+        let device: [SettingsItem] = [
             SettingsItem(id: "heat.auto", title: loc("Cool down automatically"),
                          detail: loc("Lowers resolution and CPU load when the device gets hot."),
                          control: .toggle(values.bool(ThermalMonitor.autoThrottleKey, ThermalMonitor.autoThrottleDefault))),
             SettingsItem(id: "heat.status", title: loc("Device heat"), detail: loc("What iOS reports right now."),
                          control: .custom(AnyView(HeatStatusBadge()))),
+            SettingsItem(id: "cpu.memory", title: loc("Memory"), detail: locBridge(String(cString: cemu_bridge_memory_headroom_summary())),
+                         control: .info("", nil)),
         ]
 
         let speed: [SettingsItem] = [
@@ -95,15 +90,10 @@ extension EspressUSettingsView {
         }
 
         return [
-            SettingsGroup(id: "cpu", title: loc("CPU"), items: cpu),
             SettingsGroup(id: "speed", title: loc("Speed and accuracy"), items: speed),
-            SettingsGroup(id: "heat", title: loc("Heat"), items: heat),
+            SettingsGroup(id: "device", title: loc("Device"), items: device),
             SettingsGroup(id: "experimental", title: loc("Experimental"), items: experimental),
         ]
-    }
-
-    private static var cpuModeTitle: String {
-        loc("Interpreter")
     }
 
     private var graphicsGroups: [SettingsGroup] {
