@@ -75,6 +75,11 @@ targets:
     settings:
       base:
         DEAD_CODE_STRIPPING: 'YES'
+      configs:
+        Release:
+          # Strips the debug map, which holds local source paths, after the dSYM is made.
+          DEPLOYMENT_POSTPROCESSING: 'YES'
+          STRIP_INSTALLED_PRODUCT: 'YES'
 
     postBuildScripts:
       - name: Copy Cemu data files (shared fonts, game profiles) into the bundle
