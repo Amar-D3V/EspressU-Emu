@@ -208,9 +208,9 @@ struct PanelSliderRow: View {
 
     @ViewBuilder private func spoken<S: View>(_ slider: S) -> some View {
         if let spokenValue {
-            slider.accessibilityLabel(label).accessibilityValue(spokenValue)
+            slider.accessibilityLabel(loc(label)).accessibilityValue(loc(spokenValue))
         } else {
-            slider.accessibilityLabel(label)
+            slider.accessibilityLabel(loc(label))
         }
     }
 }

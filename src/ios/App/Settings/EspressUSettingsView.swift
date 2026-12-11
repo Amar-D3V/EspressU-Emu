@@ -96,7 +96,7 @@ struct EspressUSettingsView: View {
         .sheet(isPresented: $showingServerForm, onDismiss: { values.refresh() }) {
             CustomServerFormView()
         }
-        .alert(pageAlert?.title ?? "", isPresented: Binding(
+        .alert(loc(pageAlert?.title ?? ""), isPresented: Binding(
             get: { pageAlert != nil }, set: { if !$0 { pageAlert = nil } }), presenting: pageAlert) { alert in
             ForEach(alert.actions) { action in
                 Button(loc(action.title), role: action.destructive ? .destructive : (action.cancel ? .cancel : nil)) {
@@ -111,7 +111,7 @@ struct EspressUSettingsView: View {
             cemu_bridge_accounts_refresh()
             values.refresh()
         }, external: $importingAccount))
-        .alert(jitCoordinator.failure?.title ?? "", isPresented: Binding(
+        .alert(loc(jitCoordinator.failure?.title ?? ""), isPresented: Binding(
             get: { jitCoordinator.failure != nil && jitCoordinator.failure?.offersInterpreter == false },
             set: { if !$0 { jitCoordinator.failure = nil } })) {
             Button("OK", role: .cancel) { jitCoordinator.failure = nil }
