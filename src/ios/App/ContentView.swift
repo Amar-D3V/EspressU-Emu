@@ -97,7 +97,7 @@ struct ContentView: View {
             if OnboardingState.shouldPresentOnFirstLaunch { showOnboarding = true }
         }
         .fullScreenCover(isPresented: $showOnboarding, onDismiss: { onboardingCompleted = true }) {
-            EspressUOnboardingView {
+            EspressUOnboardingView(gameManager: gameManager) {
                 onboardingCompleted = true
                 showOnboarding = false
             }
