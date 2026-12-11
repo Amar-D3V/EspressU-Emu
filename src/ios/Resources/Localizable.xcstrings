@@ -1563,8 +1563,7 @@
         }
       }
     },
-    "%@" : {
-    },
+    "%@" : {},
     "%@ · %@ packs" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1717,8 +1716,7 @@
         }
       }
     },
-    "%@ earlier lines dropped" : {
-    },
+    "%@ earlier lines dropped" : {},
     "%@ entries were left out: damaged, not in a usable format, or there wasn't room on this device. If storage is low, free some up and import the file again; entries already added are kept." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2581,8 +2579,7 @@
         }
       }
     },
-    "%@ lines" : {
-    },
+    "%@ lines" : {},
     "%@ MB headroom - JIT arena %@ MB reserved, %@ MB in use%@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3952,10 +3949,8 @@
         }
       }
     },
-    "%@…" : {
-    },
-    "%@/10" : {
-    },
+    "%@…" : {},
+    "%@/10" : {},
     "%@/account.dat isn't a readable Wii U account file, or its folder name isn't an 8-digit account ID like 80000001." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4098,8 +4093,7 @@
         }
       }
     },
-    "%@%%" : {
-    },
+    "%@%%" : {},
     "1 game's own options" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7650,8 +7644,7 @@
         }
       }
     },
-    "A small readout over the game showing whether your button presses are reaching the game, and why not if they aren't." : {
-    },
+    "A small readout over the game showing whether your button presses are reaching the game, and why not if they aren't." : {},
     "A to Z" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -41945,8 +41938,7 @@
         }
       }
     },
-    "games" : {
-    },
+    "games" : {},
     "Games" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -52952,8 +52944,7 @@
         }
       }
     },
-    "Launch log" : {
-    },
+    "Launch log" : {},
     "Layout, brightness, volume" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -72621,8 +72612,7 @@
         }
       }
     },
-    "Pad is mounted but no touches are reaching it." : {
-    },
+    "Pad is mounted but no touches are reaching it." : {},
     "Pair" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -90941,8 +90931,7 @@
         }
       }
     },
-    "Show controls diagnostic" : {
-    },
+    "Show controls diagnostic" : {},
     "Show CPU usage" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -91298,8 +91287,7 @@
         }
       }
     },
-    "Show launch log" : {
-    },
+    "Show launch log" : {},
     "Show RAM usage" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -101524,8 +101512,7 @@
         }
       }
     },
-    "The GamePad has no button bindings, so presses go nowhere while sticks still work. Settings > Controls > Controller buttons > Reset controller bindings." : {
-    },
+    "The GamePad has no button bindings, so presses go nowhere while sticks still work. Settings > Controls > Controller buttons > Reset controller bindings." : {},
     "The GameTDB download didn't contain wiiutdb.xml." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -109478,8 +109465,7 @@
         }
       }
     },
-    "U" : {
-    },
+    "U" : {},
     "Unfavourite" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -116931,6 +116917,1018 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "使用手柄遊玩"
+          }
+        }
+      }
+    },
+    "%@ game" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Spiel"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ juego"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ jeu"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ gioco"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@個のゲーム"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "게임 %@개"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ game"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ jogo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Игр: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 款游戏"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 款遊戲"
+          }
+        }
+      }
+    },
+    "%@ games" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Spiele"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ juegos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ jeux"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ giochi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@個のゲーム"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "게임 %@개"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ games"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ jogos"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Игр: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 款游戏"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 款遊戲"
+          }
+        }
+      }
+    },
+    "%@ key loaded for encrypted dumps (.wud, .wux)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Schlüssel für verschlüsselte Dumps geladen (.wud, .wux)."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ clave cargada para volcados cifrados (.wud, .wux)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ clé chargée pour les dumps chiffrés (.wud, .wux)."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ chiave caricata per i dump cifrati (.wud, .wux)."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暗号化ダンプ(.wud、.wux)用に%@個のキーを読み込み済み。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "암호화된 덤프(.wud, .wux)용 키 %@개 불러옴."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ sleutel geladen voor versleutelde dumps (.wud, .wux)."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ chave carregada para dumps criptografados (.wud, .wux)."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загружено ключей для зашифрованных дампов (.wud, .wux): %@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已载入 %@ 个用于加密转储（.wud、.wux）的密钥。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已載入 %@ 個用於加密轉儲（.wud、.wux）的金鑰。"
+          }
+        }
+      }
+    },
+    "%@ keys loaded for encrypted dumps (.wud, .wux)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Schlüssel für verschlüsselte Dumps geladen (.wud, .wux)."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ claves cargadas para volcados cifrados (.wud, .wux)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ clés chargées pour les dumps chiffrés (.wud, .wux)."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ chiavi caricate per i dump cifrati (.wud, .wux)."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暗号化ダンプ(.wud、.wux)用に%@個のキーを読み込み済み。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "암호화된 덤프(.wud, .wux)용 키 %@개 불러옴."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ sleutels geladen voor versleutelde dumps (.wud, .wux)."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ chaves carregadas para dumps criptografados (.wud, .wux)."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загружено ключей для зашифрованных дампов (.wud, .wux): %@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已载入 %@ 个用于加密转储（.wud、.wux）的密钥。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已載入 %@ 個用於加密轉儲（.wud、.wux）的金鑰。"
+          }
+        }
+      }
+    },
+    ".wua, .wud, .wux or .rpx" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ".wua, .wud, .wux oder .rpx"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ".wua, .wud, .wux o .rpx"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ".wua, .wud, .wux ou .rpx"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ".wua, .wud, .wux o .rpx"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ".wua、.wud、.wux または .rpx"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ".wua, .wud, .wux 또는 .rpx"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ".wua, .wud, .wux of .rpx"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ".wua, .wud, .wux ou .rpx"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ".wua, .wud, .wux или .rpx"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ".wua、.wud、.wux 或 .rpx"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ".wua、.wud、.wux 或 .rpx"
+          }
+        }
+      }
+    },
+    "A dumped game with code, content and meta" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein entpacktes Spiel mit Code, Inhalt und Meta"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un juego volcado con code, content y meta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un jeu extrait avec code, contenu et méta"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un gioco estratto con code, content e meta"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "code、content、meta を含むダンプ済みゲーム"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "code, content, meta가 있는 덤프한 게임"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een uitgelezen game met code, content en meta"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um jogo extraído com code, content e meta"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Снятая игра с code, content и meta"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "包含 code、content 和 meta 的已转储游戏"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "包含 code、content 和 meta 的已轉儲遊戲"
+          }
+        }
+      }
+    },
+    "Add keys" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlüssel hinzufügen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añadir claves"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter des clés"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungi chiavi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キーを追加"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "키 추가"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleutels toevoegen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar chaves"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить ключи"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加密钥"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新增金鑰"
+          }
+        }
+      }
+    },
+    "Add your games" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Spiele hinzufügen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añade tus juegos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajoutez vos jeux"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungi i tuoi giochi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ゲームを追加"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "게임 추가하기"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voeg je games toe"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicione seus jogos"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавьте свои игры"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加你的游戏"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新增你的遊戲"
+          }
+        }
+      }
+    },
+    "Copying %@…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ wird kopiert …"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiando %@…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copie de %@…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia di %@…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@をコピー中…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 복사 중…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ kopiëren…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiando %@…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Копирование %@…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在拷贝 %@…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在複製 %@…"
+          }
+        }
+      }
+    },
+    "Encrypted dumps (.wud, .wux) also need your keys.txt. Not needed for .wua." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verschlüsselte Dumps (.wud, .wux) brauchen auch deine keys.txt. Für .wua nicht nötig."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los volcados cifrados (.wud, .wux) también necesitan tu keys.txt. No hace falta para .wua."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les dumps chiffrés (.wud, .wux) nécessitent aussi votre keys.txt. Pas nécessaire pour .wua."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I dump cifrati (.wud, .wux) richiedono anche il tuo keys.txt. Non serve per i .wua."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暗号化ダンプ(.wud、.wux)にも keys.txt が必要です。.wua には不要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "암호화된 덤프(.wud, .wux)에도 keys.txt가 필요합니다. .wua에는 필요하지 않습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versleutelde dumps (.wud, .wux) hebben ook je keys.txt nodig. Niet nodig voor .wua."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dumps criptografados (.wud, .wux) também precisam do seu keys.txt. Não é necessário para .wua."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для зашифрованных дампов (.wud, .wux) также нужен ваш keys.txt. Для .wua не требуется."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加密转储（.wud、.wux）也需要你的 keys.txt。.wua 不需要。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加密轉儲（.wud、.wux）也需要你的 keys.txt。.wua 不需要。"
+          }
+        }
+      }
+    },
+    "EspressU doesn't include any games." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU doesn't include any games."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU enthält keine Spiele."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU no incluye juegos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU n'inclut aucun jeu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU non include giochi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressUにゲームは含まれていません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU에는 게임이 포함되어 있지 않습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU bevat geen games."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O EspressU não inclui jogos."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU не содержит игр."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU 不包含任何游戏。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EspressU 不包含任何遊戲。"
+          }
+        }
+      }
+    },
+    "Keys (optional)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keys (optional)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keys (optional)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claves (opcional)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clés (facultatif)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiavi (facoltativo)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "鍵（任意）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "키 (선택 사항)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleutels (optioneel)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaves (opcional)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ключи (необязательно)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "密钥（可选）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "金鑰（選用）"
+          }
+        }
+      }
+    },
+    "Use games dumped from your own Wii U. A single .wua file is easiest: it holds the game, its update and DLC in one." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwende Spiele, die du von deiner eigenen Wii U gedumpt hast. Eine einzelne .wua-Datei ist am einfachsten: Sie enthält das Spiel, sein Update und den DLC in einem."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa juegos volcados de tu propia Wii U. Un único archivo .wua es lo más fácil: contiene el juego, su actualización y el DLC en uno."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilisez des jeux extraits de votre propre Wii U. Un seul fichier .wua est le plus simple : il contient le jeu, sa mise à jour et ses DLC en un seul."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa giochi estratti dalla tua Wii U. Un singolo file .wua è il più semplice: contiene il gioco, il suo aggiornamento e il DLC in uno."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ご自身の Wii U からダンプしたゲームを使ってください。1つの .wua ファイルが最も簡単です。ゲーム、アップデート、DLC がまとめて入っています。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "본인의 Wii U에서 덤프한 게임을 사용하세요. 단일 .wua 파일이 가장 쉽습니다. 게임, 업데이트, DLC가 하나에 들어 있습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gebruik games die je van je eigen Wii U hebt gedumpt. Eén .wua-bestand is het makkelijkst: het bevat de game, de update en de DLC in één."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use jogos extraídos do seu próprio Wii U. Um único arquivo .wua é o mais fácil: ele contém o jogo, a atualização e a DLC em um só."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Используйте игры, снятые с вашей собственной Wii U. Проще всего один файл .wua: в нём игра, её обновление и DLC вместе."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请使用从你自己的 Wii U 转储出的游戏。单个 .wua 文件最简单：它把游戏、更新和 DLC 合在一起。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請使用從你自己的 Wii U 轉儲出的遊戲。單個 .wua 檔案最簡單：它把遊戲、更新和 DLC 合在一起。"
+          }
+        }
+      }
+    },
+    "You can also add games later in the Library." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can also add games later in the Library."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kannst Spiele auch später in der Bibliothek hinzufügen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "También puedes añadir juegos más tarde en la biblioteca."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous pouvez aussi ajouter des jeux plus tard dans la bibliothèque."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puoi aggiungere giochi anche più tardi nella libreria."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ゲームはあとでライブラリから追加することもできます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "게임은 나중에 보관함에서 추가할 수도 있습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je kunt games ook later toevoegen in de bibliotheek."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você também pode adicionar jogos depois na biblioteca."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Игры можно добавить и позже в библиотеке."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你也可以稍后在游戏库中添加游戏。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你也可以稍後在遊戲庫中加入遊戲。"
           }
         }
       }
