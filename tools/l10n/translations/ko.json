@@ -1665,5 +1665,6 @@
  "Game frame rate": "게임 프레임 속도",
  "Using the automatic cover.": "자동 커버를 사용 중입니다.",
  "games": "게임",
- "Version %@": "버전 %@"
+ "Version %@": "버전 %@",
+ "Couldn't create the account": "계정을 만들지 못함"
 }

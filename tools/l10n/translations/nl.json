@@ -1665,5 +1665,6 @@
  "Game frame rate": "Framesnelheid van de game",
  "Using the automatic cover.": "Gebruikt de automatische cover.",
  "games": "games",
- "Version %@": "Versie %@"
+ "Version %@": "Versie %@",
+ "Couldn't create the account": "Kon het account niet aanmaken"
 }
