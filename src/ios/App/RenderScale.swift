@@ -207,9 +207,11 @@ enum AutoCoreHistory {
     }
 
     /// The app left the screen: a run that ends from here on was ended by iOS, not by a three-core fault.
+    /// A run whose picture already stopped (the hang the strikes are for) keeps counting.
     static func appMovedToBackground() {
         let defaults = UserDefaults.standard
         guard let pending = defaults.string(forKey: pendingKey) else { return }
+        if cemu_bridge_video_stalled() && cemu_bridge_video_stall_kind() == 1 { return }
         defaults.set(pending, forKey: backgroundedKey)
         defaults.removeObject(forKey: pendingKey)
     }
