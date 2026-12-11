@@ -15408,77 +15408,6 @@
         }
       }
     },
-    "CPU cores, speed, heat": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CPU-Kerne, Tempo, Hitze"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Núcleos de CPU, velocidad, calor"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cœurs CPU, vitesse, chaleur"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Core CPU, velocità, calore"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CPU コア、速度、発熱"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CPU 코어, 속도, 발열"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CPU-kernen, snelheid, hitte"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Núcleos da CPU, velocidade, calor"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ядра ЦП, скорость, нагрев"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CPU 核心、速度、发热"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CPU 核心、速度、發熱"
-          }
-        }
-      }
-    },
     "Camera": {
       "extractionState": "manual",
       "localizations": {
@@ -20094,73 +20023,73 @@
         }
       }
     },
-    "Compile shaders in the background builds shaders while the game keeps running. Most games want this on; Nano Assault Neo breaks with it, so it can be set per game.\n\nFavour accuracy is slower but more accurate, and can fix a game that glitches or crashes. It also keeps the game on one CPU core. See Settings > CPU.\n\nCPU cores picks how many cores run the game. Auto decides for each game and device.\n\n\"Use Global Default\" follows the matching setting in Settings, even if you change it later. On or Off sets this game only.\n\nChanges apply the next time you start the game.": {
+    "Compile shaders in the background builds shaders while the game keeps running. Most games want this on; Nano Assault Neo breaks with it, so it can be set per game.\n\nFavour accuracy is slower but more accurate, and can fix a game that glitches or crashes. It also keeps the game on one CPU core. See Settings > Performance.\n\n\"Use Global Default\" follows the matching setting in Settings, even if you change it later. On or Off sets this game only.\n\nChanges apply the next time you start the game.": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "„Shader im Hintergrund kompilieren“ baut Shader, während das Spiel weiterläuft. Die meisten Spiele wollen das an; Nano Assault Neo geht damit kaputt, daher lässt es sich pro Spiel einstellen.\n\n„Genauigkeit bevorzugen“ ist langsamer, aber genauer und kann ein Spiel reparieren, das Fehler macht oder abstürzt. Es hält das Spiel außerdem auf einem CPU-Kern. Siehe Einstellungen > CPU.\n\n„CPU-Kerne“ legt fest, wie viele Kerne das Spiel ausführen. Automatisch entscheidet pro Spiel und Gerät.\n\n„Globalen Standard nutzen“ folgt der passenden Einstellung in den Einstellungen, auch wenn du sie später änderst. An oder Aus gilt nur für dieses Spiel.\n\nÄnderungen gelten ab dem nächsten Spielstart."
+            "value": "„Shader im Hintergrund kompilieren“ baut Shader, während das Spiel weiterläuft. Die meisten Spiele wollen das an; Nano Assault Neo geht damit kaputt, daher lässt es sich pro Spiel einstellen.\n\n„Genauigkeit bevorzugen“ ist langsamer, aber genauer und kann ein Spiel reparieren, das Fehler macht oder abstürzt. Es hält das Spiel außerdem auf einem CPU-Kern. Siehe Einstellungen > Leistung.\n\n„Globalen Standard nutzen“ folgt der passenden Einstellung in den Einstellungen, auch wenn du sie später änderst. An oder Aus gilt nur für dieses Spiel.\n\nÄnderungen gelten ab dem nächsten Spielstart."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "«Compilar shaders en segundo plano» construye shaders mientras el juego sigue en marcha. La mayoría de los juegos lo quieren activado; Nano Assault Neo falla con él, por eso se puede ajustar por juego.\n\n«Priorizar precisión» es más lento pero más preciso, y puede arreglar un juego que falla o se cuelga. También mantiene el juego en un solo núcleo de CPU. Mira Ajustes > CPU.\n\n«Núcleos de CPU» elige cuántos núcleos ejecutan el juego. Auto decide para cada juego y dispositivo.\n\n«Usar ajuste global» sigue el ajuste correspondiente de Ajustes, aunque lo cambies después. Activado o Desactivado se aplica solo a este juego.\n\nLos cambios se aplican la próxima vez que inicies el juego."
+            "value": "«Compilar shaders en segundo plano» construye shaders mientras el juego sigue en marcha. La mayoría de los juegos lo quieren activado; Nano Assault Neo falla con él, por eso se puede ajustar por juego.\n\n«Priorizar precisión» es más lento pero más preciso, y puede arreglar un juego que falla o se cuelga. También mantiene el juego en un solo núcleo de CPU. Mira Ajustes > Rendimiento.\n\n«Usar ajuste global» sigue el ajuste correspondiente de Ajustes, aunque lo cambies después. Activado o Desactivado se aplica solo a este juego.\n\nLos cambios se aplican la próxima vez que inicies el juego."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "« Compiler les shaders en arrière-plan » construit les shaders pendant que le jeu continue. La plupart des jeux le veulent activé ; Nano Assault Neo plante avec, il peut donc être réglé par jeu.\n\n« Privilégier la précision » est plus lent mais plus précis, et peut réparer un jeu qui bugue ou plante. Il garde aussi le jeu sur un cœur CPU. Voir Réglages > CPU.\n\n« Cœurs CPU » choisit combien de cœurs exécutent le jeu. Auto décide pour chaque jeu et appareil.\n\n« Utiliser le réglage global » suit le réglage correspondant dans Réglages, même si vous le changez plus tard. Activé ou Désactivé s'applique à ce jeu seulement.\n\nLes changements s'appliquent au prochain lancement du jeu."
+            "value": "« Compiler les shaders en arrière-plan » construit les shaders pendant que le jeu continue. La plupart des jeux le veulent activé ; Nano Assault Neo plante avec, il peut donc être réglé par jeu.\n\n« Privilégier la précision » est plus lent mais plus précis, et peut réparer un jeu qui bugue ou plante. Il garde aussi le jeu sur un cœur CPU. Voir Réglages > Performances.\n\n« Utiliser le réglage global » suit le réglage correspondant dans Réglages, même si vous le changez plus tard. Activé ou Désactivé s'applique à ce jeu seulement.\n\nLes changements s'appliquent au prochain lancement du jeu."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Compila gli shader in background crea gli shader mentre il gioco continua a funzionare. La maggior parte dei giochi lo vuole attivo; Nano Assault Neo si rompe con questa opzione, quindi si può impostare per gioco.\n\nPrivilegia precisione è più lento ma più preciso e può correggere un gioco che ha glitch o si chiude. Mantiene inoltre il gioco su un solo core CPU. Vedi Impostazioni > CPU.\n\nCore CPU sceglie quanti core eseguono il gioco. Auto decide per ogni gioco e dispositivo.\n\n«Usa predefinito globale» segue l'impostazione corrispondente nelle Impostazioni, anche se la cambi in seguito. Attivo o Disattivato imposta solo questo gioco.\n\nLe modifiche si applicano al prossimo avvio del gioco."
+            "value": "Compila gli shader in background crea gli shader mentre il gioco continua a funzionare. La maggior parte dei giochi lo vuole attivo; Nano Assault Neo si rompe con questa opzione, quindi si può impostare per gioco.\n\nPrivilegia precisione è più lento ma più preciso e può correggere un gioco che ha glitch o si chiude. Mantiene inoltre il gioco su un solo core CPU. Vedi Impostazioni > Prestazioni.\n\n«Usa predefinito globale» segue l'impostazione corrispondente nelle Impostazioni, anche se la cambi in seguito. Attivo o Disattivato imposta solo questo gioco.\n\nLe modifiche si applicano al prossimo avvio del gioco."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "「バックグラウンドでシェーダーをコンパイル」は、ゲームを動かしたままシェーダーを構築します。ほとんどのゲームでオンが適しています。ただし Nano Assault Neo ではオンにすると壊れるため、ゲームごとに設定できます。\n\n「正確さを優先」は遅くなりますが、より正確で、不具合やクラッシュするゲームを直せることがあります。ゲームも1つの CPU コアで動作します。設定 > CPU を参照してください。\n\n「CPU コア」は、ゲームを動かすコア数を選びます。「自動」はゲームとデバイスごとに判断します。\n\n「グローバル設定を使用」は、あとで設定を変更してもその設定に従います。「オン」「オフ」はこのゲームだけに適用されます。\n\n変更は次にこのゲームを起動したときに適用されます。"
+            "value": "「バックグラウンドでシェーダーをコンパイル」は、ゲームを動かしたままシェーダーを構築します。ほとんどのゲームでオンが適しています。ただし Nano Assault Neo ではオンにすると壊れるため、ゲームごとに設定できます。\n\n「正確さを優先」は遅くなりますが、より正確で、不具合やクラッシュするゲームを直せることがあります。ゲームも1つの CPU コアで動作します。設定 > パフォーマンス を参照してください。\n\n「グローバル設定を使用」は、あとで設定を変更してもその設定に従います。「オン」「オフ」はこのゲームだけに適用されます。\n\n変更は次にこのゲームを起動したときに適用されます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "\"백그라운드에서 셰이더 컴파일\"은 게임이 실행되는 동안 셰이더를 빌드합니다. 대부분의 게임에는 켜는 것이 좋지만 Nano Assault Neo는 켜면 문제가 생기므로 게임별로 설정할 수 있습니다.\n\n\"정확성 우선\"은 더 느리지만 더 정확하며, 오류가 나거나 충돌하는 게임을 고칠 수 있습니다. 또한 게임이 CPU 코어 1개로 실행됩니다. 설정 > CPU를 참고하세요.\n\n\"CPU 코어\"는 게임을 실행할 코어 수를 고릅니다. 자동은 게임과 기기에 맞춰 결정합니다.\n\n\"전역 기본값 사용\"은 나중에 바꾸더라도 설정의 해당 항목을 따릅니다. 켜짐 또는 꺼짐은 이 게임에만 적용됩니다.\n\n변경 사항은 다음에 이 게임을 시작할 때 적용됩니다."
+            "value": "\"백그라운드에서 셰이더 컴파일\"은 게임이 실행되는 동안 셰이더를 빌드합니다. 대부분의 게임에는 켜는 것이 좋지만 Nano Assault Neo는 켜면 문제가 생기므로 게임별로 설정할 수 있습니다.\n\n\"정확성 우선\"은 더 느리지만 더 정확하며, 오류가 나거나 충돌하는 게임을 고칠 수 있습니다. 또한 게임이 CPU 코어 1개로 실행됩니다. 설정 > 성능을 참고하세요.\n\n\"전역 기본값 사용\"은 나중에 바꾸더라도 설정의 해당 항목을 따릅니다. 켜짐 또는 꺼짐은 이 게임에만 적용됩니다.\n\n변경 사항은 다음에 이 게임을 시작할 때 적용됩니다."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shaders op de achtergrond compileren bouwt shaders terwijl de game blijft draaien. De meeste games willen dit aan; Nano Assault Neo gaat ermee stuk, daarom kan het per game worden ingesteld.\n\nNauwkeurigheid voorrang geven is trager maar nauwkeuriger en kan een game repareren die haperingen vertoont of crasht. Het houdt de game ook op één CPU-kern. Zie Instellingen > CPU.\n\nCPU-kernen kiest hoeveel kernen de game draaien. Auto beslist voor elke game en elk apparaat.\n\n«Globale standaard gebruiken» volgt de bijbehorende instelling in Instellingen, ook als je die later wijzigt. Aan of Uit stelt alleen deze game in.\n\nWijzigingen gelden de volgende keer dat je de game start."
+            "value": "Shaders op de achtergrond compileren bouwt shaders terwijl de game blijft draaien. De meeste games willen dit aan; Nano Assault Neo gaat ermee stuk, daarom kan het per game worden ingesteld.\n\nNauwkeurigheid voorrang geven is trager maar nauwkeuriger en kan een game repareren die haperingen vertoont of crasht. Het houdt de game ook op één CPU-kern. Zie Instellingen > Prestaties.\n\n«Globale standaard gebruiken» volgt de bijbehorende instelling in Instellingen, ook als je die later wijzigt. Aan of Uit stelt alleen deze game in.\n\nWijzigingen gelden de volgende keer dat je de game start."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Compilar shaders em segundo plano cria shaders enquanto o jogo continua rodando. A maioria dos jogos quer isso ativado; Nano Assault Neo quebra com ele, por isso pode ser definido por jogo.\n\nPriorizar precisão é mais lento, porém mais preciso, e pode consertar um jogo que apresenta falhas ou trava. Também mantém o jogo em um núcleo da CPU. Veja Ajustes > CPU.\n\nNúcleos da CPU escolhe quantos núcleos rodam o jogo. Auto decide para cada jogo e dispositivo.\n\n«Usar padrão global» segue o ajuste correspondente nos Ajustes, mesmo que você o mude depois. Ativado ou Desativado define só este jogo.\n\nAs mudanças valem na próxima vez que você iniciar o jogo."
+            "value": "Compilar shaders em segundo plano cria shaders enquanto o jogo continua rodando. A maioria dos jogos quer isso ativado; Nano Assault Neo quebra com ele, por isso pode ser definido por jogo.\n\nPriorizar precisão é mais lento, porém mais preciso, e pode consertar um jogo que apresenta falhas ou trava. Também mantém o jogo em um núcleo da CPU. Veja Ajustes > Desempenho.\n\n«Usar padrão global» segue o ajuste correspondente nos Ajustes, mesmo que você o mude depois. Ativado ou Desativado define só este jogo.\n\nAs mudanças valem na próxima vez que você iniciar o jogo."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "«Компилировать шейдеры в фоне» собирает шейдеры, пока игра продолжает работать. Большинству игр это нужно включённым; Nano Assault Neo с этим ломается, поэтому параметр можно задать для каждой игры.\n\n«Точность важнее скорости» медленнее, но точнее и может исправить игру, которая глючит или вылетает. Она также оставляет игру на одном ядре ЦП. См. «Настройки» > «ЦП».\n\n«Ядра ЦП» выбирает, сколько ядер запускают игру. «Авто» решает для каждой игры и устройства.\n\n«Использовать общее значение по умолчанию» следует соответствующей настройке в «Настройках», даже если вы изменили её позже. «Вкл.» или «Выкл.» задаёт только эту игру.\n\nИзменения применятся при следующем запуске игры."
+            "value": "«Компилировать шейдеры в фоне» собирает шейдеры, пока игра продолжает работать. Большинству игр это нужно включённым; Nano Assault Neo с этим ломается, поэтому параметр можно задать для каждой игры.\n\n«Точность важнее скорости» медленнее, но точнее и может исправить игру, которая глючит или вылетает. Она также оставляет игру на одном ядре ЦП. См. «Настройки» > «Производительность».\n\n«Использовать общее значение по умолчанию» следует соответствующей настройке в «Настройках», даже если вы изменили её позже. «Вкл.» или «Выкл.» задаёт только эту игру.\n\nИзменения применятся при следующем запуске игры."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "“在后台编译着色器”会在游戏运行时构建着色器。大多数游戏适合开启；Nano Assault Neo 开启后会出问题，因此可以按游戏单独设置。\n\n“优先精确度”速度较慢但更精确，可以修复出现花屏或崩溃的游戏。它还会让游戏只使用一个 CPU 核心。请参阅设置 > CPU。\n\n“CPU 核心”用于选择运行游戏的核心数量。“自动”会根据每款游戏和设备来决定。\n\n“使用全局默认值”会跟随设置中的对应项，即使你之后修改了它。“开”或“关”则仅对此游戏生效。\n\n更改将在下次启动此游戏时生效。"
+            "value": "“在后台编译着色器”会在游戏运行时构建着色器。大多数游戏适合开启；Nano Assault Neo 开启后会出问题，因此可以按游戏单独设置。\n\n“优先精确度”速度较慢但更精确，可以修复出现花屏或崩溃的游戏。它还会让游戏只使用一个 CPU 核心。请参阅设置 > 性能。\n\n“使用全局默认值”会跟随设置中的对应项，即使你之后修改了它。“开”或“关”则仅对此游戏生效。\n\n更改将在下次启动此游戏时生效。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "「在後臺編譯著色器」會在遊戲執行時構建著色器。大多數遊戲適合開啟；Nano Assault Neo 開啟後會出問題，因此可以按遊戲單獨設定。\n\n「優先精確度」速度較慢但更精確，可以修復出現破圖或崩潰的遊戲。它還會讓遊戲只使用一個 CPU 核心。請參閱設定 > CPU。\n\n「CPU 核心」用於選擇執行遊戲的核心數量。「自動」會根據每款遊戲和裝置來決定。\n\n「使用全域性預設值」會跟隨設定中的對應項，即使你之後修改了它。「開」或「關」則僅對此遊戲生效。\n\n更改將在下次啟動此遊戲時生效。"
+            "value": "「在後臺編譯著色器」會在遊戲執行時構建著色器。大多數遊戲適合開啟；Nano Assault Neo 開啟後會出問題，因此可以按遊戲單獨設定。\n\n「優先精確度」速度較慢但更精確，可以修復出現破圖或崩潰的遊戲。它還會讓遊戲只使用一個 CPU 核心。請參閱設定 > 效能。\n\n「使用全域性預設值」會跟隨設定中的對應項，即使你之後修改了它。「開」或「關」則僅對此遊戲生效。\n\n更改將在下次啟動此遊戲時生效。"
           }
         }
       }
@@ -91516,6 +91445,77 @@
           "stringUnit": {
             "state": "translated",
             "value": "速度與精確度"
+          }
+        }
+      }
+    },
+    "Speed, heat": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo, Hitze"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velocidad, calor"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vitesse, chaleur"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velocità, calore"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "速度、発熱"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "속도, 발열"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snelheid, hitte"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velocidade, calor"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скорость, нагрев"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "速度、发热"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "速度、發熱"
           }
         }
       }

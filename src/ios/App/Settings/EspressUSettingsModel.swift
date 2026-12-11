@@ -47,7 +47,7 @@ enum SettingsCategory: Int, CaseIterable, Identifiable {
     var hint: String {
         switch self {
         case .jit:         return loc("Status, pairing")
-        case .performance: return loc("CPU cores, speed, heat")
+        case .performance: return loc("Speed, heat")
         case .graphics:    return loc("Resolution, shaders")
         case .controls:    return loc("Touch, controllers, motion")
         case .screenSound: return loc("Layout, brightness, volume")
