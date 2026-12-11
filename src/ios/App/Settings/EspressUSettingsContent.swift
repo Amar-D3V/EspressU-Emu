@@ -246,9 +246,6 @@ extension EspressUSettingsView {
             SettingsItem(id: "pad.mapping", title: loc("Controller buttons"),
                          detail: loc("Choose which button on your controller does what."),
                          control: .link("", .controllerMapping)),
-            SettingsItem(id: "pad.figures", title: loc("Figure portals"),
-                         detail: loc("Skylanders, Disney Infinity and LEGO Dimensions."),
-                         control: .link("", .figures)),
         ]
 
         return [

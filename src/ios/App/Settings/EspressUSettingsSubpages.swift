@@ -20,11 +20,9 @@ struct SettingsAlert: Identifiable {
 }
 
 extension EspressUSettingsView {
-    /// (the figure manager and the licences).
     func subpageGroups(_ page: LegacySettingsPage) -> [SettingsGroup]? {
         switch page {
         case .emulatedClock: return emulatedClockGroups
-        case .figures: return figuresGroups
         case .overlay: return overlayGroups
         case .linkedFolders: return linkedFoldersGroups
         case .graphicPacks: return graphicPacksGroups
@@ -35,7 +33,6 @@ extension EspressUSettingsView {
         case .about: return aboutGroups
         case .controllerMapping: return controllerMappingGroups
         case .licences: return licencesGroups
-        case .figureManager: return nil
         }
     }
 
@@ -113,30 +110,6 @@ extension EspressUSettingsView {
                                       control: .info(loc("On"), nil)))
         }
         return [SettingsGroup(id: "clock", title: "", items: items)]
-    }
-
-    private var figuresGroups: [SettingsGroup] {
-        [
-            SettingsGroup(id: "figures", title: loc("Portals"), items: [
-                SettingsItem(id: "fig.skylanders", title: loc("Skylanders Portal"), detail: loc("Applies the next time you start a game."),
-                             control: .toggle(values.bool(EmulatedDevicesSettings.skylanderPortalKey, EmulatedDevicesSettings.defaultEnabled) {
-                                 cemu_bridge_set_emulate_skylander_portal($0)
-                             })),
-                SettingsItem(id: "fig.infinity", title: loc("Disney Infinity Base"), detail: loc("Applies the next time you start a game."),
-                             control: .toggle(values.bool(EmulatedDevicesSettings.infinityBaseKey, EmulatedDevicesSettings.defaultEnabled) {
-                                 cemu_bridge_set_emulate_infinity_base($0)
-                             })),
-                SettingsItem(id: "fig.dimensions", title: loc("LEGO Dimensions Toypad"), detail: loc("Applies the next time you start a game."),
-                             control: .toggle(values.bool(EmulatedDevicesSettings.dimensionsToypadKey, EmulatedDevicesSettings.defaultEnabled) {
-                                 cemu_bridge_set_emulate_dimensions_toypad($0)
-                             })),
-            ]),
-            SettingsGroup(id: "figures.manage", title: loc("Figures"), items: [
-                SettingsItem(id: "fig.manage", title: loc("Manage figures"),
-                             detail: loc("Load a figure dump you own, create a new one or clear a slot. No figures are included."),
-                             control: .link("", .figureManager)),
-            ]),
-        ]
     }
 
     private static let textColours: [(String, Int)] = [

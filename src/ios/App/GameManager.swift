@@ -1051,16 +1051,6 @@ class GameManager: ObservableObject {
                 UserDefaults.standard.object(forKey: NotificationSettings.friendsKey) as? Bool
                     ?? NotificationSettings.defaultFriends)
 
-            cemu_bridge_set_emulate_skylander_portal(
-                UserDefaults.standard.object(forKey: EmulatedDevicesSettings.skylanderPortalKey) as? Bool
-                    ?? EmulatedDevicesSettings.defaultEnabled)
-            cemu_bridge_set_emulate_infinity_base(
-                UserDefaults.standard.object(forKey: EmulatedDevicesSettings.infinityBaseKey) as? Bool
-                    ?? EmulatedDevicesSettings.defaultEnabled)
-            cemu_bridge_set_emulate_dimensions_toypad(
-                UserDefaults.standard.object(forKey: EmulatedDevicesSettings.dimensionsToypadKey) as? Bool
-                    ?? EmulatedDevicesSettings.defaultEnabled)
-
             cemu_bridge_set_tv_audio_enabled(
                 UserDefaults.standard.object(forKey: AudioSettings.tvEnabledKey) as? Bool ?? AudioSettings.defaultTvEnabled)
             cemu_bridge_set_tv_volume(

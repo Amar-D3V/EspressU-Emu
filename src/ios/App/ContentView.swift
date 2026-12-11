@@ -1160,14 +1160,6 @@ struct EmulatorViewOptimized: View {
     @AppStorage(AudioSettings.microphoneEnabledKey) private var realMicEnabled = AudioSettings.defaultMicrophoneEnabled
     private var realMicInUse: Bool { realMicEnabled && MicrophoneAccess.status != .denied }
 
-    @AppStorage(EmulatedDevicesSettings.skylanderPortalKey) private var skylanderPortalEnabled = EmulatedDevicesSettings.defaultEnabled
-    @AppStorage(EmulatedDevicesSettings.infinityBaseKey) private var infinityBaseEnabled = EmulatedDevicesSettings.defaultEnabled
-    @AppStorage(EmulatedDevicesSettings.dimensionsToypadKey) private var dimensionsToypadEnabled = EmulatedDevicesSettings.defaultEnabled
-    @State private var showEmulatedDevices = false
-    private var anyEmulatedDeviceEnabled: Bool {
-        skylanderPortalEnabled || infinityBaseEnabled || dimensionsToypadEnabled
-    }
-
     private var isPhonePortrait: Bool {
         UIDevice.current.userInterfaceIdiom == .phone && verticalSizeClass == .regular
     }
@@ -1290,9 +1282,7 @@ struct EmulatorViewOptimized: View {
         }
         switch event {
         case .homeButton:
-            if showEmulatedDevices {
-                showEmulatedDevices = false
-            } else if showHomeMenu {
+            if showHomeMenu {
                 if !showingBackConfirmation { closeHomeMenu() }
             } else {
                 openHomeMenu()
@@ -1307,12 +1297,11 @@ struct EmulatorViewOptimized: View {
     @ViewBuilder private var homeMenuLayer: some View {
         HomeMenuOverlay(
             gameName: gameName,
-            isActive: !showingBackConfirmation && !showEmulatedDevices,
+            isActive: !showingBackConfirmation,
             screenLayout: $screenLayout,
             isDualScreen: displayRouter.placement == .dualScreen,
             canQuit: true,
             touchControlsHidden: isPadViewVisible ? padHidden : nil,
-            offersEmulatedDevices: anyEmulatedDeviceEnabled,
             actions: HomeMenuActions(
                 resume: closeHomeMenu,
                 moveControls: moveControlsFromHomeMenu,
@@ -1329,8 +1318,7 @@ struct EmulatorViewOptimized: View {
                         padControlsHidden = true
                     }
                     cemu_bridge_release_all_buttons()
-                },
-                emulatedDevices: { showEmulatedDevices = true }
+                }
             )
         )
     }
@@ -1581,9 +1569,6 @@ struct EmulatorViewOptimized: View {
         .onValueChange(of: gameManager.videoStallKind) { kind in
             if kind != 0 { stallCardDismissed = false }
         }
-        .sheet(isPresented: $showEmulatedDevices) {
-            EmulatedDevicesView()
-        }
     }
 
     private var launchIntroVisible: Bool {
@@ -1600,7 +1585,6 @@ struct EmulatorViewOptimized: View {
             && !isPaused
             && !showHomeMenu
             && !isEditingControlLayout
-            && !showEmulatedDevices
             && !showingBackConfirmation
             && !showsStallCard
             && !topBarTouched

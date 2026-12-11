@@ -74,11 +74,7 @@ else()
 endif()
 
 if(IOS)
-	target_sources(CemuBin PRIVATE
-		gui/uikit/EmulatedUSBDevices.h
-		gui/uikit/EmulatedUSBDevices.mm
-	)
-	set_source_files_properties(gui/uikit/EmulatedUSBDevices.mm ios/Bridge/CemuBridge.mm PROPERTIES
+	set_source_files_properties(ios/Bridge/CemuBridge.mm PROPERTIES
 		COMPILE_OPTIONS "-fobjc-arc;-include;${CMAKE_SOURCE_DIR}/src/Common/precompiled.h"
 		SKIP_PRECOMPILE_HEADERS ON)
 	set_source_files_properties(ios/Bridge/IOSMotion.mm PROPERTIES
@@ -101,7 +97,6 @@ if(IOS)
 		ios/Bridge/IOSDeviceCaps.cpp
 		ios/Bridge/Core/IOSAccounts.cpp
 		ios/Bridge/Core/IOSTitleInfo.cpp
-		ios/Bridge/Core/IOSEmulatedDevices.cpp
 		ios/Bridge/Core/IOSGraphicPacks.cpp
 		ios/Bridge/Core/IOSSystemImplementation.cpp
 		ios/Bridge/Core/IOSTitleLaunch.cpp

@@ -6,7 +6,6 @@ enum HomeMenuDestination: String, CaseIterable, Identifiable {
     case screenLayout
     case touchControls
     case moveControls
-    case emulatedDevices
     case recentreAim
     case quit
 
@@ -24,7 +23,6 @@ enum HomeMenuDestination: String, CaseIterable, Identifiable {
         case .screenLayout: return loc("Screen layout")
         case .touchControls: return loc("Touch controls")
         case .moveControls: return loc("Move controls")
-        case .emulatedDevices: return loc("Emulated devices")
         case .recentreAim: return loc("Recentre aim")
         case .quit: return loc("Quit game")
         }
@@ -36,7 +34,6 @@ enum HomeMenuDestination: String, CaseIterable, Identifiable {
         case .screenLayout: return "rectangle.split.2x1"
         case .touchControls: return "hand.raised.fill"
         case .moveControls: return "arrow.up.and.down.and.arrow.left.and.right"
-        case .emulatedDevices: return "externaldrive.connected.to.line.below"
         case .recentreAim: return "scope"
         case .quit: return "xmark.circle"
         }
@@ -48,7 +45,6 @@ enum HomeMenuDestination: String, CaseIterable, Identifiable {
         case .screenLayout: return loc("Opens the screen layout choices.")
         case .touchControls: return loc("Shows or hides the on-screen controls, for example to touch the GamePad screen.")
         case .moveControls: return loc("Closes the menu and lets you drag the on-screen controls.")
-        case .emulatedDevices: return loc("Opens the figure portals that are turned on in Settings.")
         case .recentreAim: return loc("Takes the way you are holding the device now as straight ahead, then goes back to the game.")
         case .quit: return loc("Asks before leaving the game.")
         }
@@ -112,7 +108,6 @@ struct HomeMenuActions {
     let quit: () -> Void
     let swapScreens: () -> Void
     let toggleTouchControls: () -> Void
-    let emulatedDevices: () -> Void
 }
 
 private struct HomeMenuRow: Identifiable {
@@ -142,7 +137,6 @@ struct HomeMenuOverlay: View {
     let isDualScreen: Bool
     let canQuit: Bool
     let touchControlsHidden: Bool?
-    let offersEmulatedDevices: Bool
     let actions: HomeMenuActions
 
     private enum Page { case root, layout, confirmQuit }
@@ -289,7 +283,6 @@ struct HomeMenuOverlay: View {
                                symbol: hidden ? "hand.raised.fill" : "hand.raised.slash.fill",
                                hint: destination.hint, action: actions.toggleTouchControls)
         case .moveControls: return make(actions.moveControls)
-        case .emulatedDevices: return offersEmulatedDevices ? make(actions.emulatedDevices) : nil
         case .recentreAim:
             return make {
                 cemu_bridge_motion_recenter()
