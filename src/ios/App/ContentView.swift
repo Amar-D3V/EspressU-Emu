@@ -1951,8 +1951,8 @@ struct EmulatorViewOptimized: View {
         .frame(height: 40)
         .espressUSurface(Capsule())
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(label)
-        .accessibilityValue(text)
+        .accessibilityLabel(loc(label))
+        .accessibilityValue(loc(text))
     }
 
     @ViewBuilder private var topBarRevealHandle: some View {

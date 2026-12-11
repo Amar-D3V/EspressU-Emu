@@ -162,7 +162,7 @@ struct DecryptROMView: View {
                                 .font(.headline)
                                 .foregroundColor(EspressUTheme.brownDarkest)
                             if progress.isSuccess {
-                                Text("\(progress.filesWritten) files, \(byteCountFormatted(progress.bytesWritten))")
+                                Text(locf("%@ files, %@ written", progress.filesWritten, byteCountFormatted(progress.bytesWritten)))
                                     .font(.footnote)
                                     .foregroundColor(EspressUTheme.brownMid)
                                 Text(loc(chosenFormat.toWua
