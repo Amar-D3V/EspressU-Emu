@@ -4218,9 +4218,9 @@ bool cemu_bridge_reset_controller_bindings(void) {
     return bindings > 0;
 }
 
-static_assert(CEMU_BRIDGE_PAD_A == VPADController::kButtonId_A && CEMU_BRIDGE_PAD_Y == VPADController::kButtonId_Y
-              && CEMU_BRIDGE_PAD_PLUS == VPADController::kButtonId_Plus && CEMU_BRIDGE_PAD_UP == VPADController::kButtonId_Up
-              && CEMU_BRIDGE_PAD_STICK_R == VPADController::kButtonId_StickR,
+static_assert((int)CEMU_BRIDGE_PAD_A == (int)VPADController::kButtonId_A && (int)CEMU_BRIDGE_PAD_Y == (int)VPADController::kButtonId_Y
+              && (int)CEMU_BRIDGE_PAD_PLUS == (int)VPADController::kButtonId_Plus && (int)CEMU_BRIDGE_PAD_UP == (int)VPADController::kButtonId_Up
+              && (int)CEMU_BRIDGE_PAD_STICK_R == (int)VPADController::kButtonId_StickR,
               "CemuBridgePadMapButton must match VPADController::ButtonId");
 
 // Physical button ids used by the settings UI: 0 A, 1 B, 2 X, 3 Y, 4 left bumper, 5 right bumper, 6 left trigger,
