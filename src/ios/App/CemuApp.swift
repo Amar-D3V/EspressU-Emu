@@ -46,6 +46,8 @@ struct CemuApp: App {
                 .preferredColorScheme(appearanceMode == "light" ? .light : (appearanceMode == "dark" ? .dark : nil))
                 .espressuScrollEdgeBlurHidden()
                 .onValueChange(of: scenePhase) { phase in
+                    if phase == .background { AutoCoreHistory.appMovedToBackground() }
+                    if phase == .active { AutoCoreHistory.appReturnedToForeground() }
                     if phase != .active {
                         UserDefaults.standard.synchronize()
                     }

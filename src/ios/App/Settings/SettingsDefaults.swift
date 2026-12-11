@@ -18,6 +18,7 @@ enum SettingsDefaults {
         "espressu.cpu.autoDemoted",
         "espressu.cpu.autoMultiPending",
         "espressu.cpu.autoMultiStrikes",
+        "espressu.cpu.autoMultiBackgrounded",
         "espressu.timebase.clearedAccidentalChoice",
     ]
 
