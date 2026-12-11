@@ -31,7 +31,8 @@ PATTERNS = [
     re.compile(r'\bSettingsOption\(id:\s*"[^"]*",\s*title:\s*' + LIT),
     re.compile(r'\.(?:action|link|open|info)\(\s*' + LIT),
     re.compile(r'\breturn ' + LIT),
-    re.compile(r'[?:]\s*' + LIT + r'\s*(?:[:)\]},]|$)'),
+    # Lookahead, so `a ? "One" : "Other")` yields both: the ':' that ends the first literal also starts the second.
+    re.compile(r'[?:]\s*' + LIT + r'(?=\s*(?:[:)\]},]|$))'),
 ]
 BAD_LINE = re.compile(r'(forKey|logger|cemu_bridge_log|cemuLog|print\(|NSLog|systemName|URL\(string|Notification\.Name|DispatchQueue|assert|fatalError|accessibilityIdentifier|UserDefaults|os_log|Logger|\blog\()')
 SKIP = re.compile(r'^(?:[a-z0-9_.\-/:%@]+|\s*|[\W\d]+)$')

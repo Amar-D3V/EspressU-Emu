@@ -37,3 +37,4 @@ Both Screens (GamePad Top Right)
 Shows one screen at a time. Tap the swap button to switch between TV and GamePad.
 Shows both screens: stacked in portrait, side by side in landscape.
 Shows the TV screen with a small GamePad screen in the top-right corner.
+games
