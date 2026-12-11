@@ -1664,5 +1664,6 @@
  "Frame rate with frame generation": "Taxa de quadros com geração de quadros",
  "Game frame rate": "Taxa de quadros do jogo",
  "Using the automatic cover.": "Usando a capa automática.",
- "games": "jogos"
+ "games": "jogos",
+ "Version %@": "Versão %@"
 }

@@ -1664,5 +1664,6 @@
  "Frame rate with frame generation": "Частота кадров с генерацией кадров",
  "Game frame rate": "Частота кадров игры",
  "Using the automatic cover.": "Используется автоматическая обложка.",
- "games": "игр"
+ "games": "игр",
+ "Version %@": "Версия %@"
 }

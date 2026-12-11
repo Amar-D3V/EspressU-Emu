@@ -1664,5 +1664,6 @@
  "Frame rate with frame generation": "Bildrate mit Frame-Generierung",
  "Game frame rate": "Bildrate des Spiels",
  "Using the automatic cover.": "Nutzt das automatische Cover.",
- "games": "Spiele"
+ "games": "Spiele",
+ "Version %@": "Version %@"
 }

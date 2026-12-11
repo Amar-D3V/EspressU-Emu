@@ -1664,5 +1664,6 @@
  "Frame rate with frame generation": "フレーム生成込みのフレームレート",
  "Game frame rate": "ゲームのフレームレート",
  "Using the automatic cover.": "自動カバーを使用中。",
- "games": "ゲーム"
+ "games": "ゲーム",
+ "Version %@": "バージョン %@"
 }

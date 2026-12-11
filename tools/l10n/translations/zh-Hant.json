@@ -1664,5 +1664,6 @@
  "Frame rate with frame generation": "含影格生成的影格率",
  "Game frame rate": "遊戲影格率",
  "Using the automatic cover.": "正在使用自動封面。",
- "games": "遊戲"
+ "games": "遊戲",
+ "Version %@": "版本 %@"
 }
