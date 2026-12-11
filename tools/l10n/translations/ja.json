@@ -1666,5 +1666,7 @@
  "Using the automatic cover.": "自動カバーを使用中。",
  "games": "ゲーム",
  "Version %@": "バージョン %@",
- "Couldn't create the account": "アカウントを作成できませんでした"
+ "Couldn't create the account": "アカウントを作成できませんでした",
+ "Compile shaders in the background builds shaders while the game keeps running. Most games want this on; Nano Assault Neo breaks with it, so it can be set per game.\n\nFavour accuracy is slower but more accurate, and can fix a game that glitches or crashes. It also keeps the game on one CPU core. See Settings > Performance.\n\n\"Use Global Default\" follows the matching setting in Settings, even if you change it later. On or Off sets this game only.\n\nChanges apply the next time you start the game.": "「バックグラウンドでシェーダーをコンパイル」は、ゲームを動かしたままシェーダーを構築します。ほとんどのゲームでオンが適しています。ただし Nano Assault Neo ではオンにすると壊れるため、ゲームごとに設定できます。\n\n「正確さを優先」は遅くなりますが、より正確で、不具合やクラッシュするゲームを直せることがあります。ゲームも1つの CPU コアで動作します。設定 > パフォーマンス を参照してください。\n\n「グローバル設定を使用」は、あとで設定を変更してもその設定に従います。「オン」「オフ」はこのゲームだけに適用されます。\n\n変更は次にこのゲームを起動したときに適用されます。",
+ "Speed, heat": "速度、発熱"
 }

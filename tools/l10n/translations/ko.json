@@ -1666,5 +1666,7 @@
  "Using the automatic cover.": "자동 커버를 사용 중입니다.",
  "games": "게임",
  "Version %@": "버전 %@",
- "Couldn't create the account": "계정을 만들지 못함"
+ "Couldn't create the account": "계정을 만들지 못함",
+ "Compile shaders in the background builds shaders while the game keeps running. Most games want this on; Nano Assault Neo breaks with it, so it can be set per game.\n\nFavour accuracy is slower but more accurate, and can fix a game that glitches or crashes. It also keeps the game on one CPU core. See Settings > Performance.\n\n\"Use Global Default\" follows the matching setting in Settings, even if you change it later. On or Off sets this game only.\n\nChanges apply the next time you start the game.": "\"백그라운드에서 셰이더 컴파일\"은 게임이 실행되는 동안 셰이더를 빌드합니다. 대부분의 게임에는 켜는 것이 좋지만 Nano Assault Neo는 켜면 문제가 생기므로 게임별로 설정할 수 있습니다.\n\n\"정확성 우선\"은 더 느리지만 더 정확하며, 오류가 나거나 충돌하는 게임을 고칠 수 있습니다. 또한 게임이 CPU 코어 1개로 실행됩니다. 설정 > 성능을 참고하세요.\n\n\"전역 기본값 사용\"은 나중에 바꾸더라도 설정의 해당 항목을 따릅니다. 켜짐 또는 꺼짐은 이 게임에만 적용됩니다.\n\n변경 사항은 다음에 이 게임을 시작할 때 적용됩니다.",
+ "Speed, heat": "속도, 발열"
 }

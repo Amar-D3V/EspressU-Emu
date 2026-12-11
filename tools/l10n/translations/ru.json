@@ -1666,5 +1666,7 @@
  "Using the automatic cover.": "Используется автоматическая обложка.",
  "games": "игр",
  "Version %@": "Версия %@",
- "Couldn't create the account": "Не удалось создать учётную запись"
+ "Couldn't create the account": "Не удалось создать учётную запись",
+ "Compile shaders in the background builds shaders while the game keeps running. Most games want this on; Nano Assault Neo breaks with it, so it can be set per game.\n\nFavour accuracy is slower but more accurate, and can fix a game that glitches or crashes. It also keeps the game on one CPU core. See Settings > Performance.\n\n\"Use Global Default\" follows the matching setting in Settings, even if you change it later. On or Off sets this game only.\n\nChanges apply the next time you start the game.": "«Компилировать шейдеры в фоне» собирает шейдеры, пока игра продолжает работать. Большинству игр это нужно включённым; Nano Assault Neo с этим ломается, поэтому параметр можно задать для каждой игры.\n\n«Точность важнее скорости» медленнее, но точнее и может исправить игру, которая глючит или вылетает. Она также оставляет игру на одном ядре ЦП. См. «Настройки» > «Производительность».\n\n«Использовать общее значение по умолчанию» следует соответствующей настройке в «Настройках», даже если вы изменили её позже. «Вкл.» или «Выкл.» задаёт только эту игру.\n\nИзменения применятся при следующем запуске игры.",
+ "Speed, heat": "Скорость, нагрев"
 }

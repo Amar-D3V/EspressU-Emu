@@ -1666,5 +1666,7 @@
  "Using the automatic cover.": "Gebruikt de automatische cover.",
  "games": "games",
  "Version %@": "Versie %@",
- "Couldn't create the account": "Kon het account niet aanmaken"
+ "Couldn't create the account": "Kon het account niet aanmaken",
+ "Compile shaders in the background builds shaders while the game keeps running. Most games want this on; Nano Assault Neo breaks with it, so it can be set per game.\n\nFavour accuracy is slower but more accurate, and can fix a game that glitches or crashes. It also keeps the game on one CPU core. See Settings > Performance.\n\n\"Use Global Default\" follows the matching setting in Settings, even if you change it later. On or Off sets this game only.\n\nChanges apply the next time you start the game.": "Shaders op de achtergrond compileren bouwt shaders terwijl de game blijft draaien. De meeste games willen dit aan; Nano Assault Neo gaat ermee stuk, daarom kan het per game worden ingesteld.\n\nNauwkeurigheid voorrang geven is trager maar nauwkeuriger en kan een game repareren die haperingen vertoont of crasht. Het houdt de game ook op één CPU-kern. Zie Instellingen > Prestaties.\n\n«Globale standaard gebruiken» volgt de bijbehorende instelling in Instellingen, ook als je die later wijzigt. Aan of Uit stelt alleen deze game in.\n\nWijzigingen gelden de volgende keer dat je de game start.",
+ "Speed, heat": "Snelheid, hitte"
 }

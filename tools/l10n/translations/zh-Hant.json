@@ -1666,5 +1666,7 @@
  "Using the automatic cover.": "正在使用自動封面。",
  "games": "遊戲",
  "Version %@": "版本 %@",
- "Couldn't create the account": "無法建立帳號"
+ "Couldn't create the account": "無法建立帳號",
+ "Compile shaders in the background builds shaders while the game keeps running. Most games want this on; Nano Assault Neo breaks with it, so it can be set per game.\n\nFavour accuracy is slower but more accurate, and can fix a game that glitches or crashes. It also keeps the game on one CPU core. See Settings > Performance.\n\n\"Use Global Default\" follows the matching setting in Settings, even if you change it later. On or Off sets this game only.\n\nChanges apply the next time you start the game.": "「在後臺編譯著色器」會在遊戲執行時構建著色器。大多數遊戲適合開啟；Nano Assault Neo 開啟後會出問題，因此可以按遊戲單獨設定。\n\n「優先精確度」速度較慢但更精確，可以修復出現破圖或崩潰的遊戲。它還會讓遊戲只使用一個 CPU 核心。請參閱設定 > 效能。\n\n「使用全域性預設值」會跟隨設定中的對應項，即使你之後修改了它。「開」或「關」則僅對此遊戲生效。\n\n更改將在下次啟動此遊戲時生效。",
+ "Speed, heat": "速度、發熱"
 }
