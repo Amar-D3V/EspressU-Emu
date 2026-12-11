@@ -146,6 +146,10 @@ enum AutoCoreHistory {
     private static let demotedKey = "espressu.cpu.autoDemoted"
     private static let pendingKey = "espressu.cpu.autoMultiPending"
     private static let strikesKey = "espressu.cpu.autoMultiStrikes"
+    /// The pending three-core run while the app is off screen. iOS may end a backgrounded app without notice
+    /// (swiped away in the app switcher, app language changed in Settings, memory), which says nothing about
+    /// three cores, so such an end must not count as a strike.
+    private static let backgroundedKey = "espressu.cpu.autoMultiBackgrounded"
     private static let strikesToDemote = 2
 
     private static func addStrike(_ gameID: String, defaults: UserDefaults) -> Bool {
@@ -165,6 +169,10 @@ enum AutoCoreHistory {
     static func isDemotedAtLaunch(gameID: String) -> Bool {
         let defaults = UserDefaults.standard
         var demoted = Set(defaults.stringArray(forKey: demotedKey) ?? [])
+        if let backgrounded = defaults.string(forKey: backgroundedKey) {
+            defaults.removeObject(forKey: backgroundedKey)
+            cemu_bridge_log_line("CPU cores: the last three-core run of \(backgrounded) ended while EspressU was in the background, not counted")
+        }
         if let pending = defaults.string(forKey: pendingKey) {
             defaults.removeObject(forKey: pendingKey)
             if !demoted.contains(pending) {
@@ -194,11 +202,32 @@ enum AutoCoreHistory {
     }
 
     static func sessionStarted(gameID: String) {
+        UserDefaults.standard.removeObject(forKey: backgroundedKey)
         UserDefaults.standard.set(gameID, forKey: pendingKey)
+    }
+
+    /// The app left the screen: a run that ends from here on was ended by iOS, not by a three-core fault.
+    static func appMovedToBackground() {
+        let defaults = UserDefaults.standard
+        guard let pending = defaults.string(forKey: pendingKey) else { return }
+        defaults.set(pending, forKey: backgroundedKey)
+        defaults.removeObject(forKey: pendingKey)
+    }
+
+    /// Back on screen with the run still going: an unclean end counts again.
+    static func appReturnedToForeground() {
+        let defaults = UserDefaults.standard
+        guard let backgrounded = defaults.string(forKey: backgroundedKey) else { return }
+        defaults.removeObject(forKey: backgroundedKey)
+        defaults.set(backgrounded, forKey: pendingKey)
     }
 
     static func sessionEnded(gameID: String, stalled: Bool) {
         let defaults = UserDefaults.standard
+        if defaults.string(forKey: backgroundedKey) == gameID {
+            defaults.removeObject(forKey: backgroundedKey)
+            defaults.set(gameID, forKey: pendingKey)
+        }
         guard defaults.string(forKey: pendingKey) == gameID else { return }
         defaults.removeObject(forKey: pendingKey)
         guard stalled else {
