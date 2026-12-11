@@ -4,9 +4,10 @@ import SwiftUI
 import GameController
 import UIKit
 
-/// First-launch guide: a short welcome and the one setup step that changes how games run (JIT).
-/// Adding games and keys happens in the Library and in Settings, not here.
+/// First-launch guide: a short welcome, adding games, controllers and the one setup step that changes how games run (JIT).
+/// Games and keys can also be added later in the Library and in Settings.
 struct EspressUOnboardingView: View {
+    @ObservedObject var gameManager: GameManager
     var onFinished: () -> Void
 
     @StateObject private var input = ControllerMenuInput()
@@ -18,8 +19,11 @@ struct EspressUOnboardingView: View {
     @State private var importingPairing = false
     @State private var pairingNote: String?
     @State private var appeared: Set<Int> = []
+    @State private var gamesNote: String?
+    @State private var choosingFolder = false
+    @State private var keyCount = WiiUKeys.keysFileExists() ? WiiUKeys.installedKeyCount() : 0
 
-    private let pageCount = 3
+    private let pageCount = 4
     private var isLastPage: Bool { page == pageCount - 1 }
 
     var body: some View {
@@ -28,8 +32,9 @@ struct EspressUOnboardingView: View {
         VStack(spacing: 0) {
             TabView(selection: $page) {
                 welcomePage.tag(0)
-                controllerPage.tag(1)
-                speedPage.tag(2)
+                gamesPage.tag(1)
+                controllerPage.tag(2)
+                speedPage.tag(3)
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
             bottomBar
@@ -43,6 +48,13 @@ struct EspressUOnboardingView: View {
             reveal(page)
         }
         .onDisappear { input.stop() }
+        .fileImporter(isPresented: $choosingFolder, allowedContentTypes: [.folder]) { result in
+            input.resume()
+            switch result {
+            case .success(let url): importGames([url])
+            case .failure(let error): gamesNote = error.localizedDescription
+            }
+        }
         .fileImporter(isPresented: $importingPairing, allowedContentTypes: [.propertyList, .xml, .data, .item]) { result in
             input.resume()
             importPairingFile(result)
@@ -81,7 +93,7 @@ struct EspressUOnboardingView: View {
             .offset(y: shown(0) ? 0 : 14)
             .opacity(shown(0) ? 1 : 0)
             .animation(.spring(response: 0.7, dampingFraction: 0.8).delay(0.12), value: appeared)
-            Text("EspressU doesn't include any games. Add dumps of your own Wii U games from the Library afterwards.")
+            Text("EspressU doesn't include any games.")
                 .font(.callout)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -91,9 +103,122 @@ struct EspressUOnboardingView: View {
         }
     }
 
+    private var gamesPage: some View {
+        OnboardingPage {
+            heroTile("square.and.arrow.down.fill", page: 1)
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Add your games")
+                    .font(.system(.largeTitle, design: .rounded).weight(.bold))
+                    .lineLimit(nil)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+                Text("Use games dumped from your own Wii U. A single .wua file is easiest: it holds the game, its update and DLC in one.")
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .slideIn(shown(1))
+
+            VStack(spacing: 12) {
+                importButton("choose", title: loc("Game file"), detail: loc(".wua, .wud, .wux or .rpx"), symbol: "doc.fill", action: chooseGames)
+                importButton("folder", title: loc("Game folder"), detail: loc("A dumped game with code, content and meta"), symbol: "folder.fill", action: chooseGameFolder)
+                importStatus
+            }
+            .slideIn(shown(1), delay: 0.18)
+
+            keysCard
+                .slideIn(shown(1), delay: 0.26)
+
+            Text("You can also add games later in the Library.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .slideIn(shown(1), delay: 0.3)
+        }
+    }
+
+    private func importButton(_ id: String, title: String, detail: String, symbol: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 14) {
+                Image(systemName: symbol)
+                    .font(.system(size: 22, weight: .semibold))
+                    .foregroundColor(EspressUTheme.accentText)
+                    .frame(width: 32)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(title).font(.headline)
+                    Text(detail)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "plus.circle.fill")
+                    .font(.system(size: 22))
+                    .foregroundColor(EspressUTheme.accentText)
+                    .accessibilityHidden(true)
+            }
+            .multilineTextAlignment(.leading)
+            .padding(18)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .espressUSurface(RoundedRectangle(cornerRadius: 24, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .controllerFocusRing(isFocused(id), shape: RoundedRectangle(cornerRadius: 24, style: .continuous))
+    }
+
+    @ViewBuilder private var importStatus: some View {
+        if case .copying(let name) = gameManager.importState {
+            HStack(spacing: 10) {
+                ProgressView()
+                Text(locf("Copying %@\u{2026}", name))
+            }
+            .font(.subheadline)
+            .foregroundStyle(.secondary)
+        } else if !gameManager.games.isEmpty {
+            Label(locn(gameManager.games.count, "%@ game", "%@ games"), systemImage: "checkmark.circle.fill")
+                .font(.subheadline.weight(.semibold))
+                .foregroundColor(EspressUTheme.accentText)
+        }
+        if let gamesNote {
+            Text(loc(gamesNote))
+                .font(.subheadline)
+                .foregroundColor(EspressUTheme.alertText)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private var keysCard: some View {
+        HStack(spacing: 14) {
+            Image(systemName: "key.fill")
+                .font(.system(size: 22, weight: .semibold))
+                .foregroundColor(EspressUTheme.accentText)
+                .frame(width: 32)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Keys (optional)").font(.headline)
+                Text(keyCount > 0
+                     ? locn(keyCount, "%@ key loaded for encrypted dumps (.wud, .wux).", "%@ keys loaded for encrypted dumps (.wud, .wux).")
+                     : loc("Encrypted dumps (.wud, .wux) also need your keys.txt. Not needed for .wua."))
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 0)
+            Button(keyCount > 0 ? loc("Replace") : loc("Add keys"), action: importKeys)
+                .font(.subheadline.weight(.semibold))
+                .foregroundColor(EspressUTheme.accentText)
+                .frame(minHeight: 44)
+                .padding(.horizontal, 8)
+                .controllerFocusRing(isFocused("keys"), shape: Capsule())
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .espressUSurface(RoundedRectangle(cornerRadius: 24, style: .continuous))
+    }
+
     private var controllerPage: some View {
         OnboardingPage {
-            heroTile("gamecontroller.fill", page: 1)
+            heroTile("gamecontroller.fill", page: 2)
             VStack(alignment: .leading, spacing: 12) {
                 Text(loc("Play with a controller"))
                     .font(.system(.largeTitle, design: .rounded).weight(.bold))
@@ -104,15 +229,15 @@ struct EspressUOnboardingView: View {
                     .font(.body)
                     .foregroundStyle(.secondary)
             }
-            .slideIn(shown(1))
+            .slideIn(shown(2))
 
             controllerCard
-                .slideIn(shown(1), delay: 0.2)
+                .slideIn(shown(2), delay: 0.2)
 
             Text("No controller? The touch controls show up on screen and hide as soon as a controller connects.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
-                .slideIn(shown(1), delay: 0.28)
+                .slideIn(shown(2), delay: 0.28)
         }
     }
 
@@ -181,7 +306,7 @@ struct EspressUOnboardingView: View {
 
     private var speedPage: some View {
         OnboardingPage {
-            heroTile("bolt.fill", page: 2)
+            heroTile("bolt.fill", page: 3)
             VStack(alignment: .leading, spacing: 12) {
                 Text("Turn on full speed")
                     .font(.system(.largeTitle, design: .rounded).weight(.bold))
@@ -194,10 +319,10 @@ struct EspressUOnboardingView: View {
                     .font(.body)
                     .foregroundStyle(.secondary)
             }
-            .slideIn(shown(2))
+            .slideIn(shown(3))
 
             jitStatusCard
-                .slideIn(shown(2), delay: 0.18)
+                .slideIn(shown(3), delay: 0.18)
 
             VStack(alignment: .leading, spacing: 14) {
                 if DevicePairing.isSupported {
@@ -208,12 +333,12 @@ struct EspressUOnboardingView: View {
                 step(2, loc("Connect LocalDevVPN"), loc("EspressU reaches the device through it. Wi-Fi works best."))
                 step(3, loc("That's it"), loc("JIT switches on by itself whenever LocalDevVPN is connected."))
             }
-            .slideIn(shown(2), delay: 0.26)
+            .slideIn(shown(3), delay: 0.26)
 
             Text("No JIT? Games still start, just much slower.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
-                .slideIn(shown(2), delay: 0.32)
+                .slideIn(shown(3), delay: 0.32)
         }
     }
 
@@ -374,6 +499,7 @@ struct EspressUOnboardingView: View {
 
     private var focusGrid: ControllerFocusGrid {
         switch page {
+        case 1: return ControllerFocusGrid(rows: [["choose"], ["folder"], ["keys"], ["next"], ["back"]])
         case pageCount - 1: return ControllerFocusGrid(rows: [["pairJit"], ["next"], ["back"]])
         case 0: return ControllerFocusGrid(rows: [["next"]])
         default: return ControllerFocusGrid(rows: [["next"], ["back"]])
@@ -381,6 +507,7 @@ struct EspressUOnboardingView: View {
     }
 
     private func defaultFocus(for page: Int) -> String {
+        if page == 1 && gameManager.games.isEmpty { return "choose" }
         if page == pageCount - 1 && !StikJITSetup.hasPairingFile { return "pairJit" }
         return "next"
     }
@@ -407,6 +534,9 @@ struct EspressUOnboardingView: View {
         case "next": advance()
         case "back": goBack()
         case "pairJit": pairOrStop()
+        case "choose": chooseGames()
+        case "folder": chooseGameFolder()
+        case "keys": importKeys()
         default: break
         }
     }
@@ -423,6 +553,51 @@ struct EspressUOnboardingView: View {
         input.stop()
         OnboardingState.markCompleted()
         onFinished()
+    }
+
+    // MARK: Adding games
+
+    private func chooseGames() {
+        input.pause()
+        DocumentImport.present(contentTypes: [.item]) { result in
+            input.resume()
+            Task { @MainActor in
+                switch result {
+                case .success(let urls): importGames(urls)
+                case .failure(let error): gamesNote = error.localizedDescription
+                }
+            }
+        }
+    }
+
+    private func chooseGameFolder() {
+        input.pause()
+        choosingFolder = true
+    }
+
+    private func importGames(_ urls: [URL]) {
+        gamesNote = nil
+        Task { @MainActor in
+            for url in urls {
+                do { try await gameManager.importROM(from: url) } catch { gamesNote = error.localizedDescription }
+            }
+        }
+    }
+
+    private func importKeys() {
+        input.pause()
+        DocumentImport.present(contentTypes: [.item]) { result in
+            input.resume()
+            Task { @MainActor in
+                do {
+                    guard let url = try result.get().first else { return }
+                    keyCount = try WiiUKeys.importKeys(from: url)
+                    gamesNote = nil
+                } catch {
+                    gamesNote = error.localizedDescription
+                }
+            }
+        }
     }
 }
 
