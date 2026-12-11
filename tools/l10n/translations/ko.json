@@ -1664,5 +1664,6 @@
  "Frame rate with frame generation": "프레임 생성 포함 프레임 속도",
  "Game frame rate": "게임 프레임 속도",
  "Using the automatic cover.": "자동 커버를 사용 중입니다.",
- "games": "게임"
+ "games": "게임",
+ "Version %@": "버전 %@"
 }

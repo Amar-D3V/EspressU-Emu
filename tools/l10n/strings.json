@@ -1558,6 +1558,7 @@
   "ExternalLibrary.swift",
   "GameDataStore.swift",
   "GraphicPackStore.swift",
+  "Settings/AboutSettingsSection.swift",
   "Settings/EspressUSettingsSubpages.swift",
   "StikJITCoordinator.swift"
  ],
@@ -5123,9 +5124,11 @@
   "EmulatedDevicesView.swift"
  ],
  "Version": [
-  "Settings/AboutSettingsSection.swift",
   "Settings/EspressUSettingsContent.swift",
   "Settings/EspressUSettingsSubpages.swift"
+ ],
+ "Version %@": [
+  "Settings/AboutSettingsSection.swift"
  ],
  "Version %@ isn't newer than what's already installed (version %@).": [
   "DlcUpdateImport.swift"
