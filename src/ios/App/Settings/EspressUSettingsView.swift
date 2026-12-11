@@ -676,12 +676,7 @@ struct EspressUSettingsView: View {
     }
 
     @ViewBuilder private func legacyContent(_ page: LegacySettingsPage) -> some View {
-        switch page {
-        case .figureManager:
-            EmulatedDevicesView()
-        default:
-            EmptyView()
-        }
+        EmptyView()
     }
 
     private var phoneBottomRoom: CGFloat { input.showsFocus ? 96 : 24 }

@@ -65,16 +65,15 @@ enum SettingsCategory: Int, CaseIterable, Identifiable {
 }
 
 enum LegacySettingsPage: String, Identifiable {
-    case emulatedClock, figures, overlay, linkedFolders, graphicPacks
+    case emulatedClock, overlay, linkedFolders, graphicPacks
     case files, backup, account, diagnostics, about
-    case figureManager, licences
+    case licences
     case controllerMapping
 
     var id: String { rawValue }
 
     var parent: LegacySettingsPage? {
         switch self {
-        case .figureManager: return .figures
         case .licences: return .about
         default: return nil
         }
@@ -83,7 +82,6 @@ enum LegacySettingsPage: String, Identifiable {
     var summary: String {
         switch self {
         case .emulatedClock: return loc("How fast the emulated console's clock runs.")
-        case .figures:       return "Toy figure portals for Skylanders, Disney Infinity and LEGO Dimensions."
         case .overlay:       return "What EspressU shows on top of a game."
         case .linkedFolders: return loc("Game folders that stay where they are.")
         case .graphicPacks:  return "Mods you import yourself. They apply the next time you start a game."
@@ -92,7 +90,6 @@ enum LegacySettingsPage: String, Identifiable {
         case .account:       return "Your local profile for game saves."
         case .diagnostics:   return "For bug reports."
         case .about:         return "Credits and open-source licences."
-        case .figureManager: return loc("Load, create or clear figures.")
         case .licences:      return "The open-source code inside EspressU."
         case .controllerMapping: return loc("Choose which controller button does what.")
         }
@@ -101,7 +98,6 @@ enum LegacySettingsPage: String, Identifiable {
     var title: String {
         switch self {
         case .emulatedClock: return loc("Emulated clock")
-        case .figures:       return "Figure portals"
         case .overlay:       return "Overlay and notifications"
         case .linkedFolders: return loc("Linked folders")
         case .graphicPacks:  return "Mods"
@@ -110,7 +106,6 @@ enum LegacySettingsPage: String, Identifiable {
         case .account:       return "Profile"
         case .diagnostics:   return "Device report and logs"
         case .about:         return "About EspressU"
-        case .figureManager: return loc("Manage figures")
         case .licences:      return "Open-source licences"
         case .controllerMapping: return loc("Controller buttons")
         }

@@ -99,33 +99,6 @@ typedef enum {
     CemuTitleMissingContentFile = 9,
 } CemuTitleInvalidReason;
 
-typedef enum {
-    CEMU_BRIDGE_USB_DEVICE_SKYLANDERS = 0,
-    CEMU_BRIDGE_USB_DEVICE_INFINITY   = 1,
-    CEMU_BRIDGE_USB_DEVICE_DIMENSIONS = 2,
-} CemuBridgeUSBDevice;
-
-void cemu_bridge_set_emulate_skylander_portal(bool enabled);
-bool cemu_bridge_emulate_skylander_portal(void);
-void cemu_bridge_set_emulate_infinity_base(bool enabled);
-bool cemu_bridge_emulate_infinity_base(void);
-void cemu_bridge_set_emulate_dimensions_toypad(bool enabled);
-bool cemu_bridge_emulate_dimensions_toypad(void);
-
-int cemu_bridge_usb_device_slot_count(CemuBridgeUSBDevice device);
-
-const char* cemu_bridge_usb_device_slot_names(CemuBridgeUSBDevice device);
-
-const char* cemu_bridge_usb_device_figure_list(CemuBridgeUSBDevice device, int slot);
-
-const char* cemu_bridge_usb_device_load(CemuBridgeUSBDevice device, int slot, const char* path);
-
-const char* cemu_bridge_usb_device_clear(CemuBridgeUSBDevice device, int slot);
-
-const char* cemu_bridge_usb_device_create(CemuBridgeUSBDevice device, uint32_t figureId, uint16_t variant, const char* path);
-
-const char* cemu_bridge_usb_device_move_dimensions(int fromSlot, int toSlot);
-
 void cemu_bridge_set_timebase_shift(int shift);
 
 int cemu_bridge_get_timebase_shift(void);

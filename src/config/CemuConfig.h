@@ -527,13 +527,6 @@ struct CemuConfig
 	NetworkService GetAccountNetworkService(uint32 persistentId);
 	void SetAccountSelectedService(uint32 persistentId, NetworkService serviceIndex);
 
-	struct
-	{
-		ConfigValue<bool> emulate_skylander_portal{false};
-		ConfigValue<bool> emulate_infinity_base{false};
-		ConfigValue<bool> emulate_dimensions_toypad{false};
-	}emulated_usb_devices{};
-
 	static int AudioChannelsToNChannels(AudioChannels kStereo)
 	{
 		switch (kStereo)

@@ -104,13 +104,6 @@ std::string IOSTitleInfo_GetTitleName(const char* romPath);
 bool IOSTitleInfo_DeriveTitleId(const char* romPath, uint64_t* titleIdOut);
 uint64_t IOSTitleInfo_DeriveBaseTitleId(uint64_t titleId);
 bool IOSTitleInfo_Inspect(const char* romPath, uint64_t* outTitleId, uint16_t* outVersion, int* outRegion, int* outInvalidReason);
-int IOSEmulatedDevices_SlotCount(int device);
-std::string IOSEmulatedDevices_SlotNames(int device);
-std::string IOSEmulatedDevices_FigureList(int device, int slot);
-std::string IOSEmulatedDevices_Load(int device, int slot, const char* path);
-std::string IOSEmulatedDevices_Clear(int device, int slot);
-std::string IOSEmulatedDevices_Create(int device, uint32_t figureId, uint16_t variant, const char* path);
-std::string IOSEmulatedDevices_MoveDimensions(int fromSlot, int toSlot);
 void IOSAccounts_Refresh();
 std::string IOSAccounts_List();
 bool IOSAccounts_HasFreeSlot();
@@ -3215,70 +3208,6 @@ uint32_t cemu_bridge_active_account_persistent_id(void) {
 
 void cemu_bridge_set_active_account_persistent_id(uint32_t persistentId) {
     IOSAccounts_SetActivePersistentId(persistentId);
-}
-
-void cemu_bridge_set_emulate_skylander_portal(bool enabled) {
-    GetConfig().emulated_usb_devices.emulate_skylander_portal = enabled;
-}
-
-bool cemu_bridge_emulate_skylander_portal(void) {
-    return GetConfig().emulated_usb_devices.emulate_skylander_portal.GetValue();
-}
-
-void cemu_bridge_set_emulate_infinity_base(bool enabled) {
-    GetConfig().emulated_usb_devices.emulate_infinity_base = enabled;
-}
-
-bool cemu_bridge_emulate_infinity_base(void) {
-    return GetConfig().emulated_usb_devices.emulate_infinity_base.GetValue();
-}
-
-void cemu_bridge_set_emulate_dimensions_toypad(bool enabled) {
-    GetConfig().emulated_usb_devices.emulate_dimensions_toypad = enabled;
-}
-
-bool cemu_bridge_emulate_dimensions_toypad(void) {
-    return GetConfig().emulated_usb_devices.emulate_dimensions_toypad.GetValue();
-}
-
-int cemu_bridge_usb_device_slot_count(CemuBridgeUSBDevice device) {
-    return IOSEmulatedDevices_SlotCount((int)device);
-}
-
-const char* cemu_bridge_usb_device_slot_names(CemuBridgeUSBDevice device) {
-    static thread_local std::string g_usbDeviceSlotNames;
-    g_usbDeviceSlotNames = IOSEmulatedDevices_SlotNames((int)device);
-    return g_usbDeviceSlotNames.c_str();
-}
-
-const char* cemu_bridge_usb_device_figure_list(CemuBridgeUSBDevice device, int slot) {
-    static thread_local std::string g_usbDeviceFigureList;
-    g_usbDeviceFigureList = IOSEmulatedDevices_FigureList((int)device, slot);
-    return g_usbDeviceFigureList.c_str();
-}
-
-const char* cemu_bridge_usb_device_load(CemuBridgeUSBDevice device, int slot, const char* path) {
-    static thread_local std::string g_usbDeviceLoadError;
-    g_usbDeviceLoadError = IOSEmulatedDevices_Load((int)device, slot, path);
-    return g_usbDeviceLoadError.empty() ? nullptr : g_usbDeviceLoadError.c_str();
-}
-
-const char* cemu_bridge_usb_device_clear(CemuBridgeUSBDevice device, int slot) {
-    static thread_local std::string g_usbDeviceClearError;
-    g_usbDeviceClearError = IOSEmulatedDevices_Clear((int)device, slot);
-    return g_usbDeviceClearError.empty() ? nullptr : g_usbDeviceClearError.c_str();
-}
-
-const char* cemu_bridge_usb_device_create(CemuBridgeUSBDevice device, uint32_t figureId, uint16_t variant, const char* path) {
-    static thread_local std::string g_usbDeviceCreateError;
-    g_usbDeviceCreateError = IOSEmulatedDevices_Create((int)device, figureId, variant, path);
-    return g_usbDeviceCreateError.empty() ? nullptr : g_usbDeviceCreateError.c_str();
-}
-
-const char* cemu_bridge_usb_device_move_dimensions(int fromSlot, int toSlot) {
-    static thread_local std::string g_usbDeviceMoveError;
-    g_usbDeviceMoveError = IOSEmulatedDevices_MoveDimensions(fromSlot, toSlot);
-    return g_usbDeviceMoveError.empty() ? nullptr : g_usbDeviceMoveError.c_str();
 }
 
 static constexpr int kTimebaseShiftMin = 0;
