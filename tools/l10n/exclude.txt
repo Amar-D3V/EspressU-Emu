@@ -84,3 +84,10 @@ Timestamped boot steps instead of the intro, for games that stay black.
 The launch log shows boot progress and replaces the intro while it's on.
 ) + missing.joined(separator: 
 ) + report.added.joined(separator: 
+%.0f FPS
+FG
+.wua .wux .wud .rpx
+ZHCN
+ZHTW
+built with 27 SDK
+built with pre-27 SDK

@@ -92,6 +92,12 @@
  "%@ free on this device.": [
   "GraphicPacksView.swift"
  ],
+ "%@ game": [
+  "Onboarding/EspressUOnboarding.swift"
+ ],
+ "%@ games": [
+  "Onboarding/EspressUOnboarding.swift"
+ ],
  "%@ games' own options": [
   "Settings/EspressUSettingsSubpages.swift",
   "Settings/SettingsBackupSection.swift"
@@ -114,6 +120,12 @@
  ],
  "%@ isn't a web address. Addresses start with http:// or https://.": [
   "CustomServers.swift"
+ ],
+ "%@ key loaded for encrypted dumps (.wud, .wux).": [
+  "Onboarding/EspressUOnboarding.swift"
+ ],
+ "%@ keys loaded for encrypted dumps (.wud, .wux).": [
+  "Onboarding/EspressUOnboarding.swift"
  ],
  "%@ of 10 characters used": [
   "CreateAccountView.swift"
@@ -174,6 +186,9 @@
  "%@/account.dat isn't a readable Wii U account file.": [
   "AccountImport.swift"
  ],
+ ".wua, .wud, .wux or .rpx": [
+  "Onboarding/EspressUOnboarding.swift"
+ ],
  "1 game's own options": [
   "Settings/EspressUSettingsSubpages.swift",
   "Settings/SettingsBackupSection.swift"
@@ -211,9 +226,6 @@
  "50% is normal.": [
   "Settings/EspressUSettingsContent.swift"
  ],
- "A .wua, .wux, .wud or .rpx": [
-  "EspressUHome.swift"
- ],
  "A B X Y buttons": [
   "Crema/CremaElements.swift"
  ],
@@ -226,11 +238,8 @@
  "A drive, SD card or iCloud folder.": [
   "Settings/EspressUSettingsSubpages.swift"
  ],
- "A dumped game folder": [
-  "EspressUHome.swift"
- ],
- "A folder or .wua for a game you have": [
-  "EspressUHome.swift"
+ "A dumped game with code, content and meta": [
+  "Onboarding/EspressUOnboarding.swift"
  ],
  "A folder with a rules.txt, a folder of packs, or a zip of either.": [
   "EspressUGamePacksView.swift",
@@ -377,6 +386,9 @@
  "Add games": [
   "EspressUHome.swift"
  ],
+ "Add keys": [
+  "Onboarding/EspressUOnboarding.swift"
+ ],
  "Add one from Add on the home screen.": [
   "EspressUGamePage.swift"
  ],
@@ -391,11 +403,15 @@
  ],
  "Add to favourites": [
   "ContentView.swift",
+  "EspressUGamePage.swift",
   "EspressUHome.swift",
   "LibraryOrganization.swift"
  ],
  "Add update or DLC...": [
   "GameContentSection.swift"
+ ],
+ "Add your games": [
+  "Onboarding/EspressUOnboarding.swift"
  ],
  "Add your own tracks": [
   "MenuMusic.swift"
@@ -522,10 +538,6 @@
  "Audio channels.": [
   "Settings/EspressUSettingsContent.swift"
  ],
- "Auto": [
-  "RenderScale.swift",
-  "Settings/EspressUSettingsContent.swift"
- ],
  "Auto picked one core: a three-core run of this title crashed or hung before": [
   "extra_strings.txt"
  ],
@@ -561,6 +573,7 @@
  ],
  "Back": [
   "EspressUGamePacksView.swift",
+  "EspressUHome.swift",
   "HomeMenu.swift",
   "InGameNotices.swift",
   "Onboarding/EspressUOnboarding.swift",
@@ -678,12 +691,6 @@
  ],
  "CPU and performance": [
   "Settings/AdvancedSettings.swift"
- ],
- "CPU cores": [
-  "EspressUGamePage.swift",
-  "PerGameSettings.swift",
-  "Settings/CPUSettingsSection.swift",
-  "Settings/EspressUSettingsContent.swift"
  ],
  "CPU cores, speed, heat": [
   "Settings/EspressUSettingsModel.swift"
@@ -1048,9 +1055,15 @@
  "Copy device report": [
   "Settings/EspressUSettingsSubpages.swift"
  ],
+ "Copying %@…": [
+  "Onboarding/EspressUOnboarding.swift"
+ ],
  "Could not resolve a Documents folder for this install.": [
   "Settings/EspressUSettingsSubpages.swift",
   "Settings/FilesSettingsSection.swift"
+ ],
+ "Couldn't Finish": [
+  "DecryptROMView.swift"
  ],
  "Couldn't access that file.": [
   "DlcUpdateImport.swift",
@@ -1276,7 +1289,7 @@
  "DLC": [
   "DlcUpdateImport.swift",
   "EspressUGamePage.swift",
-  "EspressUHome.swift",
+  "EspressUInbox.swift",
   "GameContentSection.swift"
  ],
  "Dark": [
@@ -1333,7 +1346,8 @@
  ],
  "Details": [
   "ContentView.swift",
-  "GameInfoView.swift"
+  "GameInfoView.swift",
+  "GraphicPacksView.swift"
  ],
  "Developer": [
   "EspressUGamePage.swift",
@@ -1358,6 +1372,9 @@
  ],
  "Device reachable (LocalDevVPN/Wi-Fi)": [
   "JITOverview.swift"
+ ],
+ "Device ready.": [
+  "StikJITCoordinator.swift"
  ],
  "Device ready. Attaching to EspressU…": [
   "StikJITCoordinator.swift"
@@ -1442,14 +1459,8 @@
   "EspressUGamePacksView.swift",
   "Settings/EspressUSettingsGraphicPacks.swift"
  ],
- "Drag games in, then come back": [
-  "EspressUHome.swift"
- ],
  "Draws the GamePad at its own 854 pixels instead of the display's sharpness. Saves GPU time; applies the next time the GamePad screen is laid out.": [
   "Settings/EspressUSettingsContent.swift"
- ],
- "Drive, SD card or iCloud. Nothing is copied": [
-  "EspressUHome.swift"
  ],
  "Each game is slow to start once while it rebuilds. Nothing else is lost.": [
   "Settings/ShaderSettingsSections.swift"
@@ -1485,6 +1496,9 @@
  ],
  "Emulates a Skylanders Portal, Disney Infinity Base or LEGO Dimensions Toypad. Changes apply the next time you start a game.": [
   "Settings/EmulatedDevicesSettingsSection.swift"
+ ],
+ "Encrypted dumps (.wud, .wux) also need your keys.txt. Not needed for .wua.": [
+  "Onboarding/EspressUOnboarding.swift"
  ],
  "Encrypted games (.wux, .wud, .iso, .wua) need AES keys dumped from your own Wii U, in a text file called keys.txt with one key per line. EspressU doesn't include keys.\n\nYou can also open EspressU in the Files app and drop keys.txt into the \"keys\" folder.\n\nNew keys are used the next time you start a game. If you've already started a game since opening EspressU, quit and reopen EspressU first.": [
   "Settings/KeysSettingsSection.swift"
@@ -1583,7 +1597,7 @@
  "EspressU couldn't show itself to Settings (error %@). Check that Local Network is on for EspressU in Settings › Privacy & Security › Local Network, then try again.": [
   "DevicePairing.swift"
  ],
- "EspressU doesn't include any games. Add dumps of your own Wii U games from the Library afterwards.": [
+ "EspressU doesn't include any games.": [
   "Onboarding/EspressUOnboarding.swift"
  ],
  "EspressU has to be closed and reopened before it can start another game.": [
@@ -1694,9 +1708,6 @@
  "Fast blending": [
   "Settings/EspressUSettingsContent.swift",
   "Settings/GraphicsSettingsSection.swift"
- ],
- "Fast recompiler": [
-  "JITOverview.swift"
  ],
  "Faster, a little less exact.": [
   "EspressUGamePage.swift"
@@ -1824,9 +1835,6 @@
   "PerGameAdvancedSettings.swift",
   "PerGameSettings.swift"
  ],
- "Follows the CPU cores setting below.": [
-  "Settings/CPUSettingsSection.swift"
- ],
  "Follows the device, or always light or dark.": [
   "Settings/EspressUSettingsContent.swift"
  ],
@@ -1859,6 +1867,9 @@
  ],
  "Frame rate counter and messages over the game.": [
   "Settings/EspressUSettingsContent.swift"
+ ],
+ "Frame rate with frame generation": [
+  "ContentView.swift"
  ],
  "Freed %@.": [
   "Settings/EspressUSettingsContent.swift"
@@ -1914,15 +1925,20 @@
  ],
  "Game file": [
   "ContentView.swift",
-  "EspressUHome.swift"
+  "EspressUHome.swift",
+  "Onboarding/EspressUOnboarding.swift"
  ],
  "Game folder": [
   "ContentView.swift",
-  "EspressUHome.swift"
+  "EspressUHome.swift",
+  "Onboarding/EspressUOnboarding.swift"
  ],
  "Game folders that stay where they are.": [
   "Settings/EspressUSettingsContent.swift",
   "Settings/EspressUSettingsModel.swift"
+ ],
+ "Game frame rate": [
+  "ContentView.swift"
  ],
  "Game info": [
   "EspressUGamePage.swift"
@@ -2205,7 +2221,9 @@
   "PerGameSettings.swift"
  ],
  "Import keys.txt": [
-  "ContentView.swift"
+  "ContentView.swift",
+  "Settings/EspressUSettingsSubpages.swift",
+  "Settings/KeysSettingsSection.swift"
  ],
  "Import learned shaders": [
   "EspressUGamePage.swift",
@@ -2299,7 +2317,6 @@
   "Settings/EspressUSettingsGraphicPacks.swift"
  ],
  "Interpreter": [
-  "JITOverview.swift",
   "Settings/CPUSettingsSection.swift",
   "Settings/EspressUSettingsContent.swift"
  ],
@@ -2334,8 +2351,12 @@
  "JIT is on": [
   "JITOverview.swift"
  ],
+ "JIT off": [
+  "JITOverview.swift"
+ ],
  "JIT on": [
-  "EspressUHome.swift"
+  "EspressUHome.swift",
+  "JITOverview.swift"
  ],
  "JIT settings": [
   "EspressUJITPanel.swift"
@@ -2367,9 +2388,6 @@
  "Keep defaults": [
   "Settings/SettingsModeSection.swift"
  ],
- "Keep games where they are": [
-  "EspressUHome.swift"
- ],
  "Keep going": [
   "RenderScale.swift",
   "Settings/EspressUSettingsContent.swift",
@@ -2389,6 +2407,9 @@
  ],
  "Keys (keys.txt)": [
   "ContentView.swift"
+ ],
+ "Keys (optional)": [
+  "Onboarding/EspressUOnboarding.swift"
  ],
  "Keys loaded": [
   "Settings/EspressUSettingsSubpages.swift",
@@ -2521,6 +2542,9 @@
  "Link a game file…": [
   "ContentView.swift",
   "Settings/LinkedLocationsRows.swift"
+ ],
+ "Link in place": [
+  "EspressUHome.swift"
  ],
  "Linked": [
   "Settings/EspressUSettingsSubpages.swift"
@@ -2840,8 +2864,7 @@
   "ContentView.swift"
  ],
  "No JIT": [
-  "EspressUHome.swift",
-  "JITOverview.swift"
+  "EspressUHome.swift"
  ],
  "No JIT? Games still start, just much slower.": [
   "Onboarding/EspressUOnboarding.swift"
@@ -3074,6 +3097,7 @@
   "EspressUGamePacksView.swift",
   "EspressUGamePage.swift",
   "EspressURows.swift",
+  "JITOverview.swift",
   "PerGameAdvancedSettings.swift",
   "PerGameSettings.swift",
   "ScreenBrightness.swift",
@@ -3103,6 +3127,7 @@
   "EspressUGamePacksView.swift",
   "EspressUGamePage.swift",
   "EspressURows.swift",
+  "JITOverview.swift",
   "PerGameAdvancedSettings.swift",
   "PerGameSettings.swift",
   "Settings/EspressUSettingsGraphicPacks.swift",
@@ -3124,24 +3149,6 @@
  "On: the external display shows the GamePad screen.": [
   "Settings/DisplaySettingsSection.swift"
  ],
- "One": [
-  "Settings/EspressUSettingsContent.swift"
- ],
- "One CPU core, whatever CPU cores is set to below.": [
-  "Settings/CPUSettingsSection.swift"
- ],
- "One CPU core, whatever CPU cores is set to.": [
-  "Settings/EspressUSettingsContent.swift"
- ],
- "One CPU core, whatever CPU cores says.": [
-  "EspressUGamePage.swift"
- ],
- "One core": [
-  "RenderScale.swift"
- ],
- "One core. Cooler, and often faster on devices without spare performance cores.": [
-  "RenderScale.swift"
- ],
  "One game per row, with details": [
   "LibraryOrganization.swift"
  ],
@@ -3149,12 +3156,6 @@
   "GameContentSection.swift"
  ],
  "One screen": [
-  "Settings/EspressUSettingsContent.swift"
- ],
- "One-core mode": [
-  "EspressUGamePage.swift",
-  "PerGameAdvancedSettings.swift",
-  "Settings/CPUSettingsSection.swift",
   "Settings/EspressUSettingsContent.swift"
  ],
  "Online": [
@@ -3436,9 +3437,6 @@
  "Pick an image from Files, iCloud Drive, or another app.": [
   "CoverArtPickerView.swift"
  ],
- "Picks per game and per device. Uses three cores when the game's profile asks for them or this device has the performance cores, memory and cooling headroom, and one core otherwise.": [
-  "RenderScale.swift"
- ],
  "Picture": [
   "EspressUGamePage.swift",
   "Settings/AdvancedSettings.swift",
@@ -3467,9 +3465,6 @@
  ],
  "Play immediately": [
   "GamePageView.swift"
- ],
- "Play it right where it is": [
-  "EspressUHome.swift"
  ],
  "Play one file right where it is.": [
   "Settings/EspressUSettingsSubpages.swift"
@@ -3793,7 +3788,8 @@
   "Onboarding/OnboardingState.swift"
  ],
  "Replace": [
-  "ContentView.swift"
+  "ContentView.swift",
+  "Onboarding/EspressUOnboarding.swift"
  ],
  "Replace an existing account?": [
   "AccountImport.swift"
@@ -3966,9 +3962,6 @@
  ],
  "Right trigger": [
   "ControllerMapping.swift"
- ],
- "Roms folder in Files": [
-  "EspressUHome.swift"
  ],
  "Running on": [
   "Settings/EspressUSettingsContent.swift"
@@ -4907,15 +4900,6 @@
  "This replaces %@'s current save. The one you have now is backed up first, and the game should be closed before you do this.": [
   "PerGameSettings.swift"
  ],
- "Three": [
-  "Settings/EspressUSettingsContent.swift"
- ],
- "Three cores (Experimental)": [
-  "RenderScale.swift"
- ],
- "Three cores. Can be faster on a device with spare performance cores and cooling, but heats up quickly on most iPads and has hung some games.": [
-  "RenderScale.swift"
- ],
  "Tilt and turn the device to aim, like the GamePad.": [
   "Settings/MotionSettingsSection.swift"
  ],
@@ -5020,7 +5004,6 @@
  "Update": [
   "EspressUGamePacksView.swift",
   "EspressUGamePage.swift",
-  "EspressUHome.swift",
   "EspressUInbox.swift",
   "GameContentSection.swift",
   "Settings/EspressUSettingsGraphicPacks.swift"
@@ -5035,6 +5018,9 @@
   "EspressUGamePacksView.swift",
   "GraphicPacksView.swift",
   "Settings/EspressUSettingsGraphicPacks.swift"
+ ],
+ "Update or DLC": [
+  "EspressUHome.swift"
  ],
  "Updates & DLC": [
   "GameContentSection.swift"
@@ -5074,6 +5060,9 @@
  ],
  "Use figure ID 0 to create a blank vehicle or gadget tag for the game to write.": [
   "EmulatedDevicesView.swift"
+ ],
+ "Use games dumped from your own Wii U. A single .wua file is easiest: it holds the game, its update and DLC in one.": [
+  "Onboarding/EspressUOnboarding.swift"
  ],
  "Use the automatic cover": [
   "EspressUGamePage.swift"
@@ -5120,6 +5109,9 @@
  ],
  "Using a connected controller's motion sensors.": [
   "Settings/MotionSettingsSection.swift"
+ ],
+ "Using the automatic cover.": [
+  "CoverArtPickerView.swift"
  ],
  "Using this device's gyroscope and accelerometer.": [
   "Settings/MotionSettingsSection.swift"
@@ -5253,8 +5245,8 @@
  "Wrong game? Choose…": [
   "GameInfoView.swift"
  ],
- "You can also drop updates and DLC into Files › EspressU › Updates & DLC.": [
-  "EspressUHome.swift"
+ "You can also add games later in the Library.": [
+  "Onboarding/EspressUOnboarding.swift"
  ],
  "You can browse packs, but change them only after you close it.": [
   "EspressUGamePacksView.swift",
@@ -5350,6 +5342,9 @@
  "frame rate": [
   "GraphicPackModel.swift"
  ],
+ "games": [
+  "extra_strings.txt"
+ ],
  "high": [
   "extra_strings.txt"
  ],
@@ -5385,9 +5380,6 @@
  ],
  "it holds no graphic packs": [
   "GraphicPackStore.swift"
- ],
- "keys.txt for encrypted games": [
-  "EspressUHome.swift"
  ],
  "low": [
   "extra_strings.txt"
@@ -5435,8 +5427,7 @@
   "ThermalMonitor.swift"
  ],
  "set to %@": [
-  "PerGameAdvancedSettings.swift",
-  "PerGameSettings.swift"
+  "PerGameAdvancedSettings.swift"
  ],
  "single-core": [
   "extra_strings.txt"
