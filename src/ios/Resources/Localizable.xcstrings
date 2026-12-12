@@ -1208,73 +1208,73 @@
         }
       }
     },
-    "\"%@\" is only linked, so its file stays where it is and isn't deleted. Your saves and options are kept. You can bring it back from Settings > Library." : {
+    "\"%@\" is only linked, so its file stays where it is and isn't deleted. Your saves and options are kept. You can bring it back from Settings › Games & Data › Linked folders." : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "„%@“ ist nur verknüpft, seine Datei bleibt also, wo sie ist, und wird nicht gelöscht. Spielstände und Optionen bleiben erhalten. Du kannst es unter Einstellungen > Bibliothek zurückholen."
+            "value" : "„%@“ ist nur verknüpft, seine Datei bleibt also, wo sie ist, und wird nicht gelöscht. Spielstände und Optionen bleiben erhalten. Du kannst es unter Einstellungen › Spiele und Daten › Verknüpfte Ordner zurückholen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«%@» solo está enlazado, así que su archivo se queda donde está y no se borra. Se conservan tus partidas guardadas y opciones. Puedes recuperarlo desde Ajustes > Biblioteca."
+            "value" : "«%@» solo está enlazado, así que su archivo se queda donde está y no se borra. Se conservan tus partidas guardadas y opciones. Puedes recuperarlo desde Ajustes › Juegos y datos › Carpetas enlazadas."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "« %@ » est seulement lié, son fichier reste donc où il est et n'est pas supprimé. Vos sauvegardes et options sont conservées. Vous pouvez le rétablir depuis Réglages > Bibliothèque."
+            "value" : "« %@ » est seulement lié, son fichier reste donc où il est et n'est pas supprimé. Vos sauvegardes et options sont conservées. Vous pouvez le rétablir depuis Réglages › Jeux et données › Dossiers liés."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«%@» è solo collegato, quindi il suo file resta dove si trova e non viene eliminato. Salvataggi e opzioni vengono mantenuti. Puoi riaverlo da Impostazioni > Libreria."
+            "value" : "«%@» è solo collegato, quindi il suo file resta dove si trova e non viene eliminato. Salvataggi e opzioni vengono mantenuti. Puoi riaverlo da Impostazioni › Giochi e dati › Cartelle collegate."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「%@」はリンクされているだけなので、ファイルは元の場所に残り、削除されません。セーブデータとオプションは保持されます。設定 > ライブラリから元に戻せます。"
+            "value" : "「%@」はリンクされているだけなので、ファイルは元の場所に残り、削除されません。セーブデータとオプションは保持されます。設定 › ゲームとデータ › リンクしたフォルダから元に戻せます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "\"%@\"은(는) 연결만 되어 있으므로 파일은 원래 위치에 그대로 있고 삭제되지 않습니다. 저장 데이터와 옵션은 유지됩니다. 설정 > 라이브러리에서 다시 가져올 수 있습니다."
+            "value" : "\"%@\"은(는) 연결만 되어 있으므로 파일은 원래 위치에 그대로 있고 삭제되지 않습니다. 저장 데이터와 옵션은 유지됩니다. 설정 › 게임 및 데이터 › 링크된 폴더에서 다시 가져올 수 있습니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«%@» is alleen gekoppeld, dus het bestand blijft waar het is en wordt niet verwijderd. Je opgeslagen games en opties blijven bewaard. Je kunt hem terugzetten via Instellingen > Bibliotheek."
+            "value" : "«%@» is alleen gekoppeld, dus het bestand blijft waar het is en wordt niet verwijderd. Je opgeslagen games en opties blijven bewaard. Je kunt hem terugzetten via Instellingen › Games en gegevens › Gekoppelde mappen."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«%@» está só vinculado, então o arquivo dele fica onde está e não é apagado. Seus saves e opções são mantidos. Você pode trazê-lo de volta em Ajustes > Biblioteca."
+            "value" : "«%@» está só vinculado, então o arquivo dele fica onde está e não é apagado. Seus saves e opções são mantidos. Você pode trazê-lo de volta em Ajustes › Jogos e dados › Pastas vinculadas."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«%@» только связана, поэтому её файл остаётся на месте и не удаляется. Ваши сохранения и параметры остаются. Вернуть её можно в «Настройки» > «Библиотека»."
+            "value" : "«%@» только связана, поэтому её файл остаётся на месте и не удаляется. Ваши сохранения и параметры остаются. Вернуть её можно в Настройки › Игры и данные › Связанные папки."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“%@”只是被链接，所以它的文件会留在原处，不会被删除。你的存档和选项会保留。你可以在设置 > 游戏库中把它找回来。"
+            "value" : "“%@”只是被链接，所以它的文件会留在原处，不会被删除。你的存档和选项会保留。你可以在设置 › 游戏与数据 › 已链接的文件夹中把它找回来。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「%@」只是被連結，所以它的檔案會留在原處，不會被刪除。你的存檔和選項會保留。你可以在設定 > 資料庫中把它找回來。"
+            "value" : "「%@」只是被連結，所以它的檔案會留在原處，不會被刪除。你的存檔和選項會保留。你可以在設定 › 遊戲與資料 › 已連結的資料夾中把它找回來。"
           }
         }
       }
@@ -6178,6 +6178,77 @@
         }
       }
     },
+    "If you report this, share the EspressU report: Settings › System › Device report and logs." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn du das meldest, teile den EspressU-Bericht: Einstellungen › System › Gerätebericht und Protokolle."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si lo informas, comparte el informe de EspressU: Ajustes › Sistema › Informe del dispositivo y registros."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si vous le signalez, partagez le rapport EspressU : Réglages › Système › Rapport de l'appareil et journaux."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se lo segnali, condividi il report di EspressU: Impostazioni › Sistema › Rapporto del dispositivo e registri."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これを報告する場合は、EspressU レポートを共有してください: 設定 › システム › デバイスレポートとログ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 문제를 신고할 때는 EspressU 리포트를 공유하세요: 설정 › 시스템 › 기기 리포트 및 로그."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als je dit meldt, deel dan het EspressU-rapport: Instellingen › Systeem › Apparaatrapport en logs."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se for relatar isso, compartilhe o relatório do EspressU: Ajustes › Sistema › Relatório do dispositivo e registros."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если вы сообщаете об этом, поделитесь отчётом EspressU: Настройки › Система › Отчёт об устройстве и журналы."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果你要报告此问题，请分享 EspressU 报告：设置 › 系统 › 设备报告与日志。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果你要報告此問題，請分享 EspressU 報告：設定 › 系統 › 裝置報告與日誌。"
+          }
+        }
+      }
+    },
     "Is LocalDevVPN connected? Use Wi-Fi if you can; without Wi-Fi, turn on mobile data, connect LocalDevVPN, then Airplane Mode." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6604,6 +6675,77 @@
         }
       }
     },
+    "Pretendo online play won't work yet. Missing: %@. See Settings › Games & Data › Account." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pretendo-Online-Spiel funktioniert noch nicht. Es fehlt: %@. Siehe Einstellungen › Spiele und Daten › Konto."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El juego en línea con Pretendo aún no funcionará. Falta: %@. Consulta Ajustes › Juegos y datos › Cuenta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le jeu en ligne Pretendo ne peut pas encore fonctionner. Manque : %@. Voir Réglages › Jeux et données › Compte."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il gioco online con Pretendo non funzionerà ancora. Manca: %@. Vedi Impostazioni › Giochi e dati › Account."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pretendoでのオンラインプレイはまだ動作しません。不足：%@。設定 › ゲームとデータ › アカウントを参照してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pretendo 온라인 플레이는 아직 작동하지 않습니다. 부족한 것: %@. 설정 › 게임 및 데이터 › 계정을 참조하세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Online spelen met Pretendo werkt nog niet. Ontbreekt: %@. Zie Instellingen › Games en gegevens › Account."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O jogo online com Pretendo ainda não vai funcionar. Falta: %@. Veja Ajustes › Jogos e dados › Conta."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Игра по сети через Pretendo пока не заработает. Отсутствует: %@. См. Настройки › Игры и данные › Учётная запись."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 Pretendo 的在线游玩暂时无法使用。缺少：%@。请参阅设置 › 游戏与数据 › 账户。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 Pretendo 的線上遊玩暫時無法使用。缺少：%@。請參閱設定 › 遊戲與資料 › 賬戶。"
+          }
+        }
+      }
+    },
     "Reopens the first-launch guide." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6955,6 +7097,77 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "快取的 Developer Disk Image 已移除。下次開啟 JIT 時會重新下載。"
+          }
+        }
+      }
+    },
+    "There is no game data for this install yet. Tap Scrape now to get it." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für diese Installation gibt es noch keine Spieldaten. Tippe auf „Jetzt abrufen“, um sie zu laden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no hay datos de juego para esta instalación. Toca «Buscar ahora» para obtenerlos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il n'y a pas encore de données de jeu pour cette installation. Touchez « Récupérer maintenant » pour les obtenir."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non ci sono ancora dati di gioco per questa installazione. Tocca «Cerca ora» per ottenerli."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このインストールにはまだゲームデータがありません。「今すぐ取得」をタップして取得してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 설치본에는 아직 게임 데이터가 없습니다. '지금 가져오기'를 탭하여 가져오세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er zijn nog geen gamegegevens voor deze installatie. Tik op 'Nu ophalen' om ze op te halen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ainda não há dados de jogo para esta instalação. Toque em «Buscar agora» para obtê-los."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для этой установки пока нет данных об игре. Нажмите «Загрузить сейчас», чтобы получить их."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此安装尚无游戏数据。轻点“立即抓取”来获取。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此安裝尚無遊戲資料。輕點「立即擷取」來取得。"
           }
         }
       }
@@ -47074,77 +47287,6 @@
         }
       }
     },
-    "If you report this, share the EspressU report: Settings > Diagnostics > Share EspressU report." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wenn du das meldest, teile den EspressU-Bericht: Einstellungen > Diagnose > EspressU-Bericht teilen."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Si lo informas, comparte el informe de EspressU: Ajustes > Diagnóstico > Compartir informe de EspressU."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Si vous le signalez, partagez le rapport EspressU : Réglages > Diagnostic > Partager le rapport EspressU."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se lo segnali, condividi il report di EspressU: Impostazioni > Diagnostica > Condividi report di EspressU."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "これを報告する場合は、EspressU レポートを共有してください: 設定 > 診断 > EspressU レポートを共有。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이 문제를 신고할 때는 EspressU 리포트를 공유하세요: 설정 > 진단 > EspressU 리포트 공유."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Als je dit meldt, deel dan het EspressU-rapport: Instellingen > Diagnostiek > EspressU-rapport delen."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se for relatar isso, compartilhe o relatório do EspressU: Ajustes > Diagnóstico > Compartilhar relatório do EspressU."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Если вы сообщаете об этом, поделитесь отчётом EspressU: Настройки > Диагностика > Поделиться отчётом EspressU."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "如果你要报告此问题，请分享 EspressU 报告：设置 > 诊断 > 分享 EspressU 报告。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "如果你要報告此問題，請分享 EspressU 報告：設定 > 診斷 > 分享 EspressU 報告。"
-          }
-        }
-      }
-    },
     "Import" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -77533,77 +77675,6 @@
         }
       }
     },
-    "Pretendo online play won't work yet. Missing: %@. See Settings > Account." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pretendo-Online-Spiel funktioniert noch nicht. Es fehlt: %@. Siehe Einstellungen > Konto."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El juego en línea con Pretendo aún no funcionará. Falta: %@. Consulta Ajustes > Cuenta."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le jeu en ligne Pretendo ne peut pas encore fonctionner. Manque : %@. Voir Réglages > Compte."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Il gioco online con Pretendo non funzionerà ancora. Manca: %@. Vedi Impostazioni > Account."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pretendoでのオンラインプレイはまだ動作しません。不足：%@。設定 > アカウントを参照してください。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pretendo 온라인 플레이는 아직 작동하지 않습니다. 부족한 것: %@. 설정 > 계정을 참조하세요."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Online spelen met Pretendo werkt nog niet. Ontbreekt: %@. Zie Instellingen > Account."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O jogo online com Pretendo ainda não vai funcionar. Falta: %@. Veja Ajustes > Conta."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Игра по сети через Pretendo пока не заработает. Отсутствует: %@. См. «Настройки» > «Учётная запись»."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "使用 Pretendo 的在线游玩暂时无法使用。缺少：%@。请参阅“设置”>“账户”。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "使用 Pretendo 的線上遊玩暫時無法使用。缺少：%@。請參閱「設定」>「帳號」。"
-          }
-        }
-      }
-    },
     "Pro Controller" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -104296,77 +104367,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此遊戲還沒有著色器檔案。請先玩一會兒。"
-          }
-        }
-      }
-    },
-    "There is no game data for this install yet. Scrape it from Settings > Cover + data scraping, or here." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Für diese Installation gibt es noch keine Spieldaten. Rufe sie unter Einstellungen > Cover- und Datenabruf ab, oder hier."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aún no hay datos de juego para esta instalación. Obtenlos desde Ajustes > Carátulas y datos, o aquí."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Il n'y a pas encore de données de jeu pour cette installation. Récupérez-les depuis Réglages > Récupération des pochettes et données, ou ici."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Non ci sono ancora dati di gioco per questa installazione. Ottienili da Impostazioni > Copertine e dati, o da qui."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "このインストールにはまだゲームデータがありません。設定 > カバーとデータの取得、またはここから取得してください。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이 설치본에는 아직 게임 데이터가 없습니다. 설정 > 커버 및 데이터 가져오기 또는 여기에서 가져오세요."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Er zijn nog geen gamegegevens voor deze installatie. Haal ze op via Instellingen > Covers en gegevens ophalen, of hier."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ainda não há dados de jogo para esta instalação. Busque-os em Ajustes > Capas e dados, ou aqui."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Для этой установки пока нет данных об играх. Загрузите их в «Настройки» > «Обложки и данные» или здесь."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "此安装尚无游戏数据。请从“设置”>“封面与数据抓取”或在此处抓取。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "此安裝尚無遊戲資料。請從「設定」>「封面與資料擷取」或在此處擷取。"
           }
         }
       }

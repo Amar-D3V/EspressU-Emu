@@ -15,7 +15,6 @@
  "\"%@\" is a learned-shader cache, not a pipeline cache. Use \"Import learned shaders\" for it.": "「%@」是已學習著色器快取，不是管線快取。請使用「匯入已學習的著色器」。",
  "\"%@\" is a pipeline cache from desktop Cemu. EspressU can't use those, only ones named ..._mtlpipeline.bin. Learned shaders from desktop Cemu can still be imported.": "「%@」是桌面版 Cemu 的管線快取。EspressU 無法使用，只能使用名為 ..._mtlpipeline.bin 的檔案。桌面版 Cemu 的已學習著色器仍可匯入。",
  "\"%@\" is a pipeline cache, not learned shaders. Use \"Import shader pipeline caches\" for it.": "「%@」是管線快取，不是已學習著色器。請使用「匯入著色器管線快取」。",
- "\"%@\" is only linked, so its file stays where it is and isn't deleted. Your saves and options are kept. You can bring it back from Settings > Library.": "「%@」只是被連結，所以它的檔案會留在原處，不會被刪除。你的存檔和選項會保留。你可以在設定 > 資料庫中把它找回來。",
  "\"%@\" is stored on a drive or folder EspressU can't reach right now. Connect the drive, then try again.": "「%@」存放在 EspressU 目前無法訪問的驅動器或資料夾中。請連線驅動器後重試。",
  "\"%@\" isn't a Wii U game dump. A dump folder needs code, content and meta folders inside it, or an encrypted game folder: title.tmd and title.tik next to its .app files.": "「%@」不是 Wii U 遊戲轉儲。轉儲資料夾內需要有 code、content 和 meta 資料夾，或者是加密的遊戲資料夾：.app 檔案旁邊有 title.tmd 和 title.tik。",
  "\"%@\" isn't a shader cache file, or it's damaged. Pick a .bin file from a Cemu or EspressU shaderCache folder.": "「%@」不是著色器快取檔案，或者已損壞。請從 Cemu 或 EspressU 的 shaderCache 資料夾中選取 .bin 檔案。",
@@ -912,7 +911,6 @@
  "Press again to remove": "再按一次以移除",
  "Pretendo Network": "Pretendo Network",
  "Pretendo is a community-run replacement for Nintendo's Wii U online services. Its server addresses are built in, so there's nothing to configure.\n\nNintendo's own servers have been shut down, so that option can't be selected.\n\nCustom works with a network_services.xml, the same file desktop Cemu reads. Add one under Custom servers below. It needs no linked account or otp.bin and seeprom.bin.\n\n": "Pretendo 是由社群營運、用於取代任天堂 Wii U 線上服務的服務。其伺服器位址已內建，無需設定。\n\n任天堂自己的伺服器已關閉，因此無法選擇該選項。\n\n「自訂」使用 network_services.xml，與桌面版 Cemu 讀取的是同一個檔案。請在下方「自訂伺服器」中加入。無需連結帳號，也不需要 otp.bin 和 seeprom.bin。\n\n",
- "Pretendo online play won't work yet. Missing: %@. See Settings > Account.": "使用 Pretendo 的線上遊玩暫時無法使用。缺少：%@。請參閱「設定」>「帳號」。",
  "Pro Controller": "Pro 控制器",
  "Product code": "產品代碼",
  "Publisher": "發行商",
@@ -1226,7 +1224,6 @@
  "The zip uses a feature EspressU can't read (%@).": "zip 使用了 EspressU 無法讀取的功能（%@）。",
  "Theme music": "主題音樂",
  "Theme music volume": "主題音樂音量",
- "There is no game data for this install yet. Scrape it from Settings > Cover + data scraping, or here.": "此安裝尚無遊戲資料。請從「設定」>「封面與資料擷取」或在此處擷取。",
  "There's no save for this game yet. Play it once, then export.": "這款遊戲尚無存檔。請先玩一次，然後再匯出。",
  "These are independent projects, listed for information. EspressU doesn't host them, and there's no server address built in for them: import the network_services.xml their host gives you.\n\nPretendo Network is built in under Network Service, but it needs a Wii U's account and console files.": "這些是獨立專案，僅供參考列出。EspressU 不代管它們，也沒有為它們內建伺服器位址：請匯入其營運方提供的 network_services.xml。\n\nPretendo Network 已內建在「網路服務」下，但它需要 Wii U 的帳號和主機檔案。",
  "They were saved when you switched to Basic. Keep defaults forgets them.": "它們是你切換到「基本」時儲存的。「保持預設」會將其捨棄。",
@@ -1446,7 +1443,6 @@
  "Hide touch controls with a controller": "連線手柄時隱藏觸控控制元件",
  "Higher resolutions cost speed and memory.": "更高的解析度會消耗速度和記憶體。",
  "ID %@": "ID %@",
- "If you report this, share the EspressU report: Settings > Diagnostics > Share EspressU report.": "如果你要報告此問題，請分享 EspressU 報告：設定 > 診斷 > 分享 EspressU 報告。",
  "Import DLC": "匯入 DLC",
  "Import a pairing file": "匯入配對檔案",
  "Import update": "匯入更新",
@@ -1685,5 +1681,9 @@
  "Restart the device and try again.": "請重新啟動裝置後再試一次。",
  "Running the JIT script…": "正在執行 JIT 腳本…",
  "The cached Developer Disk Image is gone. It's downloaded again the next time JIT switches on.": "快取的 Developer Disk Image 已移除。下次開啟 JIT 時會重新下載。",
- "Your previous save was backed up first.": "先前的存檔已先行備份。"
+ "Your previous save was backed up first.": "先前的存檔已先行備份。",
+ "\"%@\" is only linked, so its file stays where it is and isn't deleted. Your saves and options are kept. You can bring it back from Settings › Games & Data › Linked folders.": "「%@」只是被連結，所以它的檔案會留在原處，不會被刪除。你的存檔和選項會保留。你可以在設定 › 遊戲與資料 › 已連結的資料夾中把它找回來。",
+ "If you report this, share the EspressU report: Settings › System › Device report and logs.": "如果你要報告此問題，請分享 EspressU 報告：設定 › 系統 › 裝置報告與日誌。",
+ "Pretendo online play won't work yet. Missing: %@. See Settings › Games & Data › Account.": "使用 Pretendo 的線上遊玩暫時無法使用。缺少：%@。請參閱設定 › 遊戲與資料 › 賬戶。",
+ "There is no game data for this install yet. Tap Scrape now to get it.": "此安裝尚無遊戲資料。輕點「立即擷取」來取得。"
 }

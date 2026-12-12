@@ -136,7 +136,7 @@ struct GameInfoSections: View {
         Section {
             ScreenStatusCallout(tone: .info, message: data.isScraping
                 ? loc("Reading GameTDB's database\u{2026}")
-                : loc("There is no game data for this install yet. Scrape it from Settings > Cover + data scraping, or here."))
+                : loc("There is no game data for this install yet. Tap Scrape now to get it."))
             if data.isScraping {
                 ProgressView(value: data.fraction)
             } else {

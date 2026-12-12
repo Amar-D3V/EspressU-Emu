@@ -113,7 +113,7 @@ struct BootFailureView: View {
     private var name: String { game.displayTitle ?? game.title }
 
     private static let crashLogHint =
-        loc("If you report this, share the EspressU report: Settings > Diagnostics > Share EspressU report.")
+        loc("If you report this, share the EspressU report: Settings › System › Device report and logs.")
 
     private var title: String {
         if needsCleanRestart { return locf("Restart needed before %@", name) }
