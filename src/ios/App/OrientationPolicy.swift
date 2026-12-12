@@ -47,4 +47,15 @@ final class AppOrientationDelegate: NSObject, UIApplicationDelegate {
                      supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
         OrientationPolicy.mask
     }
+
+    func application(_ application: UIApplication, configurationForConnecting connectingSceneSession: UISceneSession,
+                     options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+        let configuration = connectingSceneSession.configuration
+        // Only the app's own window gets the delegate that takes Home Screen quick actions; scenes that bring their
+        // own delegate (the external display) keep it.
+        guard connectingSceneSession.role == .windowApplication, configuration.delegateClass == nil else { return configuration }
+        let ours = UISceneConfiguration(name: configuration.name, sessionRole: connectingSceneSession.role)
+        ours.delegateClass = QuickActionSceneDelegate.self
+        return ours
+    }
 }
