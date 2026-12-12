@@ -257,7 +257,7 @@ struct GraphicPackSourceSection: View {
                     .font(.footnote.weight(.semibold))
                 Spacer()
                 Text("\(Int((fraction * 100).rounded()))%")
-                    .font(.system(size: 13, design: .monospaced)).foregroundColor(EspressUTheme.secondaryText)
+                    .font(.system(.footnote, design: .monospaced)).foregroundColor(EspressUTheme.secondaryText)
             }
             ProgressView(value: fraction).tint(EspressUTheme.accentText)
             Button(role: .cancel) { store.cancel() } label: {
@@ -511,7 +511,7 @@ struct GraphicPackRow: View {
 
             if !pack.brief.isEmpty {
                 Text(loc(pack.brief))
-                    .font(.system(size: 12))
+                    .font(.caption)
                     .foregroundColor(EspressUTheme.secondaryText)
                     .lineLimit(2)
                     .fixedSize(horizontal: false, vertical: true)
@@ -651,7 +651,7 @@ struct GraphicPackDetailView: View {
                     if details.categories.contains(where: { details.isResolutionCategory($0) }) {
                         Section {
                             Text(loc(profile.summary))
-                                .font(.system(size: 13))
+                                .font(.footnote)
                                 .foregroundColor(EspressUTheme.brownMid)
                                 .fixedSize(horizontal: false, vertical: true)
                         } header: {

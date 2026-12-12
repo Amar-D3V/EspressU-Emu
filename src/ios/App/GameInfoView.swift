@@ -40,11 +40,11 @@ struct GameInfoSections: View {
                     .fixedSize(horizontal: false, vertical: true)
                 if s.language != GameInfo.preferredLanguages.first {
                     Text(locf("Summary language: %@", s.language))
-                        .font(.system(size: 12)).foregroundColor(EspressUTheme.secondaryText)
+                        .font(.caption).foregroundColor(EspressUTheme.secondaryText)
                 }
             } else {
                 Text("GameTDB has no summary for this game.")
-                    .font(.system(size: 13)).foregroundColor(EspressUTheme.secondaryText)
+                    .font(.footnote).foregroundColor(EspressUTheme.secondaryText)
             }
         } header: {
             SettingsSectionHeader(info.displayTitle, icon: "text.alignleft", accent: .content)
@@ -128,7 +128,7 @@ struct GameInfoSections: View {
                 }
             }
             Text("Game data and covers from GameTDB (gametdb.com). Box art \u{00A9} respective publishers.")
-                .font(.system(size: 12)).foregroundColor(EspressUTheme.secondaryText)
+                .font(.caption).foregroundColor(EspressUTheme.secondaryText)
         }
     }
 
@@ -221,7 +221,7 @@ struct GameMatchPickerView: View {
                                         .font(.subheadline.weight(.semibold))
                                         .foregroundColor(EspressUTheme.brownDarkest)
                                     Text("\(RegionCode(rawValue: rec.region)?.name ?? rec.region), \(rec.id)")
-                                        .font(.system(size: 12)).foregroundColor(EspressUTheme.secondaryText)
+                                        .font(.caption).foregroundColor(EspressUTheme.secondaryText)
                                 }
                             }
                         }

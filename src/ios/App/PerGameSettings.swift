@@ -186,7 +186,7 @@ private struct OverridePickerRow<Selection: Hashable, Options: View>: View {
             .tint(EspressUTheme.accentText)
             .disabled(isDisabled)
             Text(loc(caption))
-                .font(.system(size: 12))
+                .font(.caption)
                 .foregroundColor(EspressUTheme.secondaryText)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -322,7 +322,7 @@ struct GameOptionsView: View {
             importSaveButton
             if let saveTransferMessage {
                 Text(loc(saveTransferMessage))
-                    .font(.system(size: 12))
+                    .font(.caption)
                     .foregroundColor(saveTransferFailed ? .red : EspressUTheme.secondaryText)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -408,13 +408,13 @@ struct GameOptionsView: View {
                 HStack(spacing: 8) {
                     ProgressView()
                     Text("Importing\u{2026}")
-                        .font(.system(size: 12))
+                        .font(.caption)
                         .foregroundColor(EspressUTheme.secondaryText)
                 }
             }
             if let cacheImportMessage {
                 Text(loc(cacheImportMessage))
-                    .font(.system(size: 12))
+                    .font(.caption)
                     .foregroundColor(cacheImportFailed ? .red : EspressUTheme.secondaryText)
                     .fixedSize(horizontal: false, vertical: true)
             }
