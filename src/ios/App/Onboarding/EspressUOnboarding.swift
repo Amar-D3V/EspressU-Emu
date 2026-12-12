@@ -21,7 +21,9 @@ struct EspressUOnboardingView: View {
     @State private var appeared: Set<Int> = []
     @State private var gamesNote: String?
     @State private var choosingFolder = false
-    @State private var keyCount = WiiUKeys.keysFileExists() ? WiiUKeys.installedKeyCount() : 0
+    // Read in onAppear: a @State initial value is evaluated every time the parent rebuilds this view, which here
+    // meant reading keys.txt from disk on each of those rebuilds.
+    @State private var keyCount = 0
 
     private let pageCount = 4
     private var isLastPage: Bool { page == pageCount - 1 }
@@ -46,6 +48,7 @@ struct EspressUOnboardingView: View {
             input.start()
             focus = defaultFocus(for: page)
             reveal(page)
+            keyCount = WiiUKeys.keysFileExists() ? WiiUKeys.installedKeyCount() : 0
         }
         .onDisappear { input.stop() }
         .fileImporter(isPresented: $choosingFolder, allowedContentTypes: [.folder]) { result in
