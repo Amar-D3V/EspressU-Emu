@@ -185,6 +185,7 @@ private struct EmulateDeviceToggle: View {
 private struct EmulatedDeviceSlotsSection: View {
     let device: EmulatedDevice
     @State private var slotNames: [String] = []
+    @State private var errorTitle = "Couldn't load the figure"
     @State private var errorMessage: String?
 
     var body: some View {
@@ -225,6 +226,7 @@ private struct EmulatedDeviceSlotsSection: View {
                                     if destination != slot && name(at: destination).isEmpty {
                                         Button(device.slotLabels[destination]) {
                                             let error = cemu_bridge_usb_device_move_dimensions(Int32(slot), Int32(destination))
+                                            errorTitle = "Couldn't move the figure"
                                             errorMessage = error.map { String(cString: $0) }
                                             refresh()
                                         }
@@ -241,6 +243,7 @@ private struct EmulatedDeviceSlotsSection: View {
 
                         Button("Clear", role: .destructive) {
                             let error = cemu_bridge_usb_device_clear(device.bridgeDevice, Int32(slot))
+                            errorTitle = "Couldn't clear the slot"
                             errorMessage = error.map { String(cString: $0) }
                             refresh()
                         }
@@ -257,7 +260,7 @@ private struct EmulatedDeviceSlotsSection: View {
             Text(locf("Load a .%@ figure file or create a new one. Figures and their progress are saved in Documents/Emulated Devices. Clear removes the figure from the slot but keeps the file.", device.fileExtension))
         }
         .onAppear(perform: refresh)
-        .alert("Error", isPresented: Binding(
+        .alert(loc(errorTitle), isPresented: Binding(
             get: { errorMessage != nil },
             set: { if !$0 { errorMessage = nil } }
         )) {
@@ -278,6 +281,7 @@ private struct EmulatedDeviceSlotsSection: View {
 
     private func load(slot: Int) {
         DocumentImport.present(contentTypes: [.item]) { result in
+            errorTitle = "Couldn't load the figure"
             switch result {
             case .success(let urls):
                 guard let source = urls.first else { return }
