@@ -1711,5 +1711,17 @@
  "Tap Add to import a game, or put game files in Files › On My %@ › EspressU › Roms.": "Tippe auf Hinzufügen, um ein Spiel zu importieren, oder lege Spieldateien in Dateien › Auf meinem %@ › EspressU › Roms.",
  "This comes from the graphics chip, memory and screen, not a speed test, so treat it as a starting point.": "Das ergibt sich aus Grafikchip, Speicher und Bildschirm, nicht aus einem Geschwindigkeitstest, also sieh es als Ausgangspunkt.",
  "Shoulders": "Schultertasten",
- "Sticks": "Sticks"
+ "Sticks": "Sticks",
+ "Credits": "Mitwirkende",
+ "Cyan": "Cyan",
+ "Green": "Grün",
+ "Identity": "Kennung",
+ "Match": "Zuordnung",
+ "Opacity": "Deckkraft",
+ "Orange": "Orange",
+ "Pink": "Pink",
+ "Red": "Rot",
+ "Released": "Erschienen",
+ "White": "Weiß",
+ "Yellow": "Gelb"
 }

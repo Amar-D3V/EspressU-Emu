@@ -75,7 +75,7 @@ struct GameInfoSections: View {
                 SettingsRow(label: RegionCode(rawValue: r.region)?.name ?? r.region, value: r.dateText ?? "", icon: "calendar")
             }
         } header: {
-            SettingsSectionHeader("Released", icon: "calendar", accent: .content)
+            SettingsSectionHeader(loc("Released"), icon: "calendar", accent: .content)
         }
     }
 
@@ -96,7 +96,7 @@ struct GameInfoSections: View {
             SettingsRow(label: loc("GameTDB ID"), value: info.id, icon: "number.square")
             if let region = game.region { SettingsRow(label: loc("This install"), value: region, icon: "globe") }
         } header: {
-            SettingsSectionHeader("Identity", icon: "number", accent: .content)
+            SettingsSectionHeader(loc("Identity"), icon: "number", accent: .content)
         }
     }
 
@@ -113,7 +113,7 @@ struct GameInfoSections: View {
                     .font(.subheadline.weight(.semibold))
             }
         } header: {
-            SettingsSectionHeader("Match", icon: "link", accent: .content)
+            SettingsSectionHeader(loc("Match"), icon: "link", accent: .content)
         } footer: {
             InfoButton.footer(loc("The match is for this install only. Another copy of the same game can match differently."))
         }

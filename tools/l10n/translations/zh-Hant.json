@@ -1711,5 +1711,17 @@
  "Tap Add to import a game, or put game files in Files › On My %@ › EspressU › Roms.": "點一下「新增」匯入遊戲，或將遊戲檔案放入 檔案 › 我的 %@ › EspressU › Roms。",
  "This comes from the graphics chip, memory and screen, not a speed test, so treat it as a starting point.": "這是根據圖形晶片、記憶體和螢幕得出的，並非速度測試，請把它當作起點。",
  "Shoulders": "肩鍵",
- "Sticks": "搖桿"
+ "Sticks": "搖桿",
+ "Credits": "致謝",
+ "Cyan": "青色",
+ "Green": "綠色",
+ "Identity": "識別",
+ "Match": "比對",
+ "Opacity": "不透明度",
+ "Orange": "橙色",
+ "Pink": "粉紅色",
+ "Red": "紅色",
+ "Released": "發行",
+ "White": "白色",
+ "Yellow": "黃色"
 }

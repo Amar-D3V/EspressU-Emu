@@ -1711,5 +1711,17 @@
  "Tap Add to import a game, or put game files in Files › On My %@ › EspressU › Roms.": "「追加」をタップしてゲームを読み込むか、ゲームファイルを ファイル › この%@内 › EspressU › Roms に入れてください。",
  "This comes from the graphics chip, memory and screen, not a speed test, so treat it as a starting point.": "これはグラフィックチップ、メモリ、画面から判断したもので、速度テストではありません。出発点として考えてください。",
  "Shoulders": "LRボタン",
- "Sticks": "スティック"
+ "Sticks": "スティック",
+ "Credits": "クレジット",
+ "Cyan": "シアン",
+ "Green": "グリーン",
+ "Identity": "識別情報",
+ "Match": "照合",
+ "Opacity": "不透明度",
+ "Orange": "オレンジ",
+ "Pink": "ピンク",
+ "Red": "レッド",
+ "Released": "発売日",
+ "White": "ホワイト",
+ "Yellow": "イエロー"
 }

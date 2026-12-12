@@ -170,7 +170,7 @@ struct GraphicPacksView: View {
             }
             .tint(EspressUTheme.accentText)
         } header: {
-            SettingsSectionHeader("Credits", icon: "heart", accent: .identity)
+            SettingsSectionHeader(loc("Credits"), icon: "heart", accent: .identity)
         } footer: {
             InfoButton.footer(
                 loc("The community packs are made by the Cemu graphic packs project and its contributors."),

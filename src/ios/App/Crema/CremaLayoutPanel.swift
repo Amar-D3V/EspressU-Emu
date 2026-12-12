@@ -52,7 +52,7 @@ struct CremaLayoutPanel: View {
                        value: $scale,
                        range: ControllerLayoutSettings.minScale...ControllerLayoutSettings.maxScale)
 
-        PanelSliderRow("Opacity", leadingIcon: "circle.lefthalf.filled", trailingIcon: "circle.fill",
+        PanelSliderRow(loc("Opacity"), leadingIcon: "circle.lefthalf.filled", trailingIcon: "circle.fill",
                        value: $opacity, range: 0.2...1.0)
 
         PanelSliderRow(loc("Spacing between the two sides"),
