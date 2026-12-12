@@ -970,7 +970,7 @@ class GameManager: ObservableObject {
         if let locationID = game.externalLocationID {
             guard !game.isUnavailable, let hold = ExternalLibrary.shared.acquire(locationID),
                   ExternalLibrary.isReachable(path: game.romPath) else {
-                lastStatusMessage = ExternalLibrary.unavailableMessage + ". \"\(game.cardName.name)\" is stored on a drive or folder EspressU can't reach right now."
+                lastStatusMessage = locf("Connect the drive to play. \"%@\" is stored on a drive or folder EspressU can't reach right now.", game.cardName.name)
                 emulationState = .error
                 return
             }

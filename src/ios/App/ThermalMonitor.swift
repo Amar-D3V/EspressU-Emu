@@ -31,8 +31,8 @@ enum ThermalSettings {
 
         var summary: String {
             switch self {
-            case .serious:  return "Cools down as soon as iOS starts slowing the device."
-            case .critical: return "Waits until iOS is slowing the device hard. The game keeps its quality longer, and may stutter or run hot first."
+            case .serious:  return loc("Cools down as soon as iOS starts slowing the device.")
+            case .critical: return loc("Waits until iOS is slowing the device hard. The game keeps its quality longer, and may stutter or run hot first.")
             }
         }
     }

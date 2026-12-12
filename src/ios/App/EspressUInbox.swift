@@ -47,7 +47,7 @@ enum EspressUInbox {
             do {
                 let result = try await installEither(item, library: library)
                 let game = result.content.matchedGame?.title ?? loc("your game")
-                report.added.append(locf("%@ for \"%@\"", result.kind == .update ? "Update" : "DLC", game))
+                report.added.append(locf("%@ for \"%@\"", result.kind == .update ? loc("Update") : loc("DLC"), game))
                 try? fm.removeItem(at: item)
             } catch {
                 failedThisLaunch.insert(key)

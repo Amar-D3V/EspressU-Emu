@@ -1701,5 +1701,13 @@
  "That file is far too big to be a pairing file.": "Файл слишком большой для файла сопряжения.",
  "The GameTDB database couldn't be read.": "Не удалось прочитать базу данных GameTDB.",
  "The device has cooled down. The picture is back to normal.": "Устройство остыло. Изображение снова в норме.",
- "The device is hot, so EspressU made the picture softer to keep the game running. It goes back when the device cools.": "Устройство нагрелось, поэтому EspressU смягчил изображение, чтобы игра продолжала работать. Всё вернётся, когда устройство остынет."
+ "The device is hot, so EspressU made the picture softer to keep the game running. It goes back when the device cools.": "Устройство нагрелось, поэтому EspressU смягчил изображение, чтобы игра продолжала работать. Всё вернётся, когда устройство остынет.",
+ "\"%@\" isn't a Wii U game file EspressU can read. It accepts .wua, .wux, .wud, .iso, .rpx, .elf and .wuhb files.": "«%@» — не файл игры Wii U, который может прочитать EspressU. Поддерживаются .wua, .wux, .wud, .iso, .rpx, .elf и .wuhb.",
+ "%@ isn't a Wii U account.dat, otp.bin or seeprom.bin. If it is an account.dat, pick its 800000XX folder instead so EspressU can read the account ID.": "%@ не является account.dat, otp.bin или seeprom.bin от Wii U. Если это account.dat, выберите вместо него его папку 800000XX, чтобы EspressU смог прочитать ID учётной записи.",
+ "%@ isn't otp.bin or seeprom.bin. otp.bin is %@ bytes and seeprom.bin is %@ bytes.": "%@ не является ни otp.bin, ни seeprom.bin. otp.bin имеет размер %@ байт, а seeprom.bin %@ байт.",
+ "Changes how fast the game thinks time passes; it doesn't change how fast EspressU runs.": "Меняет, как быстро для игры идёт время; скорость работы EspressU не меняется.",
+ "Connect the drive to play. \"%@\" is stored on a drive or folder EspressU can't reach right now.": "Подключите диск, чтобы играть. «%@» находится на диске или в папке, к которым EspressU сейчас нет доступа.",
+ "Low Power Mode is on, so the suggestion is one step lower.": "Включён режим энергосбережения, поэтому рекомендация на шаг ниже.",
+ "Tap Add to import a game, or put game files in Files › On My %@ › EspressU › Roms.": "Нажмите «Добавить», чтобы импортировать игру, или поместите файлы игры в Файлы › На %@ › EspressU › Roms.",
+ "This comes from the graphics chip, memory and screen, not a speed test, so treat it as a starting point.": "Это определено по графическому чипу, памяти и экрану, а не по тесту скорости, так что считайте это отправной точкой."
 }

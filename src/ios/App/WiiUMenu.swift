@@ -64,7 +64,7 @@ enum WiiUMenu {
             } else if data.count == seepromSize {
                 target = "seeprom.bin"
             } else {
-                throw ImportError.failed("\(url.lastPathComponent) isn't otp.bin or seeprom.bin. otp.bin is \(otpSize) bytes and seeprom.bin is \(seepromSize) bytes.")
+                throw ImportError.failed(locf("%@ isn't otp.bin or seeprom.bin. otp.bin is %@ bytes and seeprom.bin is %@ bytes.", url.lastPathComponent, otpSize, seepromSize))
             }
             let expected = target == "otp.bin" ? otpSize : seepromSize
             guard data.count == expected else { throw ImportError.wrongSize(target, expected: expected) }

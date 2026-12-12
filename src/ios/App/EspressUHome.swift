@@ -817,7 +817,7 @@ struct EspressUHomeScreen<Lead: View, GameMenu: View>: View {
                     return ("heart", loc("No favourites yet"), loc("Long-press a game and choose Favourite to see it here."))
                 }
                 return ("square.grid.2x2", loc("No games yet"),
-                        "Tap Add to import a game, or put game files in Files \u{203A} On My \(UIDevice.current.userInterfaceIdiom == .pad ? "iPad" : "iPhone") \u{203A} EspressU \u{203A} Roms.")
+                        locf("Tap Add to import a game, or put game files in Files \u{203A} On My %@ \u{203A} EspressU \u{203A} Roms.", UIDevice.current.userInterfaceIdiom == .pad ? "iPad" : "iPhone"))
             }()
             VStack(spacing: 14) {
                 Image(systemName: symbol)

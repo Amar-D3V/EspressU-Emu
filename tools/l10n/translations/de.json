@@ -1701,5 +1701,13 @@
  "That file is far too big to be a pairing file.": "Die Datei ist viel zu groß für eine Pairing-Datei.",
  "The GameTDB database couldn't be read.": "Die GameTDB-Datenbank konnte nicht gelesen werden.",
  "The device has cooled down. The picture is back to normal.": "Das Gerät hat sich abgekühlt. Das Bild ist wieder normal.",
- "The device is hot, so EspressU made the picture softer to keep the game running. It goes back when the device cools.": "Das Gerät ist heiß, daher hat EspressU das Bild weicher gemacht, damit das Spiel weiterläuft. Das geht zurück, sobald das Gerät abkühlt."
+ "The device is hot, so EspressU made the picture softer to keep the game running. It goes back when the device cools.": "Das Gerät ist heiß, daher hat EspressU das Bild weicher gemacht, damit das Spiel weiterläuft. Das geht zurück, sobald das Gerät abkühlt.",
+ "\"%@\" isn't a Wii U game file EspressU can read. It accepts .wua, .wux, .wud, .iso, .rpx, .elf and .wuhb files.": "„%@“ ist keine Wii-U-Spieldatei, die EspressU lesen kann. Unterstützt werden .wua, .wux, .wud, .iso, .rpx, .elf und .wuhb.",
+ "%@ isn't a Wii U account.dat, otp.bin or seeprom.bin. If it is an account.dat, pick its 800000XX folder instead so EspressU can read the account ID.": "%@ ist keine Wii-U-account.dat, otp.bin oder seeprom.bin. Falls es eine account.dat ist, wähle stattdessen ihren 800000XX-Ordner, damit EspressU die Konto-ID lesen kann.",
+ "%@ isn't otp.bin or seeprom.bin. otp.bin is %@ bytes and seeprom.bin is %@ bytes.": "%@ ist weder otp.bin noch seeprom.bin. otp.bin hat %@ Bytes und seeprom.bin %@ Bytes.",
+ "Changes how fast the game thinks time passes; it doesn't change how fast EspressU runs.": "Ändert, wie schnell für das Spiel die Zeit vergeht, nicht wie schnell EspressU läuft.",
+ "Connect the drive to play. \"%@\" is stored on a drive or folder EspressU can't reach right now.": "Laufwerk zum Spielen verbinden. „%@“ liegt auf einem Laufwerk oder Ordner, den EspressU gerade nicht erreicht.",
+ "Low Power Mode is on, so the suggestion is one step lower.": "Der Stromsparmodus ist an, daher liegt der Vorschlag eine Stufe niedriger.",
+ "Tap Add to import a game, or put game files in Files › On My %@ › EspressU › Roms.": "Tippe auf Hinzufügen, um ein Spiel zu importieren, oder lege Spieldateien in Dateien › Auf meinem %@ › EspressU › Roms.",
+ "This comes from the graphics chip, memory and screen, not a speed test, so treat it as a starting point.": "Das ergibt sich aus Grafikchip, Speicher und Bildschirm, nicht aus einem Geschwindigkeitstest, also sieh es als Ausgangspunkt."
 }

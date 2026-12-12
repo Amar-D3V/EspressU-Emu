@@ -1701,5 +1701,13 @@
  "That file is far too big to be a pairing file.": "페어링 파일이라기엔 파일이 너무 큽니다.",
  "The GameTDB database couldn't be read.": "GameTDB 데이터베이스를 읽을 수 없습니다.",
  "The device has cooled down. The picture is back to normal.": "기기가 식었습니다. 화면이 원래대로 돌아왔습니다.",
- "The device is hot, so EspressU made the picture softer to keep the game running. It goes back when the device cools.": "기기가 뜨거워 게임이 계속 실행되도록 EspressU가 화면을 부드럽게 낮췄습니다. 기기가 식으면 원래대로 돌아갑니다."
+ "The device is hot, so EspressU made the picture softer to keep the game running. It goes back when the device cools.": "기기가 뜨거워 게임이 계속 실행되도록 EspressU가 화면을 부드럽게 낮췄습니다. 기기가 식으면 원래대로 돌아갑니다.",
+ "\"%@\" isn't a Wii U game file EspressU can read. It accepts .wua, .wux, .wud, .iso, .rpx, .elf and .wuhb files.": "\"%@\"은(는) EspressU가 읽을 수 있는 Wii U 게임 파일이 아닙니다. .wua, .wux, .wud, .iso, .rpx, .elf, .wuhb 파일을 지원합니다.",
+ "%@ isn't a Wii U account.dat, otp.bin or seeprom.bin. If it is an account.dat, pick its 800000XX folder instead so EspressU can read the account ID.": "%@은(는) Wii U account.dat, otp.bin, seeprom.bin이 아닙니다. account.dat라면 EspressU가 계정 ID를 읽을 수 있도록 해당 800000XX 폴더를 선택하세요.",
+ "%@ isn't otp.bin or seeprom.bin. otp.bin is %@ bytes and seeprom.bin is %@ bytes.": "%@은(는) otp.bin도 seeprom.bin도 아닙니다. otp.bin은 %@바이트, seeprom.bin은 %@바이트입니다.",
+ "Changes how fast the game thinks time passes; it doesn't change how fast EspressU runs.": "게임이 느끼는 시간의 흐름 속도를 바꿉니다. EspressU의 실행 속도는 바뀌지 않습니다.",
+ "Connect the drive to play. \"%@\" is stored on a drive or folder EspressU can't reach right now.": "플레이하려면 드라이브를 연결하세요. \"%@\"은(는) EspressU가 지금 접근할 수 없는 드라이브나 폴더에 있습니다.",
+ "Low Power Mode is on, so the suggestion is one step lower.": "저전력 모드가 켜져 있어 제안이 한 단계 낮습니다.",
+ "Tap Add to import a game, or put game files in Files › On My %@ › EspressU › Roms.": "추가를 탭해 게임을 가져오거나, 게임 파일을 파일 › 나의 %@ › EspressU › Roms에 넣으세요.",
+ "This comes from the graphics chip, memory and screen, not a speed test, so treat it as a starting point.": "그래픽 칩, 메모리, 화면을 기준으로 한 것이며 속도 테스트가 아니므로 출발점으로 삼으세요."
 }

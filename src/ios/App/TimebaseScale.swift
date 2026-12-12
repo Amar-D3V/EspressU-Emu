@@ -26,15 +26,15 @@ enum TimebaseScale: Int, CaseIterable, Identifiable {
     var summary: String {
         switch self {
         case .realTime:
-            return "Normal game speed. Right when the recompiler is running."
+            return loc("Normal game speed. Right when the recompiler is running.")
         case .half, .quarter:
-            return "Slows the game a little. Try this first if a game runs but stutters."
+            return loc("Slows the game a little. Try this first if a game runs but stutters.")
         case .eighth:
-            return "Slows the game a lot. Helps most games under the interpreter."
+            return loc("Slows the game a lot. Helps most games under the interpreter.")
         case .sixteenth, .thirtySecond:
-            return "For games that still won't advance at 1/8. Gameplay runs in slow motion."
+            return loc("For games that still won't advance at 1/8. Gameplay runs in slow motion.")
         case .sixtyFourth:
-            return "The slowest setting. If a game still won't move, the clock isn't the problem."
+            return loc("The slowest setting. If a game still won't move, the clock isn't the problem.")
         }
     }
 
