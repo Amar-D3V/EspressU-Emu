@@ -1685,5 +1685,21 @@
  "\"%@\" is only linked, so its file stays where it is and isn't deleted. Your saves and options are kept. You can bring it back from Settings › Games & Data › Linked folders.": "«%@» is alleen gekoppeld, dus het bestand blijft waar het is en wordt niet verwijderd. Je opgeslagen games en opties blijven bewaard. Je kunt hem terugzetten via Instellingen › Games en gegevens › Gekoppelde mappen.",
  "If you report this, share the EspressU report: Settings › System › Device report and logs.": "Als je dit meldt, deel dan het EspressU-rapport: Instellingen › Systeem › Apparaatrapport en logs.",
  "Pretendo online play won't work yet. Missing: %@. See Settings › Games & Data › Account.": "Online spelen met Pretendo werkt nog niet. Ontbreekt: %@. Zie Instellingen › Games en gegevens › Account.",
- "There is no game data for this install yet. Tap Scrape now to get it.": "Er zijn nog geen gamegegevens voor deze installatie. Tik op 'Nu ophalen' om ze op te halen."
+ "There is no game data for this install yet. Tap Scrape now to get it.": "Er zijn nog geen gamegegevens voor deze installatie. Tik op 'Nu ophalen' om ze op te halen.",
+ "A linked account has to come from a real Wii U. Link a Pretendo Network ID (PNID) on the console, then dump account.dat, otp.bin and seeprom.bin from it and import them with Import from Wii U in Settings > Account.": "Een gekoppeld account moet van een echte Wii U komen. Koppel een Pretendo Network ID (PNID) op de console, dump daarna account.dat, otp.bin en seeprom.bin ervan en importeer ze met Importeren van Wii U in Instellingen > Account.",
+ "Account (act)": "Account (act)",
+ "Icons (idbe)": "Pictogrammen (idbe)",
+ "Import from Wii U accepts account.dat, its 800000XX folder, otp.bin and seeprom.bin. EspressU can't create a linked account itself.": "Importeren van Wii U accepteert account.dat, de bijbehorende 800000XX-map, otp.bin en seeprom.bin. EspressU kan zelf geen gekoppeld account maken.",
+ "Messages (boss)": "Berichten (boss)",
+ "Miiverse (olv)": "Miiverse (olv)",
+ "Updates (tagaya)": "Updates (tagaya)",
+ "A pipeline only loads when the shaders it uses are in the game's learned shaders, so import those too.": "Een pipeline laadt alleen als de shaders die hij gebruikt bij de geleerde shaders van de game zitten, importeer die dus ook.",
+ "Connect LocalDevVPN. JIT then switches on by itself.": "Verbind LocalDevVPN. JIT gaat dan vanzelf aan.",
+ "LocalDevVPN is off. Turn it on and JIT switches on by itself.": "LocalDevVPN staat uit. Zet het aan en JIT gaat vanzelf aan.",
+ "ROMs, saves, shader caches and keys.txt live in this folder.": "ROM's, saves, shadercaches en keys.txt staan in deze map.",
+ "That file is empty.": "Dit bestand is leeg.",
+ "That file is far too big to be a pairing file.": "Dit bestand is veel te groot voor een koppelbestand.",
+ "The GameTDB database couldn't be read.": "De GameTDB-database kon niet worden gelezen.",
+ "The device has cooled down. The picture is back to normal.": "Het apparaat is afgekoeld. Het beeld is weer normaal.",
+ "The device is hot, so EspressU made the picture softer to keep the game running. It goes back when the device cools.": "Het apparaat is warm, dus EspressU heeft het beeld zachter gemaakt zodat de game blijft draaien. Het wordt weer normaal als het apparaat afkoelt."
 }

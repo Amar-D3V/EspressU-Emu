@@ -58,8 +58,8 @@ enum StikJITSetup {
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
         let data = try Data(contentsOf: url)
-        guard !data.isEmpty else { throw SetupError("That file is empty.") }
-        guard data.count < 4_000_000 else { throw SetupError("That file is far too big to be a pairing file.") }
+        guard !data.isEmpty else { throw SetupError(loc("That file is empty.")) }
+        guard data.count < 4_000_000 else { throw SetupError(loc("That file is far too big to be a pairing file.")) }
         ensureDirectory()
         try data.write(to: pairingFileURL, options: .atomic)
         UserDefaults.standard.set(url.lastPathComponent, forKey: pairingNameKey)
@@ -166,7 +166,7 @@ final class StikJITCoordinator: ObservableObject {
         if connected {
             if case .unreachable = readiness { readiness = .notChecked }
         } else {
-            readiness = .unreachable("LocalDevVPN is off. Turn it on and JIT switches on by itself.")
+            readiness = .unreachable(loc("LocalDevVPN is off. Turn it on and JIT switches on by itself."))
         }
     }
 
@@ -268,7 +268,7 @@ final class StikJITCoordinator: ObservableObject {
             ?? "The JIT helper finished, but JIT still isn't on."
         if quiet {
             quiet = false
-            readiness = .unreachable("Connect LocalDevVPN. JIT then switches on by itself.")
+            readiness = .unreachable(loc("Connect LocalDevVPN. JIT then switches on by itself."))
             return
         }
         readiness = .notReady(Self.explain(reason))

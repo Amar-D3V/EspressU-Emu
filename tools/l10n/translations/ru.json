@@ -1685,5 +1685,21 @@
  "\"%@\" is only linked, so its file stays where it is and isn't deleted. Your saves and options are kept. You can bring it back from Settings › Games & Data › Linked folders.": "«%@» только связана, поэтому её файл остаётся на месте и не удаляется. Ваши сохранения и параметры остаются. Вернуть её можно в Настройки › Игры и данные › Связанные папки.",
  "If you report this, share the EspressU report: Settings › System › Device report and logs.": "Если вы сообщаете об этом, поделитесь отчётом EspressU: Настройки › Система › Отчёт об устройстве и журналы.",
  "Pretendo online play won't work yet. Missing: %@. See Settings › Games & Data › Account.": "Игра по сети через Pretendo пока не заработает. Отсутствует: %@. См. Настройки › Игры и данные › Учётная запись.",
- "There is no game data for this install yet. Tap Scrape now to get it.": "Для этой установки пока нет данных об игре. Нажмите «Загрузить сейчас», чтобы получить их."
+ "There is no game data for this install yet. Tap Scrape now to get it.": "Для этой установки пока нет данных об игре. Нажмите «Загрузить сейчас», чтобы получить их.",
+ "A linked account has to come from a real Wii U. Link a Pretendo Network ID (PNID) on the console, then dump account.dat, otp.bin and seeprom.bin from it and import them with Import from Wii U in Settings > Account.": "Связанная учётная запись должна быть с настоящей Wii U. Привяжите Pretendo Network ID (PNID) на консоли, затем сдампите с неё account.dat, otp.bin и seeprom.bin и импортируйте их через «Импорт с Wii U» в Настройки > Учётная запись.",
+ "Account (act)": "Учётная запись (act)",
+ "Icons (idbe)": "Значки (idbe)",
+ "Import from Wii U accepts account.dat, its 800000XX folder, otp.bin and seeprom.bin. EspressU can't create a linked account itself.": "«Импорт с Wii U» принимает account.dat, её папку 800000XX, otp.bin и seeprom.bin. EspressU не может сам создать связанную учётную запись.",
+ "Messages (boss)": "Сообщения (boss)",
+ "Miiverse (olv)": "Miiverse (olv)",
+ "Updates (tagaya)": "Обновления (tagaya)",
+ "A pipeline only loads when the shaders it uses are in the game's learned shaders, so import those too.": "Конвейер загружается, только если используемые им шейдеры есть среди изученных шейдеров игры, поэтому импортируйте и их.",
+ "Connect LocalDevVPN. JIT then switches on by itself.": "Подключите LocalDevVPN. JIT включится сам.",
+ "LocalDevVPN is off. Turn it on and JIT switches on by itself.": "LocalDevVPN выключен. Включите его, и JIT включится сам.",
+ "ROMs, saves, shader caches and keys.txt live in this folder.": "ROM, сохранения, кэши шейдеров и keys.txt лежат в этой папке.",
+ "That file is empty.": "Файл пуст.",
+ "That file is far too big to be a pairing file.": "Файл слишком большой для файла сопряжения.",
+ "The GameTDB database couldn't be read.": "Не удалось прочитать базу данных GameTDB.",
+ "The device has cooled down. The picture is back to normal.": "Устройство остыло. Изображение снова в норме.",
+ "The device is hot, so EspressU made the picture softer to keep the game running. It goes back when the device cools.": "Устройство нагрелось, поэтому EspressU смягчил изображение, чтобы игра продолжала работать. Всё вернётся, когда устройство остынет."
 }

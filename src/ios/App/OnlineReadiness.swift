@@ -18,15 +18,13 @@ enum OnlineReadiness {
         return missing
     }
 
-    static let howToFix = "A linked account has to come from a real Wii U. Link a Pretendo Network ID (PNID) on the console, then dump account.dat, otp.bin and seeprom.bin from it and import them with Import from Wii U in Settings > Account."
+    static var howToFix: String { loc("A linked account has to come from a real Wii U. Link a Pretendo Network ID (PNID) on the console, then dump account.dat, otp.bin and seeprom.bin from it and import them with Import from Wii U in Settings > Account.") }
 
     private static func list(_ items: [String]) -> String {
-        switch items.count {
-        case 0: return ""
-        case 1: return items[0]
-        case 2: return "\(items[0]) and \(items[1])"
-        default: return items.dropLast().joined(separator: ", ") + ", and " + items[items.count - 1]
-        }
+        // Joins with the app's language ("a, b and c", "a, b und c"), not the device's.
+        let formatter = ListFormatter()
+        formatter.locale = Locale(identifier: Bundle.main.preferredLocalizations.first ?? "en")
+        return formatter.string(from: items) ?? items.joined(separator: ", ")
     }
 
     static func note(accountId: UInt32, service: NetworkService) -> String? {
