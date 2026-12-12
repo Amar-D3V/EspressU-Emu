@@ -1709,5 +1709,7 @@
  "Connect the drive to play. \"%@\" is stored on a drive or folder EspressU can't reach right now.": "Collega l'unità per giocare. «%@» si trova su un'unità o cartella che EspressU ora non raggiunge.",
  "Low Power Mode is on, so the suggestion is one step lower.": "La modalità Risparmio energetico è attiva, quindi il suggerimento è un livello più basso.",
  "Tap Add to import a game, or put game files in Files › On My %@ › EspressU › Roms.": "Tocca Aggiungi per importare un gioco, oppure metti i file di gioco in File › Su questo %@ › EspressU › Roms.",
- "This comes from the graphics chip, memory and screen, not a speed test, so treat it as a starting point.": "Dipende dal chip grafico, dalla memoria e dallo schermo, non da un test di velocità, quindi consideralo un punto di partenza."
+ "This comes from the graphics chip, memory and screen, not a speed test, so treat it as a starting point.": "Dipende dal chip grafico, dalla memoria e dallo schermo, non da un test di velocità, quindi consideralo un punto di partenza.",
+ "Shoulders": "Dorsali",
+ "Sticks": "Levette"
 }

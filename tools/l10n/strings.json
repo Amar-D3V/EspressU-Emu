@@ -4241,6 +4241,9 @@
  "Shoulder button height": [
   "Crema/CremaLayoutPanel.swift"
  ],
+ "Shoulders": [
+  "ControllerMapping.swift"
+ ],
  "Show": [
   "EspressUGamePage.swift",
   "LibraryOrganization.swift",
@@ -4482,6 +4485,9 @@
  ],
  "Stick only. The GamePad never moves.": [
   "Settings/MotionSettingsSection.swift"
+ ],
+ "Sticks": [
+  "ControllerMapping.swift"
  ],
  "Still above the Wii U's own 720p. The best trade on most games.": [
   "RenderScale.swift"
