@@ -1726,5 +1726,7 @@
  "Yellow": "Geel",
  "%@ of %@": "%@ van %@",
  "Loads new textures before the frame that needs them instead of interrupting it. Turn it off if textures look wrong or flicker.": "Laadt nieuwe textures vóór het frame dat ze nodig heeft, in plaats van het te onderbreken. Zet het uit als textures er verkeerd uitzien of flikkeren.",
- "Upload textures ahead of the frame": "Textures vóór het frame uploaden"
+ "Upload textures ahead of the frame": "Textures vóór het frame uploaden",
+ "Compress textures on the GPU": "Texturen comprimeren op de GPU",
+ "Lets the GPU keep game textures compressed without loss, which saves memory bandwidth. Takes effect the next time a game starts.": "Laat de GPU speltexturen verliesvrij gecomprimeerd houden, wat geheugenbandbreedte bespaart. Werkt bij de volgende keer dat een spel start."
 }

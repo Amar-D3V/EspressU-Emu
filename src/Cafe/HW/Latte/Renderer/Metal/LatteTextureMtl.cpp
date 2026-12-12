@@ -77,7 +77,13 @@ LatteTextureMtl::LatteTextureMtl(class MetalRenderer* mtlRenderer, Latte::E_DIM 
 	auto pixelFormat = GetMtlPixelFormat(format, isDepth);
 	desc->setPixelFormat(pixelFormat);
 
-	MTL::TextureUsage usage = MTL::TextureUsageShaderRead | MTL::TextureUsagePixelFormatView;
+	// Views of a guest texture always use the texture's own pixel format (LatteTexture_CanTextureBeRepresentedAsView
+	// only matches equal formats) and differ only in type, mips, slices and swizzle, none of which needs the pixel
+	// format view usage. Leaving it out lets Apple GPUs keep render targets and decoded textures losslessly
+	// compressed, which saves memory bandwidth on every load, store and sample.
+	MTL::TextureUsage usage = MTL::TextureUsageShaderRead;
+	if (!HostTuning::Get().losslessTextureCompression.load(std::memory_order_relaxed))
+		usage |= MTL::TextureUsagePixelFormatView;
 	if (FormatIsRenderable(format))
 		usage |= MTL::TextureUsageRenderTarget;
 	desc->setUsage(usage);

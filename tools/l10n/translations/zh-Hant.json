@@ -1726,5 +1726,7 @@
  "Yellow": "黃色",
  "%@ of %@": "第 %1$@ 個，共 %2$@ 個",
  "Loads new textures before the frame that needs them instead of interrupting it. Turn it off if textures look wrong or flicker.": "在需要新紋理的影格之前載入它們，而不是打斷該影格。如果紋理顯示錯誤或閃爍，請關閉此項。",
- "Upload textures ahead of the frame": "在影格之前上傳紋理"
+ "Upload textures ahead of the frame": "在影格之前上傳紋理",
+ "Compress textures on the GPU": "在 GPU 上壓縮紋理",
+ "Lets the GPU keep game textures compressed without loss, which saves memory bandwidth. Takes effect the next time a game starts.": "讓 GPU 以無損壓縮的方式保存遊戲紋理，從而節省記憶體頻寬。下次啟動遊戲時生效。"
 }

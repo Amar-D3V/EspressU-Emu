@@ -989,6 +989,9 @@
   "GameShaderCacheSection.swift",
   "Settings/ShaderSettingsSections.swift"
  ],
+ "Compress textures on the GPU": [
+  "Settings/EspressUSettingsContent.swift"
+ ],
  "Confidence": [
   "GameInfoView.swift"
  ],
@@ -2571,6 +2574,9 @@
  "Let EspressU choose again": [
   "Settings/EmulatedClockSection.swift",
   "Settings/EspressUSettingsSubpages.swift"
+ ],
+ "Lets the GPU keep game textures compressed without loss, which saves memory bandwidth. Takes effect the next time a game starts.": [
+  "Settings/EspressUSettingsContent.swift"
  ],
  "Library": [
   "EspressUHome.swift",

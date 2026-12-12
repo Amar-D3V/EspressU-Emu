@@ -1726,5 +1726,7 @@
  "Yellow": "イエロー",
  "%@ of %@": "%2$@件中%1$@件目",
  "Loads new textures before the frame that needs them instead of interrupting it. Turn it off if textures look wrong or flicker.": "新しいテクスチャを、必要とするフレームを中断せずにその前に読み込みます。テクスチャがおかしく見えたりちらついたりする場合はオフにしてください。",
- "Upload textures ahead of the frame": "フレームの前にテクスチャを転送"
+ "Upload textures ahead of the frame": "フレームの前にテクスチャを転送",
+ "Compress textures on the GPU": "GPU でテクスチャを圧縮",
+ "Lets the GPU keep game textures compressed without loss, which saves memory bandwidth. Takes effect the next time a game starts.": "GPU がゲームのテクスチャを可逆圧縮したまま保持し、メモリ帯域を節約します。次にゲームを起動したときに反映されます。"
 }
