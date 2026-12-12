@@ -4143,6 +4143,33 @@ void cemu_bridge_set_menu_input_callback(CemuMenuInputCallback callback) {
     g_menuCallback.store(callback);
 }
 
+bool cemu_bridge_take_screenshot(CemuScreenshotCallback done) {
+    if (!done || !g_renderer)
+        return false;
+    g_renderer->RequestScreenshot([done](const std::vector<uint8>& rgb, int width, int height, bool) -> std::optional<std::string> {
+        @autoreleasepool {
+            NSData* png = nil;
+            if (width > 0 && height > 0 && rgb.size() >= (size_t)width * height * 3) {
+                CFDataRef bytes = CFDataCreate(kCFAllocatorDefault, rgb.data(), (CFIndex)width * height * 3);
+                CGDataProviderRef provider = CGDataProviderCreateWithCFData(bytes);
+                CGColorSpaceRef space = CGColorSpaceCreateWithName(kCGColorSpaceSRGB);
+                CGImageRef image = CGImageCreate(width, height, 8, 24, (size_t)width * 3, space, kCGImageAlphaNone | kCGBitmapByteOrderDefault,
+                                                 provider, nullptr, false, kCGRenderingIntentDefault);
+                if (image) {
+                    png = UIImagePNGRepresentation([UIImage imageWithCGImage:image]);
+                    CGImageRelease(image);
+                }
+                CGColorSpaceRelease(space);
+                CGDataProviderRelease(provider);
+                CFRelease(bytes);
+            }
+            done(static_cast<const uint8_t*>(png.bytes), png.length);
+        }
+        return std::nullopt;
+    });
+    return true;
+}
+
 void cemu_bridge_set_menu_capture(bool capture) {
     g_menuCapture.store(capture);
     dispatch_async(dispatch_get_main_queue(), ^{

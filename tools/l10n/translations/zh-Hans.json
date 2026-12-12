@@ -1733,5 +1733,11 @@
  "While the game keeps the GPU fully busy, frame generation adds only one picture between two real frames, so the game keeps more GPU time for itself.": "当游戏让 GPU 满负荷运行时，帧生成只在两个真实帧之间插入一张画面，让游戏保留更多 GPU 时间。",
  "No settings match “%@”.": "没有与“%@”匹配的设置。",
  "Search results": "搜索结果",
- "Search settings": "搜索设置"
+ "Search settings": "搜索设置",
+ "Allow EspressU to add photos in the Settings app to save screenshots.": "请在“设置”App 中允许 EspressU 添加照片，以便存储截屏。",
+ "Goes back to the game and saves its next picture to Photos, without the on-screen controls.": "返回游戏，并将下一帧画面存储到“照片”，不含屏幕控制。",
+ "Screenshot saved to Photos.": "截屏已存储到“照片”。",
+ "Take screenshot": "截屏",
+ "The screenshot could not be saved to Photos.": "无法将截屏存储到“照片”。",
+ "The screenshot could not be taken.": "无法截屏。"
 }

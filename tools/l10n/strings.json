@@ -496,6 +496,9 @@
  "All songs": [
   "MenuMusic.swift"
  ],
+ "Allow EspressU to add photos in the Settings app to save screenshots.": [
+  "HomeMenu.swift"
+ ],
  "Allow the microphone for EspressU in iOS Settings first.": [
   "Settings/EspressUSettingsContent.swift"
  ],
@@ -2039,6 +2042,9 @@
   "GameInfoView.swift"
  ],
  "Goes back to the HOME menu without quitting.": [
+  "HomeMenu.swift"
+ ],
+ "Goes back to the game and saves its next picture to Photos, without the on-screen controls.": [
   "HomeMenu.swift"
  ],
  "Goes to the next page.": [
@@ -4015,6 +4021,9 @@
  "Screen layout, brightness, volume and the microphone.": [
   "Settings/EspressUSettingsModel.swift"
  ],
+ "Screenshot saved to Photos.": [
+  "HomeMenu.swift"
+ ],
  "Scroll": [
   "Settings/EspressUSettingsView.swift"
  ],
@@ -4423,6 +4432,9 @@
  "Taiwan": [
   "CoverArtNaming.swift"
  ],
+ "Take screenshot": [
+  "HomeMenu.swift"
+ ],
  "Takes the way you are holding the device now as straight ahead, then goes back to the game.": [
   "HomeMenu.swift"
  ],
@@ -4710,6 +4722,12 @@
  ],
  "The screen stopped updating": [
   "ContentView.swift"
+ ],
+ "The screenshot could not be saved to Photos.": [
+  "HomeMenu.swift"
+ ],
+ "The screenshot could not be taken.": [
+  "HomeMenu.swift"
  ],
  "The slowest setting. If a game still won't move, the clock isn't the problem.": [
   "TimebaseScale.swift"

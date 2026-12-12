@@ -1733,5 +1733,11 @@
  "While the game keeps the GPU fully busy, frame generation adds only one picture between two real frames, so the game keeps more GPU time for itself.": "Mientras el juego mantenga la GPU totalmente ocupada, la generación de fotogramas añade solo una imagen entre dos fotogramas reales, para que el juego conserve más tiempo de GPU.",
  "No settings match “%@”.": "Ningún ajuste coincide con «%@».",
  "Search results": "Resultados de búsqueda",
- "Search settings": "Buscar en ajustes"
+ "Search settings": "Buscar en ajustes",
+ "Allow EspressU to add photos in the Settings app to save screenshots.": "Permite que EspressU añada fotos en la app Ajustes para guardar capturas.",
+ "Goes back to the game and saves its next picture to Photos, without the on-screen controls.": "Vuelve al juego y guarda su siguiente imagen en Fotos, sin los controles en pantalla.",
+ "Screenshot saved to Photos.": "Captura guardada en Fotos.",
+ "Take screenshot": "Hacer captura",
+ "The screenshot could not be saved to Photos.": "No se pudo guardar la captura en Fotos.",
+ "The screenshot could not be taken.": "No se pudo hacer la captura."
 }

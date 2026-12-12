@@ -1821,6 +1821,9 @@ struct EmulatorViewOptimized: View {
         }
         .hidingSystemOverlaysDuringPlay()
         .modifier(HeatNoticeModifier { gameManager.showLaunchNotice($0) })
+        .onReceive(NotificationCenter.default.publisher(for: GameScreenshot.finished)) { note in
+            if let message = note.object as? String { gameManager.showLaunchNotice(message) }
+        }
         .modifier(HomeMenuEventsModifier(isOpen: showHomeMenu || isEditingControlLayout, onEvent: handleHomeMenuEvent))
         .modifier(ControllerAutoHideModifier(apply: controllerPresenceChanged))
         .onValueChange(of: autoHideWithController) { _ in
