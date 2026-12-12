@@ -50,6 +50,8 @@ struct EspressUSettingsView: View {
     @State var showingServerForm = false
     @State var shaderLearned: Int64 = 0
     @State var shaderCompiled: Int64 = 0
+    @State var searchText = ""
+    @State var searchHighlight: String?
 
     var body: some View {
         GeometryReader { geo in
@@ -151,7 +153,9 @@ struct EspressUSettingsView: View {
             sidebar
                 .frame(width: min(320, max(260, width * 0.27)))
             Group {
-                if let legacy, let native = subpageGroups(legacy) {
+                if !searchQuery.isEmpty {
+                    searchResults
+                } else if let legacy, let native = subpageGroups(legacy) {
                     subpage(legacy, groups: native)
                 } else if let legacy {
                     legacyPage(legacy)
@@ -191,7 +195,9 @@ struct EspressUSettingsView: View {
                 .foregroundColor(EspressUTheme.brownDarkest)
                 .padding(.horizontal, 10)
                 .padding(.top, 4)
-                .padding(.bottom, 10)
+                .padding(.bottom, 6)
+            searchField
+                .padding(.bottom, 8)
             ForEach(SettingsCategory.allCases) { item in
                 let selected = item == category
                 Button { pick(item) } label: {
@@ -258,6 +264,10 @@ struct EspressUSettingsView: View {
                     .font(.largeTitle.weight(.bold))
                     .foregroundColor(EspressUTheme.brownDarkest)
                     .padding(.top, 16)
+                searchField
+                if !searchQuery.isEmpty {
+                    searchResultsList
+                } else {
                 VStack(spacing: 0) {
                     ForEach(Array(SettingsCategory.allCases.enumerated()), id: \.element.id) { index, item in
                         if index > 0 {
@@ -325,10 +335,12 @@ struct EspressUSettingsView: View {
                 }
                 .buttonStyle(.plain)
                 .espressUCard(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                }
             }
             .padding(.horizontal, 16)
             .padding(.bottom, isWide ? 24 : phoneBottomRoom)
         }
+        .scrollDismissesKeyboard(.immediately)
     }
 
     private func openDiscord() {
@@ -420,7 +432,7 @@ struct EspressUSettingsView: View {
     }
 
     @ViewBuilder private func row(_ item: SettingsItem) -> some View {
-        let focused = input.showsFocus && !sidebarFocused && focus == item.id
+        let focused = (input.showsFocus && !sidebarFocused && focus == item.id) || searchHighlight == item.id
         rowContent(item)
             .disabled(!item.enabled)
             .opacity(item.enabled ? 1 : 0.45)
@@ -1174,6 +1186,200 @@ private extension View {
                 .background(EspressUBackground().ignoresSafeArea())
         } else {
             self
+        }
+    }
+}
+
+// MARK: - Search
+
+/// One setting that can be found by name: where it lives and the words to match against.
+struct SettingsSearchEntry: Identifiable {
+    let id: String
+    let itemId: String
+    let title: String
+    let detail: String?
+    let category: SettingsCategory
+    let page: LegacySettingsPage?
+    let path: String
+}
+
+extension EspressUSettingsView {
+    var searchQuery: String {
+        searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    var searchField: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "magnifyingglass")
+                .foregroundColor(EspressUTheme.brownMid)
+                .accessibilityHidden(true)
+            TextField(loc("Search settings"), text: $searchText)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .submitLabel(.search)
+                .foregroundColor(EspressUTheme.brownDarkest)
+            if !searchText.isEmpty {
+                Button { searchText = "" } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .foregroundColor(EspressUTheme.brownMid)
+                        .frame(minWidth: 28, minHeight: 28)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(loc("Clear search"))
+            }
+        }
+        .font(.body)
+        .padding(.horizontal, 12)
+        .frame(minHeight: 44)
+        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color.primary.opacity(0.07)))
+    }
+
+    /// Every named setting on the category pages and on the pages they link to that are built from rows. Pages
+    /// whose content depends on a selection (a single graphic pack) or that only list licences are left out.
+    func searchIndex() -> [SettingsSearchEntry] {
+        var entries: [SettingsSearchEntry] = []
+        var seen = Set<String>()
+        func add(_ groups: [SettingsGroup], category: SettingsCategory, page: LegacySettingsPage?, path: String) {
+            for group in groups {
+                for item in group.items where !item.title.isEmpty {
+                    let key = "\(category.rawValue)|\(page?.rawValue ?? "")|\(item.id)"
+                    guard seen.insert(key).inserted else { continue }
+                    let groupPath = group.title.isEmpty ? path : path + " › " + group.title
+                    entries.append(SettingsSearchEntry(id: key, itemId: item.id, title: item.title, detail: item.detail,
+                                                       category: category, page: page, path: groupPath))
+                }
+            }
+        }
+        let searchable: Set<LegacySettingsPage> = [.emulatedClock, .figures, .overlay, .linkedFolders, .keys, .files,
+                                                    .backup, .account, .diagnostics, .about, .controllerMapping, .networkService]
+        for category in SettingsCategory.allCases {
+            let groups = groups(for: category)
+            add(groups, category: category, page: nil, path: category.title)
+            for item in groups.flatMap(\.items) {
+                guard case .link(_, let page) = item.control, searchable.contains(page),
+                      let pageGroups = subpageGroups(page) else { continue }
+                add(pageGroups, category: category, page: page, path: category.title + " › " + page.title)
+                for child in pageGroups.flatMap(\.items) {
+                    guard case .link(_, let childPage) = child.control, searchable.contains(childPage), childPage.parent == page,
+                          let childGroups = subpageGroups(childPage) else { continue }
+                    add(childGroups, category: category, page: childPage,
+                        path: category.title + " › " + page.title + " › " + childPage.title)
+                }
+            }
+        }
+        return entries
+    }
+
+    func searchMatches() -> [SettingsSearchEntry] {
+        let words = searchQuery.split(separator: " ").map(String.init)
+        guard !words.isEmpty else { return [] }
+        let options: String.CompareOptions = [.caseInsensitive, .diacriticInsensitive]
+        let found = searchIndex().filter { entry in
+            let text = entry.title + " " + (entry.detail ?? "") + " " + entry.path
+            return words.allSatisfy { text.range(of: $0, options: options, locale: .current) != nil }
+        }
+        // Names that match come before settings that only mention the words in their description.
+        return found.enumerated().sorted { lhs, rhs in
+            let l = words.allSatisfy { lhs.element.title.range(of: $0, options: options, locale: .current) != nil }
+            let r = words.allSatisfy { rhs.element.title.range(of: $0, options: options, locale: .current) != nil }
+            return l != r ? l : lhs.offset < rhs.offset
+        }.map(\.element)
+    }
+
+    var searchResultsList: some View {
+        let matches = searchMatches()
+        return Group {
+            if matches.isEmpty {
+                Text(locf("No settings match “%@”.", searchQuery))
+                    .font(.body)
+                    .foregroundColor(EspressUTheme.brownMid)
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .multilineTextAlignment(.center)
+                    .padding(.vertical, 32)
+            } else {
+                VStack(spacing: 0) {
+                    ForEach(Array(matches.prefix(60).enumerated()), id: \.element.id) { index, entry in
+                        if index > 0 {
+                            Rectangle()
+                                .fill(EspressUTheme.hairline)
+                                .frame(height: EspressUTheme.hairlineWidth)
+                                .padding(.leading, 62)
+                        }
+                        Button { openSearchResult(entry) } label: {
+                            HStack(spacing: 14) {
+                                Image(systemName: entry.category.icon)
+                                    .font(.body)
+                                    .foregroundColor(EspressUTheme.brownMid)
+                                    .frame(width: 28, height: 28)
+                                    .accessibilityHidden(true)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(entry.title)
+                                        .font(.body.weight(.semibold))
+                                        .foregroundColor(EspressUTheme.brownDarkest)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                    Text(entry.path)
+                                        .font(.footnote)
+                                        .foregroundColor(EspressUTheme.brownMid)
+                                        .lineLimit(2)
+                                }
+                                Spacer(minLength: 8)
+                                Image(systemName: "chevron.right")
+                                    .font(.footnote.weight(.bold))
+                                    .foregroundColor(EspressUTheme.brownMid.opacity(0.7))
+                                    .accessibilityHidden(true)
+                            }
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 12)
+                            .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                .espressUCard(RoundedRectangle(cornerRadius: 20, style: .continuous))
+            }
+        }
+    }
+
+    /// The results on wide layouts, where they take the place of the open page.
+    var searchResults: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                Text(loc("Search results"))
+                    .font(.largeTitle.bold())
+                    .foregroundColor(EspressUTheme.brownDarkest)
+                    .padding(.horizontal, 6)
+                    .padding(.top, 10)
+                searchResultsList
+            }
+            .padding(.bottom, 24)
+        }
+        .scrollDismissesKeyboard(.immediately)
+    }
+
+    /// Opens the page that holds the setting, scrolls to it and marks it for a moment.
+    func openSearchResult(_ entry: SettingsSearchEntry) {
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+        searchText = ""
+        pick(entry.category)
+        showingCategory = true
+        sidebarFocused = false
+        if let page = entry.page {
+            if let parent = page.parent {
+                legacy = parent
+                subpageOpened(parent)
+            }
+            legacy = page
+            subpageOpened(page)
+        }
+        // The page appears first; scrolling to the row only works once it exists.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
+            focus = entry.itemId
+            searchHighlight = entry.itemId
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.8) {
+            if searchHighlight == entry.itemId { searchHighlight = nil }
         }
     }
 }

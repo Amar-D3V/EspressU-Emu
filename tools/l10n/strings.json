@@ -879,7 +879,8 @@
   "Settings/ShaderSettingsSections.swift"
  ],
  "Clear search": [
-  "ContentView.swift"
+  "ContentView.swift",
+  "Settings/EspressUSettingsView.swift"
  ],
  "Clear this game's shaders": [
   "GameShaderCacheSection.swift"
@@ -2947,6 +2948,9 @@
  "No saved servers yet.": [
   "CustomServers.swift"
  ],
+ "No settings match “%@”.": [
+  "Settings/EspressUSettingsView.swift"
+ ],
  "None": [
   "GameContentSection.swift",
   "Settings/EspressUSettingsContent.swift",
@@ -4028,6 +4032,12 @@
  ],
  "Search names or IDs": [
   "EmulatedDevicesView.swift"
+ ],
+ "Search results": [
+  "Settings/EspressUSettingsView.swift"
+ ],
+ "Search settings": [
+  "Settings/EspressUSettingsView.swift"
  ],
  "Select": [
   "Onboarding/EspressUOnboarding.swift"

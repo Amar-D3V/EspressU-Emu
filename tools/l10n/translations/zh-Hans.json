@@ -1730,5 +1730,8 @@
  "Compress textures on the GPU": "在 GPU 上压缩纹理",
  "Lets the GPU keep game textures compressed without loss, which saves memory bandwidth. Takes effect the next time a game starts.": "让 GPU 以无损压缩的方式保存游戏纹理，从而节省内存带宽。下次启动游戏时生效。",
  "Hold back when the GPU is full": "GPU 满载时减少生成",
- "While the game keeps the GPU fully busy, frame generation adds only one picture between two real frames, so the game keeps more GPU time for itself.": "当游戏让 GPU 满负荷运行时，帧生成只在两个真实帧之间插入一张画面，让游戏保留更多 GPU 时间。"
+ "While the game keeps the GPU fully busy, frame generation adds only one picture between two real frames, so the game keeps more GPU time for itself.": "当游戏让 GPU 满负荷运行时，帧生成只在两个真实帧之间插入一张画面，让游戏保留更多 GPU 时间。",
+ "No settings match “%@”.": "没有与“%@”匹配的设置。",
+ "Search results": "搜索结果",
+ "Search settings": "搜索设置"
 }
