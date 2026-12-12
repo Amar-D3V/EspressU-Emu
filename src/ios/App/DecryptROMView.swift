@@ -55,6 +55,8 @@ struct DecryptROMView: View {
                 }
             }
         }
+        // A swipe down would cancel a running decrypt without asking; the Cancel button is the way out.
+        .interactiveDismissDisabled(format != nil && !progress.completed)
         .onDisappear {
             if format != nil && !progress.completed { cemu_bridge_cancel_decrypt() }
             stopPolling()
