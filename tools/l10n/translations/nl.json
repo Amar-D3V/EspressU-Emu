@@ -15,7 +15,6 @@
  "\"%@\" is a learned-shader cache, not a pipeline cache. Use \"Import learned shaders\" for it.": "«%@» is een cache met geleerde shaders, geen pipeline-cache. Gebruik daarvoor «Geleerde shaders importeren».",
  "\"%@\" is a pipeline cache from desktop Cemu. EspressU can't use those, only ones named ..._mtlpipeline.bin. Learned shaders from desktop Cemu can still be imported.": "«%@» is een pipeline-cache van Cemu voor desktop. EspressU kan die niet gebruiken, alleen bestanden genaamd ..._mtlpipeline.bin. Geleerde shaders van Cemu voor desktop kunnen nog wel worden geïmporteerd.",
  "\"%@\" is a pipeline cache, not learned shaders. Use \"Import shader pipeline caches\" for it.": "«%@» is een pipeline-cache, geen geleerde shaders. Gebruik daarvoor «Shaderpipeline-caches importeren».",
- "\"%@\" is only linked, so its file stays where it is and isn't deleted. Your saves and options are kept. You can bring it back from Settings > Library.": "«%@» is alleen gekoppeld, dus het bestand blijft waar het is en wordt niet verwijderd. Je opgeslagen games en opties blijven bewaard. Je kunt hem terugzetten via Instellingen > Bibliotheek.",
  "\"%@\" is stored on a drive or folder EspressU can't reach right now. Connect the drive, then try again.": "«%@» staat op een schijf of map die EspressU nu niet kan bereiken. Sluit de schijf aan en probeer het opnieuw.",
  "\"%@\" isn't a Wii U game dump. A dump folder needs code, content and meta folders inside it, or an encrypted game folder: title.tmd and title.tik next to its .app files.": "«%@» is geen Wii U-gamedump. Een dumpmap heeft code-, content- en meta-mappen nodig, of is een versleutelde gamemap: title.tmd en title.tik naast de .app-bestanden.",
  "\"%@\" isn't a shader cache file, or it's damaged. Pick a .bin file from a Cemu or EspressU shaderCache folder.": "«%@» is geen shadercachebestand, of het is beschadigd. Kies een .bin-bestand uit een shaderCache-map van Cemu of EspressU.",
@@ -912,7 +911,6 @@
  "Press again to remove": "Druk nogmaals om te verwijderen",
  "Pretendo Network": "Pretendo Network",
  "Pretendo is a community-run replacement for Nintendo's Wii U online services. Its server addresses are built in, so there's nothing to configure.\n\nNintendo's own servers have been shut down, so that option can't be selected.\n\nCustom works with a network_services.xml, the same file desktop Cemu reads. Add one under Custom servers below. It needs no linked account or otp.bin and seeprom.bin.\n\n": "Pretendo is een door de community beheerde vervanging voor de online diensten van de Wii U van Nintendo. De serveradressen zijn ingebouwd, dus er valt niets te configureren.\n\nDe eigen servers van Nintendo zijn uitgeschakeld, dus die optie kan niet worden gekozen.\n\nAangepast werkt met een network_services.xml, hetzelfde bestand dat Cemu voor desktop leest. Voeg er een toe onder Aangepaste servers hieronder. Het heeft geen gekoppeld account of otp.bin en seeprom.bin nodig.\n\n",
- "Pretendo online play won't work yet. Missing: %@. See Settings > Account.": "Online spelen met Pretendo werkt nog niet. Ontbreekt: %@. Zie Instellingen > Account.",
  "Pro Controller": "Pro Controller",
  "Product code": "Productcode",
  "Publisher": "Uitgever",
@@ -1226,7 +1224,6 @@
  "The zip uses a feature EspressU can't read (%@).": "De zip gebruikt een functie die EspressU niet kan lezen (%@).",
  "Theme music": "Thememuziek",
  "Theme music volume": "Volume van thememuziek",
- "There is no game data for this install yet. Scrape it from Settings > Cover + data scraping, or here.": "Er zijn nog geen gamegegevens voor deze installatie. Haal ze op via Instellingen > Covers en gegevens ophalen, of hier.",
  "There's no save for this game yet. Play it once, then export.": "Er is nog geen opslag voor deze game. Speel hem één keer en exporteer dan.",
  "These are independent projects, listed for information. EspressU doesn't host them, and there's no server address built in for them: import the network_services.xml their host gives you.\n\nPretendo Network is built in under Network Service, but it needs a Wii U's account and console files.": "Dit zijn onafhankelijke projecten, ter informatie vermeld. EspressU host ze niet en er is geen serveradres voor ze ingebouwd: importeer de network_services.xml die hun beheerder je geeft.\n\nPretendo Network is ingebouwd onder Netwerkservice, maar heeft het account en de consolebestanden van een Wii U nodig.",
  "They were saved when you switched to Basic. Keep defaults forgets them.": "Ze zijn opgeslagen toen je overschakelde naar Basis. Standaardwaarden houden vergeet ze.",
@@ -1446,7 +1443,6 @@
  "Hide touch controls with a controller": "Touchbesturing verbergen met een controller",
  "Higher resolutions cost speed and memory.": "Hogere resoluties kosten snelheid en geheugen.",
  "ID %@": "ID %@",
- "If you report this, share the EspressU report: Settings > Diagnostics > Share EspressU report.": "Als je dit meldt, deel dan het EspressU-rapport: Instellingen > Diagnostiek > EspressU-rapport delen.",
  "Import DLC": "DLC importeren",
  "Import a pairing file": "Een koppelbestand importeren",
  "Import update": "Update importeren",
@@ -1685,5 +1681,9 @@
  "Restart the device and try again.": "Herstart het apparaat en probeer het opnieuw.",
  "Running the JIT script…": "JIT-script uitvoeren…",
  "The cached Developer Disk Image is gone. It's downloaded again the next time JIT switches on.": "De bewaarde Developer Disk Image is verwijderd. Hij wordt opnieuw gedownload als JIT de volgende keer aangaat.",
- "Your previous save was backed up first.": "Je vorige save is eerst als reservekopie bewaard."
+ "Your previous save was backed up first.": "Je vorige save is eerst als reservekopie bewaard.",
+ "\"%@\" is only linked, so its file stays where it is and isn't deleted. Your saves and options are kept. You can bring it back from Settings › Games & Data › Linked folders.": "«%@» is alleen gekoppeld, dus het bestand blijft waar het is en wordt niet verwijderd. Je opgeslagen games en opties blijven bewaard. Je kunt hem terugzetten via Instellingen › Games en gegevens › Gekoppelde mappen.",
+ "If you report this, share the EspressU report: Settings › System › Device report and logs.": "Als je dit meldt, deel dan het EspressU-rapport: Instellingen › Systeem › Apparaatrapport en logs.",
+ "Pretendo online play won't work yet. Missing: %@. See Settings › Games & Data › Account.": "Online spelen met Pretendo werkt nog niet. Ontbreekt: %@. Zie Instellingen › Games en gegevens › Account.",
+ "There is no game data for this install yet. Tap Scrape now to get it.": "Er zijn nog geen gamegegevens voor deze installatie. Tik op 'Nu ophalen' om ze op te halen."
 }

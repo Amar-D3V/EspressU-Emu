@@ -32,7 +32,7 @@ struct GameMetadata: Codable, Identifiable {
     var removeConfirmButton: String { isExternal ? loc("Remove from library") : loc("Remove game") }
     var removeConfirmMessage: String {
         if isExternal {
-            return locf("\"%@\" is only linked, so its file stays where it is and isn't deleted. Your saves and options are kept. You can bring it back from Settings > Library.", cardName.name)
+            return locf("\"%@\" is only linked, so its file stays where it is and isn't deleted. Your saves and options are kept. You can bring it back from Settings › Games & Data › Linked folders.", cardName.name)
         }
         return locf("This deletes \"%@\" from EspressU to free up space. Your saves and options are kept. To play it again, add the game back.", cardName.name)
     }

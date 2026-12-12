@@ -15,7 +15,6 @@
  "\"%@\" is a learned-shader cache, not a pipeline cache. Use \"Import learned shaders\" for it.": "«%@» é um cache de shaders aprendidos, não um cache de pipelines. Use «Importar shaders aprendidos» para ele.",
  "\"%@\" is a pipeline cache from desktop Cemu. EspressU can't use those, only ones named ..._mtlpipeline.bin. Learned shaders from desktop Cemu can still be imported.": "«%@» é um cache de pipelines do Cemu para desktop. O EspressU não pode usá-los, só os chamados ..._mtlpipeline.bin. Os shaders aprendidos do Cemu para desktop ainda podem ser importados.",
  "\"%@\" is a pipeline cache, not learned shaders. Use \"Import shader pipeline caches\" for it.": "«%@» é um cache de pipelines, não shaders aprendidos. Use «Importar caches de pipelines de shaders» para ele.",
- "\"%@\" is only linked, so its file stays where it is and isn't deleted. Your saves and options are kept. You can bring it back from Settings > Library.": "«%@» está só vinculado, então o arquivo dele fica onde está e não é apagado. Seus saves e opções são mantidos. Você pode trazê-lo de volta em Ajustes > Biblioteca.",
  "\"%@\" is stored on a drive or folder EspressU can't reach right now. Connect the drive, then try again.": "«%@» está guardado em uma unidade ou pasta que o EspressU não consegue acessar agora. Conecte a unidade e tente de novo.",
  "\"%@\" isn't a Wii U game dump. A dump folder needs code, content and meta folders inside it, or an encrypted game folder: title.tmd and title.tik next to its .app files.": "«%@» não é um dump de jogo de Wii U. Uma pasta de dump precisa ter as pastas code, content e meta dentro, ou ser uma pasta de jogo criptografada: title.tmd e title.tik ao lado dos arquivos .app.",
  "\"%@\" isn't a shader cache file, or it's damaged. Pick a .bin file from a Cemu or EspressU shaderCache folder.": "«%@» não é um arquivo de cache de shaders, ou está danificado. Escolha um arquivo .bin da pasta shaderCache do Cemu ou do EspressU.",
@@ -912,7 +911,6 @@
  "Press again to remove": "Pressione de novo para remover",
  "Pretendo Network": "Pretendo Network",
  "Pretendo is a community-run replacement for Nintendo's Wii U online services. Its server addresses are built in, so there's nothing to configure.\n\nNintendo's own servers have been shut down, so that option can't be selected.\n\nCustom works with a network_services.xml, the same file desktop Cemu reads. Add one under Custom servers below. It needs no linked account or otp.bin and seeprom.bin.\n\n": "O Pretendo é um substituto, mantido pela comunidade, dos serviços online do Wii U da Nintendo. Os endereços dos servidores já vêm embutidos, então não há nada para configurar.\n\nOs servidores da própria Nintendo foram desligados, então essa opção não pode ser selecionada.\n\nPersonalizado funciona com um network_services.xml, o mesmo arquivo que o Cemu para desktop lê. Adicione um em Servidores personalizados abaixo. Não precisa de conta vinculada nem de otp.bin e seeprom.bin.\n\n",
- "Pretendo online play won't work yet. Missing: %@. See Settings > Account.": "O jogo online com Pretendo ainda não vai funcionar. Falta: %@. Veja Ajustes > Conta.",
  "Pro Controller": "Pro Controller",
  "Product code": "Código do produto",
  "Publisher": "Editora",
@@ -1226,7 +1224,6 @@
  "The zip uses a feature EspressU can't read (%@).": "O zip usa um recurso que o EspressU não consegue ler (%@).",
  "Theme music": "Música-tema",
  "Theme music volume": "Volume da música-tema",
- "There is no game data for this install yet. Scrape it from Settings > Cover + data scraping, or here.": "Ainda não há dados de jogo para esta instalação. Busque-os em Ajustes > Capas e dados, ou aqui.",
  "There's no save for this game yet. Play it once, then export.": "Este jogo ainda não tem save. Jogue uma vez e depois exporte.",
  "These are independent projects, listed for information. EspressU doesn't host them, and there's no server address built in for them: import the network_services.xml their host gives you.\n\nPretendo Network is built in under Network Service, but it needs a Wii U's account and console files.": "São projetos independentes, listados só para informação. O EspressU não os hospeda e não há endereço de servidor embutido para eles: importe o network_services.xml que o responsável por eles fornecer.\n\nO Pretendo Network está embutido em Serviço de rede, mas precisa da conta e dos arquivos de console de um Wii U.",
  "They were saved when you switched to Basic. Keep defaults forgets them.": "Foram salvos quando você mudou para Básico. «Manter padrões» os esquece.",
@@ -1446,7 +1443,6 @@
  "Hide touch controls with a controller": "Ocultar controles de toque com um controle conectado",
  "Higher resolutions cost speed and memory.": "Resoluções mais altas custam velocidade e memória.",
  "ID %@": "ID %@",
- "If you report this, share the EspressU report: Settings > Diagnostics > Share EspressU report.": "Se for relatar isso, compartilhe o relatório do EspressU: Ajustes > Diagnóstico > Compartilhar relatório do EspressU.",
  "Import DLC": "Importar DLC",
  "Import a pairing file": "Importar um arquivo de pareamento",
  "Import update": "Importar atualização",
@@ -1685,5 +1681,9 @@
  "Restart the device and try again.": "Reinicie o dispositivo e tente de novo.",
  "Running the JIT script…": "Executando o script de JIT…",
  "The cached Developer Disk Image is gone. It's downloaded again the next time JIT switches on.": "A Developer Disk Image em cache foi removida. Ela será baixada de novo na próxima vez que o JIT for ativado.",
- "Your previous save was backed up first.": "Seu save anterior foi copiado antes como backup."
+ "Your previous save was backed up first.": "Seu save anterior foi copiado antes como backup.",
+ "\"%@\" is only linked, so its file stays where it is and isn't deleted. Your saves and options are kept. You can bring it back from Settings › Games & Data › Linked folders.": "«%@» está só vinculado, então o arquivo dele fica onde está e não é apagado. Seus saves e opções são mantidos. Você pode trazê-lo de volta em Ajustes › Jogos e dados › Pastas vinculadas.",
+ "If you report this, share the EspressU report: Settings › System › Device report and logs.": "Se for relatar isso, compartilhe o relatório do EspressU: Ajustes › Sistema › Relatório do dispositivo e registros.",
+ "Pretendo online play won't work yet. Missing: %@. See Settings › Games & Data › Account.": "O jogo online com Pretendo ainda não vai funcionar. Falta: %@. Veja Ajustes › Jogos e dados › Conta.",
+ "There is no game data for this install yet. Tap Scrape now to get it.": "Ainda não há dados de jogo para esta instalação. Toque em «Buscar agora» para obtê-los."
 }

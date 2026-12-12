@@ -50,7 +50,7 @@
  "\"%@\" is a pipeline cache, not learned shaders. Use \"Import shader pipeline caches\" for it.": [
   "ShaderCacheImport.swift"
  ],
- "\"%@\" is only linked, so its file stays where it is and isn't deleted. Your saves and options are kept. You can bring it back from Settings > Library.": [
+ "\"%@\" is only linked, so its file stays where it is and isn't deleted. Your saves and options are kept. You can bring it back from Settings › Games & Data › Linked folders.": [
   "GameManager.swift"
  ],
  "\"%@\" is stored on a drive or folder EspressU can't reach right now. Connect the drive, then try again.": [
@@ -2186,7 +2186,7 @@
  "If aim feels backwards": [
   "Settings/MotionSettingsSection.swift"
  ],
- "If you report this, share the EspressU report: Settings > Diagnostics > Share EspressU report.": [
+ "If you report this, share the EspressU report: Settings › System › Device report and logs.": [
   "ContentView.swift"
  ],
  "Import": [
@@ -3595,7 +3595,7 @@
  "Pretendo is a community-run replacement for Nintendo's Wii U online services. Its server addresses are built in, so there's nothing to configure.\n\nNintendo's own servers have been shut down, so that option can't be selected.\n\nCustom works with a network_services.xml, the same file desktop Cemu reads. Add one under Custom servers below. It needs no linked account or otp.bin and seeprom.bin.\n\n": [
   "Settings/AccountSettingsSection.swift"
  ],
- "Pretendo online play won't work yet. Missing: %@. See Settings > Account.": [
+ "Pretendo online play won't work yet. Missing: %@. See Settings › Games & Data › Account.": [
   "OnlineReadiness.swift"
  ],
  "Pro Controller": [
@@ -4838,7 +4838,7 @@
  "There are no shader files for this game yet. Play it first.": [
   "GameShaderCacheSection.swift"
  ],
- "There is no game data for this install yet. Scrape it from Settings > Cover + data scraping, or here.": [
+ "There is no game data for this install yet. Tap Scrape now to get it.": [
   "GameInfoView.swift"
  ],
  "There's no save for this game yet. Play it once, then export.": [

@@ -15,7 +15,6 @@
  "\"%@\" is a learned-shader cache, not a pipeline cache. Use \"Import learned shaders\" for it.": "「%@」はパイプラインキャッシュではなく、学習済みシェーダーキャッシュです。「学習済みシェーダーを読み込む」を使用してください。",
  "\"%@\" is a pipeline cache from desktop Cemu. EspressU can't use those, only ones named ..._mtlpipeline.bin. Learned shaders from desktop Cemu can still be imported.": "「%@」はデスクトップ版 Cemu のパイプラインキャッシュです。EspressU では使用できません。使えるのは ..._mtlpipeline.bin という名前のものだけです。デスクトップ版 Cemu の学習済みシェーダーは読み込めます。",
  "\"%@\" is a pipeline cache, not learned shaders. Use \"Import shader pipeline caches\" for it.": "「%@」は学習済みシェーダーではなく、パイプラインキャッシュです。「シェーダーパイプラインキャッシュを読み込む」を使用してください。",
- "\"%@\" is only linked, so its file stays where it is and isn't deleted. Your saves and options are kept. You can bring it back from Settings > Library.": "「%@」はリンクされているだけなので、ファイルは元の場所に残り、削除されません。セーブデータとオプションは保持されます。設定 > ライブラリから元に戻せます。",
  "\"%@\" is stored on a drive or folder EspressU can't reach right now. Connect the drive, then try again.": "「%@」は EspressU が現在アクセスできないドライブまたはフォルダにあります。ドライブを接続してから、もう一度お試しください。",
  "\"%@\" isn't a Wii U game dump. A dump folder needs code, content and meta folders inside it, or an encrypted game folder: title.tmd and title.tik next to its .app files.": "「%@」は Wii U のゲームダンプではありません。ダンプフォルダには code、content、meta フォルダが必要です。暗号化されたゲームフォルダの場合は、.app ファイルと並んで title.tmd と title.tik が必要です。",
  "\"%@\" isn't a shader cache file, or it's damaged. Pick a .bin file from a Cemu or EspressU shaderCache folder.": "「%@」はシェーダーキャッシュファイルではないか、破損しています。Cemu または EspressU の shaderCache フォルダから .bin ファイルを選んでください。",
@@ -912,7 +911,6 @@
  "Press again to remove": "もう一度押すと削除します",
  "Pretendo Network": "Pretendo Network",
  "Pretendo is a community-run replacement for Nintendo's Wii U online services. Its server addresses are built in, so there's nothing to configure.\n\nNintendo's own servers have been shut down, so that option can't be selected.\n\nCustom works with a network_services.xml, the same file desktop Cemu reads. Add one under Custom servers below. It needs no linked account or otp.bin and seeprom.bin.\n\n": "Pretendoは、任天堂のWii Uオンラインサービスに代わる、コミュニティ運営のサービスです。サーバのアドレスは内蔵されているので、設定は不要です。\n\n任天堂自身のサーバは停止しているため、その選択肢は選べません。\n\nカスタムは、デスクトップ版Cemuが読み込むものと同じnetwork_services.xmlで動作します。下の「カスタムサーバ」で追加してください。リンクしたアカウントやotp.bin、seeprom.binは不要です。\n\n",
- "Pretendo online play won't work yet. Missing: %@. See Settings > Account.": "Pretendoでのオンラインプレイはまだ動作しません。不足：%@。設定 > アカウントを参照してください。",
  "Pro Controller": "Proコントローラ",
  "Product code": "製品コード",
  "Publisher": "発売元",
@@ -1226,7 +1224,6 @@
  "The zip uses a feature EspressU can't read (%@).": "zipに、EspressUが読み取れない機能（%@）が使われています。",
  "Theme music": "テーマ曲",
  "Theme music volume": "テーマ曲の音量",
- "There is no game data for this install yet. Scrape it from Settings > Cover + data scraping, or here.": "このインストールにはまだゲームデータがありません。設定 > カバーとデータの取得、またはここから取得してください。",
  "There's no save for this game yet. Play it once, then export.": "このゲームにはまだセーブデータがありません。一度プレイしてから書き出してください。",
  "These are independent projects, listed for information. EspressU doesn't host them, and there's no server address built in for them: import the network_services.xml their host gives you.\n\nPretendo Network is built in under Network Service, but it needs a Wii U's account and console files.": "これらは独立したプロジェクトで、情報として掲載しています。EspressUはそれらをホストせず、サーバアドレスも内蔵していません。運営元から提供されたnetwork_services.xmlを読み込んでください。\n\nPretendo Networkはネットワークサービスに内蔵されていますが、Wii Uのアカウントとコンソールファイルが必要です。",
  "They were saved when you switched to Basic. Keep defaults forgets them.": "「基本」に切り替えたときに保存されました。「初期設定のまま」にすると破棄されます。",
@@ -1446,7 +1443,6 @@
  "Hide touch controls with a controller": "コントローラー接続時にタッチコントロールを隠す",
  "Higher resolutions cost speed and memory.": "高い解像度は速度とメモリを消費します。",
  "ID %@": "ID %@",
- "If you report this, share the EspressU report: Settings > Diagnostics > Share EspressU report.": "これを報告する場合は、EspressU レポートを共有してください: 設定 > 診断 > EspressU レポートを共有。",
  "Import DLC": "DLC を読み込む",
  "Import a pairing file": "ペアリングファイルを読み込む",
  "Import update": "アップデートを読み込む",
@@ -1685,5 +1681,9 @@
  "Restart the device and try again.": "デバイスを再起動して、もう一度お試しください。",
  "Running the JIT script…": "JITスクリプトを実行中…",
  "The cached Developer Disk Image is gone. It's downloaded again the next time JIT switches on.": "キャッシュされたDeveloper Disk Imageを削除しました。次にJITがオンになるときに再ダウンロードされます。",
- "Your previous save was backed up first.": "以前のセーブデータは先にバックアップされています。"
+ "Your previous save was backed up first.": "以前のセーブデータは先にバックアップされています。",
+ "\"%@\" is only linked, so its file stays where it is and isn't deleted. Your saves and options are kept. You can bring it back from Settings › Games & Data › Linked folders.": "「%@」はリンクされているだけなので、ファイルは元の場所に残り、削除されません。セーブデータとオプションは保持されます。設定 › ゲームとデータ › リンクしたフォルダから元に戻せます。",
+ "If you report this, share the EspressU report: Settings › System › Device report and logs.": "これを報告する場合は、EspressU レポートを共有してください: 設定 › システム › デバイスレポートとログ。",
+ "Pretendo online play won't work yet. Missing: %@. See Settings › Games & Data › Account.": "Pretendoでのオンラインプレイはまだ動作しません。不足：%@。設定 › ゲームとデータ › アカウントを参照してください。",
+ "There is no game data for this install yet. Tap Scrape now to get it.": "このインストールにはまだゲームデータがありません。「今すぐ取得」をタップして取得してください。"
 }

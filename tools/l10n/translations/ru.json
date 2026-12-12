@@ -15,7 +15,6 @@
  "\"%@\" is a learned-shader cache, not a pipeline cache. Use \"Import learned shaders\" for it.": "«%@» — кэш изученных шейдеров, а не кэш конвейеров. Для него используйте «Импорт изученных шейдеров».",
  "\"%@\" is a pipeline cache from desktop Cemu. EspressU can't use those, only ones named ..._mtlpipeline.bin. Learned shaders from desktop Cemu can still be imported.": "«%@» — кэш конвейеров от настольного Cemu. EspressU не может их использовать, только файлы с именем ..._mtlpipeline.bin. Изученные шейдеры от настольного Cemu по-прежнему можно импортировать.",
  "\"%@\" is a pipeline cache, not learned shaders. Use \"Import shader pipeline caches\" for it.": "«%@» — кэш конвейеров, а не изученные шейдеры. Для него используйте «Импорт кэшей конвейеров шейдеров».",
- "\"%@\" is only linked, so its file stays where it is and isn't deleted. Your saves and options are kept. You can bring it back from Settings > Library.": "«%@» только связана, поэтому её файл остаётся на месте и не удаляется. Ваши сохранения и параметры остаются. Вернуть её можно в «Настройки» > «Библиотека».",
  "\"%@\" is stored on a drive or folder EspressU can't reach right now. Connect the drive, then try again.": "«%@» хранится на диске или в папке, до которых EspressU сейчас не может добраться. Подключите диск и повторите.",
  "\"%@\" isn't a Wii U game dump. A dump folder needs code, content and meta folders inside it, or an encrypted game folder: title.tmd and title.tik next to its .app files.": "«%@» не является дампом игры Wii U. В папке дампа должны быть папки code, content и meta либо это должна быть зашифрованная папка игры: title.tmd и title.tik рядом с файлами .app.",
  "\"%@\" isn't a shader cache file, or it's damaged. Pick a .bin file from a Cemu or EspressU shaderCache folder.": "«%@» не является файлом кэша шейдеров или повреждён. Выберите файл .bin из папки shaderCache Cemu или EspressU.",
@@ -912,7 +911,6 @@
  "Press again to remove": "Нажмите ещё раз, чтобы удалить",
  "Pretendo Network": "Pretendo Network",
  "Pretendo is a community-run replacement for Nintendo's Wii U online services. Its server addresses are built in, so there's nothing to configure.\n\nNintendo's own servers have been shut down, so that option can't be selected.\n\nCustom works with a network_services.xml, the same file desktop Cemu reads. Add one under Custom servers below. It needs no linked account or otp.bin and seeprom.bin.\n\n": "Pretendo — созданная сообществом замена онлайн-сервисов Nintendo для Wii U. Адреса его серверов встроены, так что настраивать ничего не нужно.\n\nСерверы самой Nintendo отключены, поэтому этот вариант выбрать нельзя.\n\nВариант «Свой» работает с network_services.xml — тем же файлом, который читает настольный Cemu. Добавьте его в разделе «Свои серверы» ниже. Привязанная учётная запись, otp.bin и seeprom.bin не нужны.\n\n",
- "Pretendo online play won't work yet. Missing: %@. See Settings > Account.": "Игра по сети через Pretendo пока не заработает. Отсутствует: %@. См. «Настройки» > «Учётная запись».",
  "Pro Controller": "Pro Controller",
  "Product code": "Код продукта",
  "Publisher": "Издатель",
@@ -1226,7 +1224,6 @@
  "The zip uses a feature EspressU can't read (%@).": "Zip использует функцию, которую EspressU не может прочитать (%@).",
  "Theme music": "Тематическая музыка",
  "Theme music volume": "Громкость тематической музыки",
- "There is no game data for this install yet. Scrape it from Settings > Cover + data scraping, or here.": "Для этой установки пока нет данных об играх. Загрузите их в «Настройки» > «Обложки и данные» или здесь.",
  "There's no save for this game yet. Play it once, then export.": "Для этой игры пока нет сохранения. Сыграйте один раз, затем экспортируйте.",
  "These are independent projects, listed for information. EspressU doesn't host them, and there's no server address built in for them: import the network_services.xml their host gives you.\n\nPretendo Network is built in under Network Service, but it needs a Wii U's account and console files.": "Это независимые проекты, перечисленные для информации. EspressU не размещает их, и для них нет встроенного адреса сервера: импортируйте network_services.xml, который даст их хост.\n\nPretendo Network встроен в раздел «Сетевая служба», но ему нужны учётная запись и файлы консоли Wii U.",
  "They were saved when you switched to Basic. Keep defaults forgets them.": "Они были сохранены, когда вы переключились на «Базовый». «Оставить по умолчанию» их забывает.",
@@ -1446,7 +1443,6 @@
  "Hide touch controls with a controller": "Скрывать сенсорное управление при подключённом контроллере",
  "Higher resolutions cost speed and memory.": "Высокие разрешения снижают скорость и расходуют память.",
  "ID %@": "ID %@",
- "If you report this, share the EspressU report: Settings > Diagnostics > Share EspressU report.": "Если вы сообщаете об этом, поделитесь отчётом EspressU: Настройки > Диагностика > Поделиться отчётом EspressU.",
  "Import DLC": "Импортировать DLC",
  "Import a pairing file": "Импортировать файл сопряжения",
  "Import update": "Импортировать обновление",
@@ -1685,5 +1681,9 @@
  "Restart the device and try again.": "Перезагрузите устройство и попробуйте снова.",
  "Running the JIT script…": "Выполняется скрипт JIT…",
  "The cached Developer Disk Image is gone. It's downloaded again the next time JIT switches on.": "Кэшированный Developer Disk Image удалён. Он будет загружен снова при следующем включении JIT.",
- "Your previous save was backed up first.": "Предыдущее сохранение было сначала скопировано в резерв."
+ "Your previous save was backed up first.": "Предыдущее сохранение было сначала скопировано в резерв.",
+ "\"%@\" is only linked, so its file stays where it is and isn't deleted. Your saves and options are kept. You can bring it back from Settings › Games & Data › Linked folders.": "«%@» только связана, поэтому её файл остаётся на месте и не удаляется. Ваши сохранения и параметры остаются. Вернуть её можно в Настройки › Игры и данные › Связанные папки.",
+ "If you report this, share the EspressU report: Settings › System › Device report and logs.": "Если вы сообщаете об этом, поделитесь отчётом EspressU: Настройки › Система › Отчёт об устройстве и журналы.",
+ "Pretendo online play won't work yet. Missing: %@. See Settings › Games & Data › Account.": "Игра по сети через Pretendo пока не заработает. Отсутствует: %@. См. Настройки › Игры и данные › Учётная запись.",
+ "There is no game data for this install yet. Tap Scrape now to get it.": "Для этой установки пока нет данных об игре. Нажмите «Загрузить сейчас», чтобы получить их."
 }

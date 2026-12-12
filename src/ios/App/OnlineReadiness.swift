@@ -45,6 +45,6 @@ enum OnlineReadiness {
         let missing = missingItems(accountId: accountId)
         guard !missing.isEmpty else { return nil }
         noticeShown = true
-        return locf("Pretendo online play won't work yet. Missing: %@. See Settings > Account.", list(missing))
+        return locf("Pretendo online play won't work yet. Missing: %@. See Settings › Games & Data › Account.", list(missing))
     }
 }
