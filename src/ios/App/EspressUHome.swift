@@ -534,7 +534,7 @@ struct EspressUHomeScreen<Lead: View, GameMenu: View>: View {
                                 .accessibilityHidden(true)
                         }
                     }
-                    Text("\(center + 1) of \(games.count)" + (game.region.map { "  ·  \($0)" } ?? ""))
+                    Text(locf("%@ of %@", center + 1, games.count) + (game.region.map { "  ·  \($0)" } ?? ""))
                         .font(.subheadline.weight(.semibold))
                         .foregroundColor(EspressUTheme.brownMid)
                         .monospacedDigit()

@@ -1723,5 +1723,6 @@
  "Red": "Rosso",
  "Released": "Uscita",
  "White": "Bianco",
- "Yellow": "Giallo"
+ "Yellow": "Giallo",
+ "%@ of %@": "%@ di %@"
 }

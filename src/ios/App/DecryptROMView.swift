@@ -142,7 +142,7 @@ struct DecryptROMView: View {
             }
         }
         .buttonStyle(ScreenCardButtonStyle())
-        .accessibilityLabel("\(title). \(detail)")
+        .accessibilityLabel(loc(title) + ". " + loc(detail))
     }
 
     private func decryptingBody(_ chosenFormat: DecryptFormat) -> some View {
