@@ -1730,5 +1730,8 @@
  "Compress textures on the GPU": "Сжимать текстуры на GPU",
  "Lets the GPU keep game textures compressed without loss, which saves memory bandwidth. Takes effect the next time a game starts.": "GPU хранит текстуры игры в сжатом виде без потерь, что экономит пропускную способность памяти. Вступает в силу при следующем запуске игры.",
  "Hold back when the GPU is full": "Сдерживаться при полной загрузке GPU",
- "While the game keeps the GPU fully busy, frame generation adds only one picture between two real frames, so the game keeps more GPU time for itself.": "Пока игра полностью загружает GPU, генерация кадров добавляет только одно изображение между двумя настоящими кадрами, чтобы игре оставалось больше времени GPU."
+ "While the game keeps the GPU fully busy, frame generation adds only one picture between two real frames, so the game keeps more GPU time for itself.": "Пока игра полностью загружает GPU, генерация кадров добавляет только одно изображение между двумя настоящими кадрами, чтобы игре оставалось больше времени GPU.",
+ "No settings match “%@”.": "Нет настроек по запросу «%@».",
+ "Search results": "Результаты поиска",
+ "Search settings": "Поиск в настройках"
 }

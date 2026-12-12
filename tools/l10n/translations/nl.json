@@ -1730,5 +1730,8 @@
  "Compress textures on the GPU": "Texturen comprimeren op de GPU",
  "Lets the GPU keep game textures compressed without loss, which saves memory bandwidth. Takes effect the next time a game starts.": "Laat de GPU speltexturen verliesvrij gecomprimeerd houden, wat geheugenbandbreedte bespaart. Werkt bij de volgende keer dat een spel start.",
  "Hold back when the GPU is full": "Inhouden als de GPU vol is",
- "While the game keeps the GPU fully busy, frame generation adds only one picture between two real frames, so the game keeps more GPU time for itself.": "Zolang het spel de GPU volledig bezighoudt, voegt framegeneratie maar één beeld toe tussen twee echte beelden, zodat het spel meer GPU-tijd overhoudt."
+ "While the game keeps the GPU fully busy, frame generation adds only one picture between two real frames, so the game keeps more GPU time for itself.": "Zolang het spel de GPU volledig bezighoudt, voegt framegeneratie maar één beeld toe tussen twee echte beelden, zodat het spel meer GPU-tijd overhoudt.",
+ "No settings match “%@”.": "Geen instelling komt overeen met „%@”.",
+ "Search results": "Zoekresultaten",
+ "Search settings": "Instellingen doorzoeken"
 }
