@@ -200,7 +200,7 @@ private struct EmulatedDeviceSlotsSection: View {
                             Text(loc(device.slotLabels[slot]))
                                 .font(.subheadline.weight(.semibold))
                             Text(loc(occupied ? name(at: slot) : "Empty"))
-                                .font(.system(size: 12))
+                                .font(.caption)
                                 .foregroundColor(EspressUTheme.secondaryText)
                         }
 
@@ -342,7 +342,7 @@ private struct CreateEmulatedFigureView: View {
                 if device == .dimensions {
                     Section {
                         Text("Use figure ID 0 to create a blank vehicle or gadget tag for the game to write.")
-                            .font(.system(size: 12))
+                            .font(.caption)
                             .foregroundColor(EspressUTheme.secondaryText)
                     }
                 }
@@ -456,7 +456,7 @@ private struct EmulatedFigurePicker: View {
                                         .font(.subheadline.weight(.semibold))
                                         .foregroundColor(EspressUTheme.brownDarkest)
                                     Text(locf("ID %@", figure.figureID))
-                                        .font(.system(size: 12))
+                                        .font(.caption)
                                         .foregroundColor(EspressUTheme.secondaryText)
                                         .monospacedDigit()
                                 }
