@@ -101,6 +101,8 @@ targets:
         script: |
           "$SRCROOT/../../ci/copy-bundle-data.sh"
 
+    scheme:
+      gatherCoverageData: false
 
   StikJITHelper:
     type: app-extension
@@ -124,23 +126,3 @@ targets:
         APPLICATION_EXTENSION_API_ONLY: 'YES'
         SKIP_INSTALL: 'YES'
         LD_RUNPATH_SEARCH_PATHS: '$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks'
-
-schemes:
-  EspressU:
-    build:
-      targets:
-        EspressU: all
-    run:
-      config: Debug
-      # Run from Xcode without attaching the debugger: lldb-rpc-server takes several GB with the Cemu framework.
-      # Tick Debug executable in the scheme again when you need breakpoints.
-      debugEnabled: false
-    test:
-      config: Debug
-      gatherCoverageData: false
-    profile:
-      config: Release
-    analyze:
-      config: Debug
-    archive:
-      config: Release
