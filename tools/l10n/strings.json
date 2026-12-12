@@ -1087,6 +1087,9 @@
   "CoverArtPickerView.swift",
   "EspressUCoverPicker.swift"
  ],
+ "Couldn't clear the slot": [
+  "extra_strings.txt"
+ ],
  "Couldn't copy that file into Documents/Emulated Devices.": [
   "EmulatedDevicesView.swift"
  ],
@@ -1153,9 +1156,15 @@
   "CoverArtPickerView.swift",
   "EspressUCoverPicker.swift"
  ],
+ "Couldn't load the figure": [
+  "extra_strings.txt"
+ ],
  "Couldn't make that server active: %@": [
   "CustomServers.swift",
   "Settings/EspressUSettingsControlsPages.swift"
+ ],
+ "Couldn't move the figure": [
+  "extra_strings.txt"
  ],
  "Couldn't open the GameTDB database.": [
   "GameDataStore.swift"
@@ -1541,9 +1550,6 @@
  ],
  "Enter this PIN in Settings: %@": [
   "DevicePairing.swift"
- ],
- "Error": [
-  "EmulatedDevicesView.swift"
  ],
  "Espress": [
   "ContentView.swift"
