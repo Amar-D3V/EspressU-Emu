@@ -1723,5 +1723,6 @@
  "Red": "Rood",
  "Released": "Uitgebracht",
  "White": "Wit",
- "Yellow": "Geel"
+ "Yellow": "Geel",
+ "%@ of %@": "%@ van %@"
 }

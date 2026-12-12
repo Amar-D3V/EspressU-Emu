@@ -136,6 +136,9 @@
  "%@ keys loaded for encrypted dumps (.wud, .wux).": [
   "Onboarding/EspressUOnboarding.swift"
  ],
+ "%@ of %@": [
+  "EspressUHome.swift"
+ ],
  "%@ of 10 characters used": [
   "CreateAccountView.swift"
  ],
