@@ -1229,6 +1229,7 @@ namespace {
         uint32_t renderPassesStarted = 0;
         uint32_t earlyTextureUploads = 0;
         uint32_t imageCopyNotTouchingPass = 0, passReturnsToPrevious = 0;
+        uint32_t imageCopyIntoAttachment = 0, imageCopyFromAttachment = 0, imageCopyBeforeFirstDraw = 0;
         uint32_t deferredImageCopies = 0, deferredImageCopyBatches = 0;
         uint32_t mergedTextureClears = 0, standaloneTextureClears = 0;
         uint64_t guestWaitTimestampNs = 0, guestWaitVsyncNs = 0, guestWaitFlipNs = 0;
@@ -1275,6 +1276,9 @@ namespace {
         s.renderPassesStarted = c.renderPassesStarted.load(std::memory_order_relaxed);
         s.earlyTextureUploads = c.earlyTextureUploads.load(std::memory_order_relaxed);
         s.imageCopyNotTouchingPass = c.imageCopyNotTouchingPass.load(std::memory_order_relaxed);
+        s.imageCopyIntoAttachment = c.imageCopyIntoAttachment.load(std::memory_order_relaxed);
+        s.imageCopyFromAttachment = c.imageCopyFromAttachment.load(std::memory_order_relaxed);
+        s.imageCopyBeforeFirstDraw = c.imageCopyBeforeFirstDraw.load(std::memory_order_relaxed);
         s.deferredImageCopies = c.deferredImageCopies.load(std::memory_order_relaxed);
         s.deferredImageCopyBatches = c.deferredImageCopyBatches.load(std::memory_order_relaxed);
         s.mergedTextureClears = c.mergedTextureClears.load(std::memory_order_relaxed);
@@ -1500,8 +1504,12 @@ namespace {
                     (double)(b.guestWaitTimestampNs - a.guestWaitTimestampNs) / 1e6 / frames, (double)(b.guestWaitVsyncNs - a.guestWaitVsyncNs) / 1e6 / frames,
                     (double)(b.guestWaitFlipNs - a.guestWaitFlipNs) / 1e6 / frames, waits.empty() ? std::string("none") : waits);
             }
-            cemuLog_log(LogType::Force, "perf passes detail: image copies not touching the open pass {:.0f}/frame | new passes returning to the attachments of the pass before last {:.0f}/frame",
-                (double)(b.imageCopyNotTouchingPass - a.imageCopyNotTouchingPass) / frames, (double)(b.passReturnsToPrevious - a.passReturnsToPrevious) / frames);
+            cemuLog_log(LogType::Force, "perf passes detail: image copies not touching the open pass {:.0f}/frame, into an attachment {:.1f}, only out of one {:.1f}, before the first draw {:.1f} | new passes returning to the attachments of the pass before last {:.0f}/frame",
+                (double)(b.imageCopyNotTouchingPass - a.imageCopyNotTouchingPass) / frames,
+                (double)(b.imageCopyIntoAttachment - a.imageCopyIntoAttachment) / frames,
+                (double)(b.imageCopyFromAttachment - a.imageCopyFromAttachment) / frames,
+                (double)(b.imageCopyBeforeFirstDraw - a.imageCopyBeforeFirstDraw) / frames,
+                (double)(b.passReturnsToPrevious - a.passReturnsToPrevious) / frames);
             if (const uint32_t copies = b.deferredImageCopies - a.deferredImageCopies)
             {
                 const uint32_t batches = b.deferredImageCopyBatches - a.deferredImageCopyBatches;

@@ -1966,14 +1966,32 @@ void MetalRenderer::texture_copyImageSubData(LatteTexture* src, sint32 srcMip, s
     bool defer = false;
     if (m_gameRenderPass && m_state.m_lastUsedFBO.m_fbo)
     {
-        bool touches = false;
+        bool readsAttachment = false;
+        bool writesAttachment = false;
         auto* fbo = m_state.m_lastUsedFBO.m_fbo;
+        const auto note = [&](LatteTextureView* view) {
+            if (!view)
+                return;
+            readsAttachment |= view->baseTexture == src;
+            writesAttachment |= view->baseTexture == dst;
+        };
         for (uint8 i = 0; i < LATTE_NUM_COLOR_TARGET; i++)
-            if (fbo->colorBuffer[i].texture && (fbo->colorBuffer[i].texture->baseTexture == src || fbo->colorBuffer[i].texture->baseTexture == dst))
-                touches = true;
-        if (fbo->depthBuffer.texture && (fbo->depthBuffer.texture->baseTexture == src || fbo->depthBuffer.texture->baseTexture == dst))
-            touches = true;
-        if (!touches)
+            note(fbo->colorBuffer[i].texture);
+        note(fbo->depthBuffer.texture);
+        const bool touches = readsAttachment || writesAttachment;
+        if (touches)
+        {
+            // Which side ties the copy to the pass decides what could keep the pass open: a copy into an attachment
+            // could become a draw inside the pass, a copy out of one cannot.
+            auto& telemetry = PerfTelemetry::Get();
+            if (writesAttachment)
+                telemetry.imageCopyIntoAttachment.fetch_add(1, std::memory_order_relaxed);
+            else
+                telemetry.imageCopyFromAttachment.fetch_add(1, std::memory_order_relaxed);
+            if (m_state.m_isFirstDrawInRenderPass)
+                telemetry.imageCopyBeforeFirstDraw.fetch_add(1, std::memory_order_relaxed);
+        }
+        else
         {
             PerfTelemetry::Get().imageCopyNotTouchingPass.fetch_add(1, std::memory_order_relaxed);
             constexpr size_t maxPendingCopies = 32;

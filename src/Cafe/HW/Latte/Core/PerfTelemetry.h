@@ -39,6 +39,11 @@ namespace PerfTelemetry
 		std::atomic<uint32_t> renderPassesStarted{0};
 		std::atomic<uint32_t> earlyTextureUploads{0};
 		std::atomic<uint32_t> imageCopyNotTouchingPass{0};
+		// Image copies that had to end the open pass: into one of its attachments, only out of one, and how many of
+		// them came before the pass's first draw.
+		std::atomic<uint32_t> imageCopyIntoAttachment{0};
+		std::atomic<uint32_t> imageCopyFromAttachment{0};
+		std::atomic<uint32_t> imageCopyBeforeFirstDraw{0};
 		std::atomic<uint32_t> deferredImageCopies{0};
 		std::atomic<uint32_t> deferredImageCopyBatches{0};
 		std::atomic<uint32_t> mergedTextureClears{0};
