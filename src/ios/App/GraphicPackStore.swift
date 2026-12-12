@@ -562,7 +562,7 @@ final class GraphicPackStore: NSObject, ObservableObject {
 
         var errorDescription: String? {
             switch self {
-            case .noPacks: return "No graphic pack found. A pack is a folder with a rules.txt file in it; pick that folder, a folder of packs, or a zip of either."
+            case .noPacks: return loc("No graphic pack found. A pack is a folder with a rules.txt file in it; pick that folder, a folder of packs, or a zip of either.")
             case .gameRunning: return loc("A game is running. Close it before importing packs.")
             }
         }

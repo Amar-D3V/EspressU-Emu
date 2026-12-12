@@ -58,13 +58,13 @@ enum SettingsCategory: Int, CaseIterable, Identifiable {
 
     var icon: String {
         switch self {
-        case .jit:         return loc("bolt.fill")
-        case .performance: return loc("speedometer")
-        case .graphics:    return loc("photo.on.rectangle")
-        case .controls:    return loc("gamecontroller.fill")
-        case .screenSound: return loc("speaker.wave.2.fill")
-        case .gamesData:   return loc("folder.fill")
-        case .system:      return loc("gearshape.fill")
+        case .jit:         return "bolt.fill"
+        case .performance: return "speedometer"
+        case .graphics:    return "photo.on.rectangle"
+        case .controls:    return "gamecontroller.fill"
+        case .screenSound: return "speaker.wave.2.fill"
+        case .gamesData:   return "folder.fill"
+        case .system:      return "gearshape.fill"
         }
     }
 }
