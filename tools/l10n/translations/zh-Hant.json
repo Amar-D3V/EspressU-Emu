@@ -1741,5 +1741,9 @@
  "The screenshot could not be saved to Photos.": "無法將截圖儲存到「照片」。",
  "The screenshot could not be taken.": "無法截圖。",
  "Vibration": "震動",
- "When the game rumbles the GamePad, your controller vibrates, or this device when you play with touch controls.": "遊戲讓 GamePad 震動時，你的控制器會震動；使用觸控操作時則由本裝置震動。"
+ "When the game rumbles the GamePad, your controller vibrates, or this device when you play with touch controls.": "遊戲讓 GamePad 震動時，你的控制器會震動；使用觸控操作時則由本裝置震動。",
+ "Continue Playing": "繼續遊戲",
+ "Opens EspressU and starts a game from your library.": "打開 EspressU 並啟動遊戲庫中的遊戲。",
+ "Opens EspressU and starts the game you played last.": "打開 EspressU 並啟動你上次玩的遊戲。",
+ "Play Game": "開始遊戲"
 }

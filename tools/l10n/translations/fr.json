@@ -1741,5 +1741,9 @@
  "The screenshot could not be saved to Photos.": "Impossible d’enregistrer la capture dans Photos.",
  "The screenshot could not be taken.": "Impossible de prendre la capture.",
  "Vibration": "Vibration",
- "When the game rumbles the GamePad, your controller vibrates, or this device when you play with touch controls.": "Quand le jeu fait vibrer le GamePad, votre manette vibre, ou cet appareil si vous jouez avec les commandes tactiles."
+ "When the game rumbles the GamePad, your controller vibrates, or this device when you play with touch controls.": "Quand le jeu fait vibrer le GamePad, votre manette vibre, ou cet appareil si vous jouez avec les commandes tactiles.",
+ "Continue Playing": "Reprendre la partie",
+ "Opens EspressU and starts a game from your library.": "Ouvre EspressU et lance un jeu de votre bibliothèque.",
+ "Opens EspressU and starts the game you played last.": "Ouvre EspressU et lance le dernier jeu auquel vous avez joué.",
+ "Play Game": "Lancer un jeu"
 }

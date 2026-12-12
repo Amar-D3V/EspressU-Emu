@@ -1741,5 +1741,9 @@
  "The screenshot could not be saved to Photos.": "De schermafbeelding kon niet in Foto’s worden bewaard.",
  "The screenshot could not be taken.": "De schermafbeelding kon niet worden gemaakt.",
  "Vibration": "Trillen",
- "When the game rumbles the GamePad, your controller vibrates, or this device when you play with touch controls.": "Als het spel de GamePad laat trillen, trilt je controller, of dit apparaat als je met aanraakbediening speelt."
+ "When the game rumbles the GamePad, your controller vibrates, or this device when you play with touch controls.": "Als het spel de GamePad laat trillen, trilt je controller, of dit apparaat als je met aanraakbediening speelt.",
+ "Continue Playing": "Verder spelen",
+ "Opens EspressU and starts a game from your library.": "Opent EspressU en start een spel uit je bibliotheek.",
+ "Opens EspressU and starts the game you played last.": "Opent EspressU en start het spel dat je het laatst speelde.",
+ "Play Game": "Spel starten"
 }

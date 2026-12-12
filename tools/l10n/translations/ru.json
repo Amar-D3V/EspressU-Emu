@@ -1741,5 +1741,9 @@
  "The screenshot could not be saved to Photos.": "Не удалось сохранить снимок экрана в «Фото».",
  "The screenshot could not be taken.": "Не удалось сделать снимок экрана.",
  "Vibration": "Вибрация",
- "When the game rumbles the GamePad, your controller vibrates, or this device when you play with touch controls.": "Когда игра включает вибрацию GamePad, вибрирует ваш контроллер, а при сенсорном управлении это устройство."
+ "When the game rumbles the GamePad, your controller vibrates, or this device when you play with touch controls.": "Когда игра включает вибрацию GamePad, вибрирует ваш контроллер, а при сенсорном управлении это устройство.",
+ "Continue Playing": "Продолжить игру",
+ "Opens EspressU and starts a game from your library.": "Открывает EspressU и запускает игру из вашей библиотеки.",
+ "Opens EspressU and starts the game you played last.": "Открывает EspressU и запускает игру, в которую вы играли последней.",
+ "Play Game": "Запустить игру"
 }

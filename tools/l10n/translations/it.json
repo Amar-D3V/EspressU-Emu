@@ -1741,5 +1741,9 @@
  "The screenshot could not be saved to Photos.": "Impossibile salvare l’istantanea in Foto.",
  "The screenshot could not be taken.": "Impossibile scattare l’istantanea.",
  "Vibration": "Vibrazione",
- "When the game rumbles the GamePad, your controller vibrates, or this device when you play with touch controls.": "Quando il gioco fa vibrare il GamePad, vibra il controller, oppure questo dispositivo se giochi con i controlli touch."
+ "When the game rumbles the GamePad, your controller vibrates, or this device when you play with touch controls.": "Quando il gioco fa vibrare il GamePad, vibra il controller, oppure questo dispositivo se giochi con i controlli touch.",
+ "Continue Playing": "Continua a giocare",
+ "Opens EspressU and starts a game from your library.": "Apre EspressU e avvia un gioco della tua libreria.",
+ "Opens EspressU and starts the game you played last.": "Apre EspressU e avvia l’ultimo gioco a cui hai giocato.",
+ "Play Game": "Avvia gioco"
 }

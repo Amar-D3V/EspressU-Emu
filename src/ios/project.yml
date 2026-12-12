@@ -27,7 +27,7 @@ settings:
     - '$(SRCROOT)/../../build-ios/out'
   LD_RUNPATH_SEARCH_PATHS: '$(inherited) @executable_path/Frameworks'
   GENERATE_INFOPLIST_FILE: 'YES'
-  # Neither target declares App Intents; skip the unused metadata extraction step.
+  # Only the app declares App Intents (Siri and Shortcuts); the other targets skip the metadata extraction step.
   LM_SKIP_METADATA_EXTRACTION: 'YES'
   INFOPLIST_FILE: 'Info-AlternateIcons.plist'
   ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -78,6 +78,7 @@ targets:
 
     settings:
       base:
+        LM_SKIP_METADATA_EXTRACTION: 'NO'
         HEADER_SEARCH_PATHS:
           - '$(inherited)'
           - '$(SRCROOT)/../../dependencies/idevice'

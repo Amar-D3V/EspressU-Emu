@@ -7,6 +7,9 @@
 """Build src/ios/Resources/Localizable.xcstrings from tools/l10n/strings.json and
 tools/l10n/translations/<lang>.json (English text -> translation).
 
+It also builds src/ios/Resources/AppShortcuts.xcstrings, the Siri phrases, from tools/l10n/app_shortcuts.json
+(English phrase -> language -> phrase; each phrase keeps ${applicationName} and its parameters).
+
 Usage: python3 tools/l10n/build_catalog.py
 Run extract_strings.py first when UI texts changed. Missing translations show English.
 The file is written the way Xcode writes it ("key" : value) and keeps the order of the texts already in
@@ -16,6 +19,18 @@ import glob, json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "..", "src", "ios", "Resources", "Localizable.xcstrings")
+SHORTCUTS_OUT = os.path.join(HERE, "..", "..", "src", "ios", "Resources", "AppShortcuts.xcstrings")
+
+
+def build_app_shortcuts():
+    phrases = json.load(open(os.path.join(HERE, "app_shortcuts.json"), encoding="utf-8"))
+    catalog = {"sourceLanguage": "en", "strings": {}, "version": "1.0"}
+    for key in sorted(phrases, key=str.casefold):
+        catalog["strings"][key] = {"extractionState": "manual", "localizations": {
+            lang: {"stringUnit": {"state": "translated", "value": value}} for lang, value in sorted(phrases[key].items())}}
+    with open(SHORTCUTS_OUT, "w", encoding="utf-8") as f:
+        json.dump(catalog, f, ensure_ascii=False, indent=2, separators=(",", " : "))
+        f.write("\n")
 
 def ordered_keys(strings):
     """The texts in the order the current catalog has them (Xcode's own order), new texts inserted before
@@ -54,6 +69,7 @@ def main():
     for lang, table in langs.items():
         done = sum(1 for k in strings if table.get(k))
         print(f"{lang}: {done}/{len(strings)}")
+    build_app_shortcuts()
 
 if __name__ == "__main__":
     main()

@@ -1,0 +1,67 @@
+{
+ "Play ${game} in ${applicationName}": {
+  "de": "Spiele ${game} in ${applicationName}",
+  "es": "Juega a ${game} en ${applicationName}",
+  "fr": "Joue à ${game} dans ${applicationName}",
+  "it": "Gioca a ${game} in ${applicationName}",
+  "ja": "${applicationName}で${game}をプレイ",
+  "ko": "${applicationName}에서 ${game} 플레이",
+  "nl": "Speel ${game} in ${applicationName}",
+  "pt-BR": "Jogar ${game} no ${applicationName}",
+  "ru": "Играть в ${game} в ${applicationName}",
+  "zh-Hans": "在${applicationName}中玩${game}",
+  "zh-Hant": "在${applicationName}中玩${game}"
+ },
+ "Start ${game} in ${applicationName}": {
+  "de": "Starte ${game} in ${applicationName}",
+  "es": "Inicia ${game} en ${applicationName}",
+  "fr": "Lance ${game} dans ${applicationName}",
+  "it": "Avvia ${game} in ${applicationName}",
+  "ja": "${applicationName}で${game}を起動",
+  "ko": "${applicationName}에서 ${game} 시작",
+  "nl": "Start ${game} in ${applicationName}",
+  "pt-BR": "Iniciar ${game} no ${applicationName}",
+  "ru": "Запусти ${game} в ${applicationName}",
+  "zh-Hans": "在${applicationName}中启动${game}",
+  "zh-Hant": "在${applicationName}中啟動${game}"
+ },
+ "Play ${game} with ${applicationName}": {
+  "de": "Spiele ${game} mit ${applicationName}",
+  "es": "Juega a ${game} con ${applicationName}",
+  "fr": "Joue à ${game} avec ${applicationName}",
+  "it": "Gioca a ${game} con ${applicationName}",
+  "ja": "${applicationName}を使って${game}をプレイ",
+  "ko": "${applicationName}로 ${game} 플레이",
+  "nl": "Speel ${game} met ${applicationName}",
+  "pt-BR": "Jogar ${game} com o ${applicationName}",
+  "ru": "Играть в ${game} через ${applicationName}",
+  "zh-Hans": "用${applicationName}玩${game}",
+  "zh-Hant": "用${applicationName}玩${game}"
+ },
+ "Continue playing in ${applicationName}": {
+  "de": "Weiterspielen mit ${applicationName}",
+  "es": "Seguir jugando en ${applicationName}",
+  "fr": "Reprendre la partie dans ${applicationName}",
+  "it": "Continua a giocare in ${applicationName}",
+  "ja": "${applicationName}で続きをプレイ",
+  "ko": "${applicationName}에서 이어서 플레이",
+  "nl": "Verder spelen in ${applicationName}",
+  "pt-BR": "Continuar jogando no ${applicationName}",
+  "ru": "Продолжить игру в ${applicationName}",
+  "zh-Hans": "在${applicationName}中继续游戏",
+  "zh-Hant": "在${applicationName}中繼續遊戲"
+ },
+ "Resume my game in ${applicationName}": {
+  "de": "Setze mein Spiel in ${applicationName} fort",
+  "es": "Reanuda mi juego en ${applicationName}",
+  "fr": "Reprends mon jeu dans ${applicationName}",
+  "it": "Riprendi il mio gioco in ${applicationName}",
+  "ja": "${applicationName}でゲームを再開",
+  "ko": "${applicationName}에서 내 게임 재개",
+  "nl": "Hervat mijn spel in ${applicationName}",
+  "pt-BR": "Retomar meu jogo no ${applicationName}",
+  "ru": "Продолжи мою игру в ${applicationName}",
+  "zh-Hans": "在${applicationName}中恢复我的游戏",
+  "zh-Hant": "在${applicationName}中恢復我的遊戲"
+ }
+}
