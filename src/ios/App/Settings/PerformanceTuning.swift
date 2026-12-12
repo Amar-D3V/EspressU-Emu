@@ -19,6 +19,10 @@ enum PerformanceTuning {
     /// the frame's, so loading them does not end the open render pass (MetalRenderer early uploads).
     static let earlyTextureUploadsKey = "espressu.tuning.earlyTextureUploads"
     static let earlyTextureUploadsDefault = true
+    /// Experimental > Compress textures on the GPU: guest textures are created so Apple GPUs can keep them losslessly
+    /// compressed (no pixel format view usage). Applies to textures created after the change.
+    static let losslessTextureCompressionKey = "espressu.tuning.losslessTextureCompression"
+    static let losslessTextureCompressionDefault = true
     static let padLowResolutionKey = "espressu.tuning.padLowResolution"
     static let padLowResolutionDefault = false
     /// "Logs" in Device report and logs: a summary line in the EspressU report every few seconds.
@@ -30,6 +34,7 @@ enum PerformanceTuning {
             AdvancedSetting(frameGenerationKey, frameGenerationDefault),
             AdvancedSetting(asyncTexturesKey, asyncTexturesDefault),
             AdvancedSetting(earlyTextureUploadsKey, earlyTextureUploadsDefault),
+            AdvancedSetting(losslessTextureCompressionKey, losslessTextureCompressionDefault),
             AdvancedSetting(padLowResolutionKey, padLowResolutionDefault),
             AdvancedSetting(logsKey, logsDefault),
         ]
@@ -47,6 +52,8 @@ enum PerformanceTuning {
                                bool(asyncTexturesKey, asyncTexturesDefault) ? 1 : 0)
         cemu_bridge_set_tuning(CEMU_BRIDGE_TUNING_EARLY_TEXTURE_UPLOADS,
                                bool(earlyTextureUploadsKey, earlyTextureUploadsDefault) ? 1 : 0)
+        cemu_bridge_set_tuning(CEMU_BRIDGE_TUNING_LOSSLESS_TEXTURE_COMPRESSION,
+                               bool(losslessTextureCompressionKey, losslessTextureCompressionDefault) ? 1 : 0)
         cemu_bridge_set_tuning(CEMU_BRIDGE_TUNING_PAD_LOW_RESOLUTION,
                                bool(padLowResolutionKey, padLowResolutionDefault) ? 1 : 0)
         cemu_bridge_set_tuning(CEMU_BRIDGE_TUNING_DIAGNOSTICS_LOG,
@@ -58,6 +65,7 @@ enum PerformanceTuning {
         cemu_bridge_set_tuning(CEMU_BRIDGE_TUNING_FRAME_GENERATION, frameGenerationDefault ? 1 : 0)
         cemu_bridge_set_tuning(CEMU_BRIDGE_TUNING_ASYNC_TEXTURES, asyncTexturesDefault ? 1 : 0)
         cemu_bridge_set_tuning(CEMU_BRIDGE_TUNING_EARLY_TEXTURE_UPLOADS, earlyTextureUploadsDefault ? 1 : 0)
+        cemu_bridge_set_tuning(CEMU_BRIDGE_TUNING_LOSSLESS_TEXTURE_COMPRESSION, losslessTextureCompressionDefault ? 1 : 0)
         cemu_bridge_set_tuning(CEMU_BRIDGE_TUNING_PAD_LOW_RESOLUTION, padLowResolutionDefault ? 1 : 0)
         cemu_bridge_set_tuning(CEMU_BRIDGE_TUNING_DIAGNOSTICS_LOG, logsDefault ? 1 : 0)
     }

@@ -5894,6 +5894,77 @@
         }
       }
     },
+    "Compress textures on the GPU" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texturen auf der GPU komprimieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprimir texturas en la GPU"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compresser les textures sur le GPU"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprimi le texture sulla GPU"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPU でテクスチャを圧縮"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPU에서 텍스처 압축"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texturen comprimeren op de GPU"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprimir texturas na GPU"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сжимать текстуры на GPU"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 GPU 上压缩纹理"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 GPU 上壓縮紋理"
+          }
+        }
+      }
+    },
     "Connect LocalDevVPN. JIT then switches on by itself." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7523,6 +7594,77 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "JIT 已開啟。"
+          }
+        }
+      }
+    },
+    "Lets the GPU keep game textures compressed without loss, which saves memory bandwidth. Takes effect the next time a game starts." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lässt die GPU Spieltexturen verlustfrei komprimiert halten, das spart Speicherbandbreite. Wirkt beim nächsten Spielstart."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite que la GPU mantenga las texturas del juego comprimidas sin pérdida, lo que ahorra ancho de banda de memoria. Se aplica la próxima vez que se inicie un juego."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permet au GPU de garder les textures du jeu compressées sans perte, ce qui économise la bande passante mémoire. Prend effet au prochain lancement d’un jeu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consente alla GPU di mantenere le texture del gioco compresse senza perdita, risparmiando banda di memoria. Ha effetto al prossimo avvio di un gioco."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPU がゲームのテクスチャを可逆圧縮したまま保持し、メモリ帯域を節約します。次にゲームを起動したときに反映されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPU가 게임 텍스처를 무손실 압축 상태로 유지하여 메모리 대역폭을 절약합니다. 다음에 게임을 시작할 때 적용됩니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laat de GPU speltexturen verliesvrij gecomprimeerd houden, wat geheugenbandbreedte bespaart. Werkt bij de volgende keer dat een spel start."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite que a GPU mantenha as texturas do jogo comprimidas sem perda, economizando largura de banda de memória. Vale na próxima vez que um jogo for iniciado."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPU хранит текстуры игры в сжатом виде без потерь, что экономит пропускную способность памяти. Вступает в силу при следующем запуске игры."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "让 GPU 以无损压缩的方式保存游戏纹理，从而节省内存带宽。下次启动游戏时生效。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "讓 GPU 以無損壓縮的方式保存遊戲紋理，從而節省記憶體頻寬。下次啟動遊戲時生效。"
           }
         }
       }

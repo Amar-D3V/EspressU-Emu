@@ -1726,5 +1726,7 @@
  "Yellow": "Жёлтый",
  "%@ of %@": "%@ из %@",
  "Loads new textures before the frame that needs them instead of interrupting it. Turn it off if textures look wrong or flicker.": "Загружает новые текстуры до кадра, которому они нужны, вместо того чтобы прерывать его. Выключите, если текстуры выглядят неправильно или мерцают.",
- "Upload textures ahead of the frame": "Загружать текстуры до кадра"
+ "Upload textures ahead of the frame": "Загружать текстуры до кадра",
+ "Compress textures on the GPU": "Сжимать текстуры на GPU",
+ "Lets the GPU keep game textures compressed without loss, which saves memory bandwidth. Takes effect the next time a game starts.": "GPU хранит текстуры игры в сжатом виде без потерь, что экономит пропускную способность памяти. Вступает в силу при следующем запуске игры."
 }

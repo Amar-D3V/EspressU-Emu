@@ -89,6 +89,11 @@ extension EspressUSettingsView {
                          control: .toggle(values.bool(PerformanceTuning.earlyTextureUploadsKey, PerformanceTuning.earlyTextureUploadsDefault) { _ in
                              PerformanceTuning.applyToBridge()
                          })),
+            SettingsItem(id: "tuning.losslessTextureCompression", title: loc("Compress textures on the GPU"),
+                         detail: loc("Lets the GPU keep game textures compressed without loss, which saves memory bandwidth. Takes effect the next time a game starts."),
+                         control: .toggle(values.bool(PerformanceTuning.losslessTextureCompressionKey, PerformanceTuning.losslessTextureCompressionDefault) { _ in
+                             PerformanceTuning.applyToBridge()
+                         })),
             SettingsItem(id: "tuning.frameGeneration", title: loc("Frame generation"),
                          detail: loc("Adds intermediate pictures to the TV output when there is room between real frames. Interpolation can add latency."),
                          control: .toggle(frameGeneration)),

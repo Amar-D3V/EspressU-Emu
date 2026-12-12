@@ -1726,5 +1726,7 @@
  "Yellow": "노랑",
  "%@ of %@": "%2$@개 중 %1$@번째",
  "Loads new textures before the frame that needs them instead of interrupting it. Turn it off if textures look wrong or flicker.": "새 텍스처를 필요로 하는 프레임을 중단하지 않고 그 전에 불러옵니다. 텍스처가 이상하게 보이거나 깜박이면 끄세요.",
- "Upload textures ahead of the frame": "프레임 전에 텍스처 업로드"
+ "Upload textures ahead of the frame": "프레임 전에 텍스처 업로드",
+ "Compress textures on the GPU": "GPU에서 텍스처 압축",
+ "Lets the GPU keep game textures compressed without loss, which saves memory bandwidth. Takes effect the next time a game starts.": "GPU가 게임 텍스처를 무손실 압축 상태로 유지하여 메모리 대역폭을 절약합니다. 다음에 게임을 시작할 때 적용됩니다."
 }

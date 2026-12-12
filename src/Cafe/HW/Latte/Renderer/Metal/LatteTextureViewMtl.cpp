@@ -187,6 +187,13 @@ MTL::Texture* LatteTextureViewMtl::CreateSwizzledView(uint32 gpuSamplerSwizzle)
     }
 
     auto pixelFormat = GetMtlPixelFormat(format, m_baseTexture->isDepth);
+    if (pixelFormat != baseTexture->pixelFormat() && !(baseTexture->usage() & MTL::TextureUsagePixelFormatView))
+    {
+        // Not expected: views share the texture's format. A texture created without the pixel format view usage
+        // cannot be reinterpreted, so the view keeps the texture's format instead of failing.
+        cemuLog_logOnce(LogType::Force, "Metal: a view asked for pixel format {} of a texture in format {}; using the texture's format", (uint32)pixelFormat, (uint32)baseTexture->pixelFormat());
+        pixelFormat = baseTexture->pixelFormat();
+    }
     MTL::Texture* texture = baseTexture->newTextureView(pixelFormat, textureType, NS::Range::Make(baseLevel, levelCount), NS::Range::Make(baseLayer, layerCount), swizzle);
     if (!texture)
     {

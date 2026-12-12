@@ -2941,6 +2941,9 @@ void cemu_bridge_set_tuning(CemuBridgeTuning option, int value) {
     case CEMU_BRIDGE_TUNING_EARLY_TEXTURE_UPLOADS:
         tuning.earlyTextureUploads.store(value != 0);
         break;
+    case CEMU_BRIDGE_TUNING_LOSSLESS_TEXTURE_COMPRESSION:
+        tuning.losslessTextureCompression.store(value != 0);
+        break;
     }
 }
 
@@ -2966,6 +2969,8 @@ int cemu_bridge_tuning(CemuBridgeTuning option) {
         return tuning.asyncTextureLoading.load() ? 1 : 0;
     case CEMU_BRIDGE_TUNING_EARLY_TEXTURE_UPLOADS:
         return tuning.earlyTextureUploads.load() ? 1 : 0;
+    case CEMU_BRIDGE_TUNING_LOSSLESS_TEXTURE_COMPRESSION:
+        return tuning.losslessTextureCompression.load() ? 1 : 0;
     }
     return 0;
 }

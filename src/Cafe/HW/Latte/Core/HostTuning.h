@@ -33,6 +33,10 @@ namespace HostTuning
 		// Upload new textures in a command buffer submitted ahead of the frame's, so loading them does not end the
 		// render pass that is open (Metal only).
 		std::atomic<bool> earlyTextureUploads{true};
+		// Create guest textures without the pixel format view usage, which turns off the GPU's lossless
+		// compression on Apple GPUs. Every view keeps the texture's own pixel format, so the usage is not needed.
+		// Applies to textures created after the change (Metal only).
+		std::atomic<bool> losslessTextureCompression{true};
 		// Write a summary of what the options above actually did to the log every few seconds.
 		std::atomic<bool> diagnosticsLog{true};
 	};
