@@ -30,3 +30,20 @@ Muffin and other third-party files keep their own licences.
 
 - Do not copy code into the Crema folder from other projects.
 - Do not copy Crema code into other projects unless you follow the Crema Licence: non-commercial, fully open source, credit EspressU.
+
+## Texts and translations
+
+The app's texts are in English in the code and translated into 11 languages. The translations live in
+`tools/l10n/translations/<language>.json`; `src/ios/Resources/Localizable.xcstrings` is built from them, so
+do not edit the catalog by hand. After adding or changing a text the user can see:
+
+1. `python3 tools/l10n/extract_strings.py` collects the texts into `tools/l10n/strings.json`.
+2. Add the translation of each new text to every file in `tools/l10n/translations/`. Keep each `%@` (a value
+   such as a name or a number); use `%1$@`, `%2$@` when a language needs the values in another order.
+3. `python3 tools/l10n/build_catalog.py` writes the catalog.
+4. `python3 tools/l10n/check.py` must print `OK`.
+
+In Swift, pass a fixed text straight to `Text("...")`, `Button("...")` and similar. A text held in a
+`String` variable is shown as it is, so wrap it in `loc(...)`; for texts with values use `locf` and `locn`
+(singular and plural) with `%@`, not string interpolation. Texts only developers read (logs, reports,
+diagnostics) stay English: see `DEV_FILES` in `extract_strings.py` and `tools/l10n/exclude.txt`.
