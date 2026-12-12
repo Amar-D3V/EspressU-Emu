@@ -1724,5 +1724,7 @@
  "Released": "发行",
  "White": "白色",
  "Yellow": "黄色",
- "%@ of %@": "第 %1$@ 个，共 %2$@ 个"
+ "%@ of %@": "第 %1$@ 个，共 %2$@ 个",
+ "Loads new textures before the frame that needs them instead of interrupting it. Turn it off if textures look wrong or flicker.": "在需要新纹理的帧之前加载它们，而不是打断该帧。如果纹理显示错误或闪烁，请关闭此项。",
+ "Upload textures ahead of the frame": "在帧之前上传纹理"
 }

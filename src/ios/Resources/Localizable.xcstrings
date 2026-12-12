@@ -7527,6 +7527,77 @@
         }
       }
     },
+    "Loads new textures before the frame that needs them instead of interrupting it. Turn it off if textures look wrong or flicker." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lädt neue Texturen vor dem Bild, das sie braucht, statt es zu unterbrechen. Schalte es aus, wenn Texturen falsch aussehen oder flackern."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carga las texturas nuevas antes del fotograma que las necesita en lugar de interrumpirlo. Desactívalo si las texturas se ven mal o parpadean."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Charge les nouvelles textures avant l'image qui en a besoin au lieu de l'interrompre. Désactivez-le si des textures s'affichent mal ou clignotent."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carica le nuove texture prima del fotogramma che le usa invece di interromperlo. Disattivalo se le texture appaiono sbagliate o sfarfallano."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新しいテクスチャを、必要とするフレームを中断せずにその前に読み込みます。テクスチャがおかしく見えたりちらついたりする場合はオフにしてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "새 텍스처를 필요로 하는 프레임을 중단하지 않고 그 전에 불러옵니다. 텍스처가 이상하게 보이거나 깜박이면 끄세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laadt nieuwe textures vóór het frame dat ze nodig heeft, in plaats van het te onderbreken. Zet het uit als textures er verkeerd uitzien of flikkeren."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carrega texturas novas antes do quadro que precisa delas em vez de interrompê-lo. Desative se as texturas parecerem erradas ou piscarem."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загружает новые текстуры до кадра, которому они нужны, вместо того чтобы прерывать его. Выключите, если текстуры выглядят неправильно или мерцают."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在需要新纹理的帧之前加载它们，而不是打断该帧。如果纹理显示错误或闪烁，请关闭此项。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在需要新紋理的影格之前載入它們，而不是打斷該影格。如果紋理顯示錯誤或閃爍，請關閉此項。"
+          }
+        }
+      }
+    },
     "LocalDevVPN is off. Turn it on and JIT switches on by itself." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -112958,6 +113029,77 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "更新、DLC 與金鑰"
+          }
+        }
+      }
+    },
+    "Upload textures ahead of the frame" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texturen vor dem Bild hochladen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subir texturas antes del fotograma"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Charger les textures avant l'image"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carica le texture prima del fotogramma"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フレームの前にテクスチャを転送"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "프레임 전에 텍스처 업로드"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Textures vóór het frame uploaden"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviar texturas antes do quadro"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загружать текстуры до кадра"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在帧之前上传纹理"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在影格之前上傳紋理"
           }
         }
       }

@@ -668,6 +668,15 @@ private:
 	std::vector<MTL::CommandBuffer*> m_executingCommandBuffers;
 	std::vector<int32_t> m_executingEventValues;
 	std::vector<uint32> m_executingQueueGenerations;
+	// Uploads into textures the frame has not used yet go into their own command buffer, committed right before the
+	// frame's, so they do not end the open render pass (each end costs a tile store and reload on Apple GPUs).
+	// One entry per executing command buffer: the upload buffer committed with it, or nullptr.
+	std::vector<MTL::CommandBuffer*> m_executingUploadBuffers;
+	MTL::CommandBuffer* m_earlyUploadCommandBuffer = nullptr;
+	MTL::BlitCommandEncoder* m_earlyUploadEncoder = nullptr;
+	MTL::BlitCommandEncoder* GetEarlyUploadEncoder();
+	MTL::CommandBuffer* SubmitEarlyUploads();
+	void DiscardEarlyUploads();
 	MetalEncoderType m_encoderType = MetalEncoderType::None;
 	MTL::CommandEncoder* m_commandEncoder = nullptr;
 

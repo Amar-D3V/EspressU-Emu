@@ -601,12 +601,21 @@ MetalRenderer::~MetalRenderer()
     if (m_currentCommandBuffer.m_commandBuffer && !m_currentCommandBuffer.m_commited)
         m_currentCommandBuffer.m_commandBuffer->release();
     m_currentCommandBuffer = {};
+    DiscardEarlyUploads();
     for (MTL::CommandBuffer* commandBuffer : m_executingCommandBuffers)
     {
         WaitForCommandBuffer(commandBuffer, "shutdown: waiting for a command buffer");
         commandBuffer->release();
     }
     m_executingCommandBuffers.clear();
+    for (MTL::CommandBuffer* uploads : m_executingUploadBuffers)
+    {
+        if (!uploads)
+            continue;
+        uploads->waitUntilCompleted();
+        uploads->release();
+    }
+    m_executingUploadBuffers.clear();
     m_executingEventValues.clear();
 
     LatteIndices_forgetAll();
@@ -1255,7 +1264,7 @@ void MetalRenderer::texture_loadSlice(LatteTexture* hostTexture, sint32 width, s
     sint32 uploadWidth = width;
     sint32 uploadHeight = height;
     {
-        MTL::Texture* target = textureMtl->GetTexture();
+        MTL::Texture* target = textureMtl->PeekTexture();
         const uint32 blockW = std::max<uint32>(1, formatInfo.blockTexelSize.x);
         const uint32 blockH = std::max<uint32>(1, formatInfo.blockTexelSize.y);
         const uint64 levelW = target ? std::max<uint64>(1, (uint64)target->width() >> std::min(mipIndex < 0 ? 0 : mipIndex, 63)) : 0;
@@ -1328,9 +1337,28 @@ void MetalRenderer::texture_loadSlice(LatteTexture* hostTexture, sint32 width, s
             }
         }
     }
-    if (HasPendingTextureClear(textureMtl->GetTexture()))
-        FlushPendingTextureClears();
-    auto blitCommandEncoder = GetBlitCommandEncoder(PerfTelemetry::kBreakTextureUpload, true);
+    MTL::Texture* uploadTarget = textureMtl->PeekTexture();
+    // A texture nothing in this frame has used yet can be filled ahead of the frame: the upload goes into a separate
+    // command buffer committed just before the current one, and the open render pass keeps going.
+    const bool early = HostTuning::Get().earlyTextureUploads.load(std::memory_order_relaxed) && textureMtl->IsUnusedByGpu() &&
+        !HasPendingTextureClear(uploadTarget) && !m_gpuRecoveryPending && !m_gpuRecovering;
+    MTL::BlitCommandEncoder* blitCommandEncoder = nullptr;
+    if (early)
+    {
+        GetCommandBuffer(); // the staging memory below is retired with the frame's command buffer
+        blitCommandEncoder = GetEarlyUploadEncoder();
+    }
+    if (blitCommandEncoder)
+    {
+        PerfTelemetry::Get().earlyTextureUploads.fetch_add(1, std::memory_order_relaxed);
+    }
+    else
+    {
+        textureMtl->MarkUsedByGpu();
+        if (HasPendingTextureClear(uploadTarget))
+            FlushPendingTextureClears();
+        blitCommandEncoder = GetBlitCommandEncoder(PerfTelemetry::kBreakTextureUpload, true);
+    }
 
     if (textureMtl->isDepth && formatInfo.hasStencil)
     {
@@ -1385,8 +1413,8 @@ void MetalRenderer::texture_loadSlice(LatteTexture* hostTexture, sint32 width, s
 
         const MTL::Size copySize(width, height, 1);
         const MTL::Origin destinationOrigin(0, 0, offsetZ);
-        blitCommandEncoder->copyFromBuffer(depthAllocation.mtlBuffer, depthAllocation.bufferOffset, depthBytesPerRow, 0, copySize, textureMtl->GetTexture(), sliceIndex, mipIndex, destinationOrigin, MTL::BlitOptionDepthFromDepthStencil);
-        blitCommandEncoder->copyFromBuffer(stencilAllocation.mtlBuffer, stencilAllocation.bufferOffset, stencilBytesPerRow, 0, copySize, textureMtl->GetTexture(), sliceIndex, mipIndex, destinationOrigin, MTL::BlitOptionStencilFromDepthStencil);
+        blitCommandEncoder->copyFromBuffer(depthAllocation.mtlBuffer, depthAllocation.bufferOffset, depthBytesPerRow, 0, copySize, uploadTarget, sliceIndex, mipIndex, destinationOrigin, MTL::BlitOptionDepthFromDepthStencil);
+        blitCommandEncoder->copyFromBuffer(stencilAllocation.mtlBuffer, stencilAllocation.bufferOffset, stencilBytesPerRow, 0, copySize, uploadTarget, sliceIndex, mipIndex, destinationOrigin, MTL::BlitOptionStencilFromDepthStencil);
         return;
     }
 
@@ -1421,7 +1449,7 @@ void MetalRenderer::texture_loadSlice(LatteTexture* hostTexture, sint32 width, s
             bufferAllocator.FlushReservation(band);
             const uint32 y0 = doneRows * blockH;
             const uint32 bandHeight = std::min<uint32>(rows * blockH, (uint32)uploadHeight - y0);
-            blitCommandEncoder->copyFromBuffer(band.mtlBuffer, band.bufferOffset, bytesPerRow, 0, MTL::Size(uploadWidth, bandHeight, 1), textureMtl->GetTexture(), sliceIndex, mipIndex, MTL::Origin(0, y0, offsetZ), GetTextureUploadBlitOption(formatInfo.pixelFormat));
+            blitCommandEncoder->copyFromBuffer(band.mtlBuffer, band.bufferOffset, bytesPerRow, 0, MTL::Size(uploadWidth, bandHeight, 1), uploadTarget, sliceIndex, mipIndex, MTL::Origin(0, y0, offsetZ), GetTextureUploadBlitOption(formatInfo.pixelFormat));
             doneRows += rows;
         }
         if (!failed)
@@ -1441,7 +1469,7 @@ void MetalRenderer::texture_loadSlice(LatteTexture* hostTexture, sint32 width, s
     memcpy(allocation.memPtr, pixelData, compressedImageSize);
     bufferAllocator.FlushReservation(allocation);
 
-    blitCommandEncoder->copyFromBuffer(allocation.mtlBuffer, allocation.bufferOffset, bytesPerRow, 0, MTL::Size(uploadWidth, uploadHeight, 1), textureMtl->GetTexture(), sliceIndex, mipIndex, MTL::Origin(0, 0, offsetZ), GetTextureUploadBlitOption(formatInfo.pixelFormat));
+    blitCommandEncoder->copyFromBuffer(allocation.mtlBuffer, allocation.bufferOffset, bytesPerRow, 0, MTL::Size(uploadWidth, uploadHeight, 1), uploadTarget, sliceIndex, mipIndex, MTL::Origin(0, 0, offsetZ), GetTextureUploadBlitOption(formatInfo.pixelFormat));
 }
 
 void MetalRenderer::texture_clearColorSlice(LatteTexture* hostTexture, sint32 sliceIndex, sint32 mipIndex, float r, float g, float b, float a)
@@ -3655,6 +3683,61 @@ void MetalRenderer::EndEncoding(bool nextEncoderIsBlit)
     }
 }
 
+MTL::BlitCommandEncoder* MetalRenderer::GetEarlyUploadEncoder()
+{
+    if (m_earlyUploadEncoder)
+        return m_earlyUploadEncoder;
+    if (!m_commandQueue)
+        return nullptr;
+    auto pool = NS::AutoreleasePool::alloc()->init();
+    if (!m_earlyUploadCommandBuffer)
+    {
+        // Same queue and default (retained, hazard-tracked) references as the frame's command buffers: it is
+        // committed right before the current one, so it runs first, and Metal orders it after earlier frames that
+        // still use those textures.
+        m_earlyUploadCommandBuffer = m_commandQueue->commandBuffer();
+        if (m_earlyUploadCommandBuffer)
+            m_earlyUploadCommandBuffer->retain();
+    }
+    if (m_earlyUploadCommandBuffer)
+    {
+        m_earlyUploadEncoder = m_earlyUploadCommandBuffer->blitCommandEncoder();
+        if (m_earlyUploadEncoder)
+        {
+            m_earlyUploadEncoder->retain();
+            LabelEncoder(m_earlyUploadEncoder, "early texture uploads");
+        }
+    }
+    pool->release();
+    return m_earlyUploadEncoder;
+}
+
+MTL::CommandBuffer* MetalRenderer::SubmitEarlyUploads()
+{
+    if (m_earlyUploadEncoder)
+    {
+        m_earlyUploadEncoder->endEncoding();
+        m_earlyUploadEncoder->release();
+        m_earlyUploadEncoder = nullptr;
+    }
+    MTL::CommandBuffer* uploads = m_earlyUploadCommandBuffer;
+    m_earlyUploadCommandBuffer = nullptr;
+    if (uploads)
+        uploads->commit();
+    return uploads;
+}
+
+void MetalRenderer::DiscardEarlyUploads()
+{
+    // Only on shutdown: the textures it fills are going away with everything else. Committing it is still the safe
+    // way to let go of an encoder that has commands in it.
+    if (MTL::CommandBuffer* uploads = SubmitEarlyUploads())
+    {
+        uploads->waitUntilCompleted();
+        uploads->release();
+    }
+}
+
 void MetalRenderer::CommitCommandBuffer()
 {
     if (!m_currentCommandBuffer.m_commandBuffer)
@@ -3685,9 +3768,12 @@ void MetalRenderer::CommitCommandBuffer()
         auto mtlCommandBuffer = m_currentCommandBuffer.m_commandBuffer;
         mtlCommandBuffer->encodeSignalEvent(m_event, m_eventValue);
 
+        // The early uploads go first: commands are executed in the order their command buffers are committed.
+        MTL::CommandBuffer* uploads = SubmitEarlyUploads();
         mtlCommandBuffer->commit();
         m_currentCommandBuffer.m_commited = true;
 
+        m_executingUploadBuffers.push_back(uploads);
         m_executingCommandBuffers.push_back(mtlCommandBuffer);
         m_executingEventValues.push_back(m_eventValue);
         m_executingQueueGenerations.push_back(m_queueGeneration);
@@ -3973,7 +4059,7 @@ void MetalRenderer::UpdateMemoryStatsAndRelievePressure()
             if (!texture)
                 continue;
             ++textureCount;
-            if (auto* mtlTexture = static_cast<LatteTextureMtl*>(texture)->GetTexture())
+            if (auto* mtlTexture = static_cast<LatteTextureMtl*>(texture)->PeekTexture())
                 textureBytes += mtlTexture->allocatedSize();
         }
         w.memTextureCount.store(textureCount, std::memory_order_relaxed);
@@ -4008,7 +4094,7 @@ void MetalRenderer::UpdateMemoryStatsAndRelievePressure()
         const auto& live = LatteTexture::GetAllTextures();
         if (std::find(live.begin(), live.end(), texture) == live.end())
             continue;
-        if (auto* mtlTexture = static_cast<LatteTextureMtl*>(texture)->GetTexture())
+        if (auto* mtlTexture = static_cast<LatteTextureMtl*>(texture)->PeekTexture())
             freedBytes += mtlTexture->allocatedSize();
         LatteTexture_Delete(texture);
         ++deleted;
@@ -4027,7 +4113,7 @@ void MetalRenderer::UpdateMemoryStatsAndRelievePressure()
                     continue;
                 if ((currentTick - texture->lastAccessTick) < 30000 || (currentFrame - texture->lastAccessFrameCount) < 300)
                     continue;
-                auto* mtlTexture = static_cast<LatteTextureMtl*>(texture)->GetTexture();
+                auto* mtlTexture = static_cast<LatteTextureMtl*>(texture)->PeekTexture();
                 idleGpuWritten.emplace_back(mtlTexture ? (uint64)mtlTexture->allocatedSize() : 0, texture);
             }
             std::sort(idleGpuWritten.begin(), idleGpuWritten.end(), [](const auto& l, const auto& r) { return l.first > r.first; });
@@ -4086,7 +4172,7 @@ void MetalRenderer::FreeMemoryAfterSystemWarning()
         const auto& live = LatteTexture::GetAllTextures();
         if (std::find(live.begin(), live.end(), texture) == live.end())
             continue;
-        if (auto* mtlTexture = static_cast<LatteTextureMtl*>(texture)->GetTexture())
+        if (auto* mtlTexture = static_cast<LatteTextureMtl*>(texture)->PeekTexture())
             freedBytes += mtlTexture->allocatedSize();
         LatteTexture_Delete(texture);
         ++deletedTextures;
@@ -4129,6 +4215,18 @@ void MetalRenderer::ProcessFinishedCommandBuffers()
         auto commandBuffer = m_executingCommandBuffers[i];
         if (CommandBufferCompleted(commandBuffer))
         {
+            // Staging memory of the early uploads is retired with this command buffer, so their buffer has to be
+            // done too. It was committed right before this one and is all but always finished already.
+            if (i < m_executingUploadBuffers.size() && m_executingUploadBuffers[i])
+            {
+                MTL::CommandBuffer* uploads = m_executingUploadBuffers[i];
+                if (!CommandBufferCompleted(uploads))
+                    uploads->waitUntilCompleted();
+                if (uploads->status() == MTL::CommandBufferStatusError)
+                    cemuLog_logOnce(LogType::Force, "Metal: the early texture upload command buffer failed");
+                uploads->release();
+                m_executingUploadBuffers[i] = nullptr;
+            }
             const uint32 generation = i < m_executingQueueGenerations.size() ? m_executingQueueGenerations[i] : m_queueGeneration;
             const bool staleQueue = generation != m_queueGeneration || m_gpuRecovering;
             if (commandBuffer->status() == MTL::CommandBufferStatusError)
@@ -4207,6 +4305,8 @@ void MetalRenderer::ProcessFinishedCommandBuffers()
             m_memoryManager->CleanupBuffers(commandBuffer);
             commandBuffer->release();
             m_executingCommandBuffers.erase(m_executingCommandBuffers.begin() + i);
+            if (i < m_executingUploadBuffers.size())
+                m_executingUploadBuffers.erase(m_executingUploadBuffers.begin() + i);
             m_executingEventValues.erase(m_executingEventValues.begin() + i);
             if (i < m_executingQueueGenerations.size())
                 m_executingQueueGenerations.erase(m_executingQueueGenerations.begin() + i);

@@ -2650,6 +2650,9 @@
  "Loading games...": [
   "ContentView.swift"
  ],
+ "Loads new textures before the frame that needs them instead of interrupting it. Turn it off if textures look wrong or flicker.": [
+  "Settings/EspressUSettingsContent.swift"
+ ],
  "LocalDevVPN connected": [
   "JITOverview.swift"
  ],
@@ -5190,6 +5193,9 @@
  ],
  "Updates, DLC and keys": [
   "EspressUHome.swift"
+ ],
+ "Upload textures ahead of the frame": [
+  "Settings/EspressUSettingsContent.swift"
  ],
  "Use": [
   "EspressUGamePacksView.swift",

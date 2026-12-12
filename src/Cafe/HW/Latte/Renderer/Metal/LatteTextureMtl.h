@@ -13,8 +13,26 @@ public:
 		uint32 swizzle, Latte::E_HWTILEMODE tileMode, bool isDepth, bool isRenderTarget);
 	~LatteTextureMtl();
 
+	// Any use that can reach the GPU goes through here (or through a view, see LatteTextureViewMtl::GetSwizzledView),
+	// which marks the texture as used: from then on its uploads must stay in order with the frame's other commands.
 	MTL::Texture* GetTexture() const {
+	    m_usedByGpu = true;
 	    return m_texture;
+	}
+
+	// For reading properties and for the upload path itself: does not mark the texture as used.
+	MTL::Texture* PeekTexture() const {
+	    return m_texture;
+	}
+
+	void MarkUsedByGpu() const {
+	    m_usedByGpu = true;
+	}
+
+	// True until the texture is first bound, drawn to, copied or read back. Uploads into such a texture can run in a
+	// command buffer submitted ahead of the frame's, so they do not end the current render pass.
+	bool IsUnusedByGpu() const {
+	    return !m_usedByGpu;
 	}
 
 	uint32 m_retryInvertedHash = 0;
@@ -38,4 +56,5 @@ private:
 
 	MTL::Texture* m_texture;
 	bool m_isNullSubstitute = false;
+	mutable bool m_usedByGpu = false;
 };

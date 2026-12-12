@@ -1724,5 +1724,7 @@
  "Released": "Выход",
  "White": "Белый",
  "Yellow": "Жёлтый",
- "%@ of %@": "%@ из %@"
+ "%@ of %@": "%@ из %@",
+ "Loads new textures before the frame that needs them instead of interrupting it. Turn it off if textures look wrong or flicker.": "Загружает новые текстуры до кадра, которому они нужны, вместо того чтобы прерывать его. Выключите, если текстуры выглядят неправильно или мерцают.",
+ "Upload textures ahead of the frame": "Загружать текстуры до кадра"
 }

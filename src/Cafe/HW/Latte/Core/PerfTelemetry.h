@@ -37,6 +37,7 @@ namespace PerfTelemetry
 
 		std::atomic<uint32_t> renderPassBreaks[16]{};
 		std::atomic<uint32_t> renderPassesStarted{0};
+		std::atomic<uint32_t> earlyTextureUploads{0};
 		std::atomic<uint32_t> imageCopyNotTouchingPass{0};
 		std::atomic<uint32_t> deferredImageCopies{0};
 		std::atomic<uint32_t> deferredImageCopyBatches{0};

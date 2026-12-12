@@ -84,6 +84,11 @@ extension EspressUSettingsView {
                          control: .toggle(values.bool(PerformanceTuning.asyncTexturesKey, PerformanceTuning.asyncTexturesDefault) { _ in
                              PerformanceTuning.applyToBridge()
                          })),
+            SettingsItem(id: "tuning.earlyTextureUploads", title: loc("Upload textures ahead of the frame"),
+                         detail: loc("Loads new textures before the frame that needs them instead of interrupting it. Turn it off if textures look wrong or flicker."),
+                         control: .toggle(values.bool(PerformanceTuning.earlyTextureUploadsKey, PerformanceTuning.earlyTextureUploadsDefault) { _ in
+                             PerformanceTuning.applyToBridge()
+                         })),
             SettingsItem(id: "tuning.frameGeneration", title: loc("Frame generation"),
                          detail: loc("Adds intermediate pictures to the TV output when there is room between real frames. Interpolation can add latency."),
                          control: .toggle(frameGeneration)),

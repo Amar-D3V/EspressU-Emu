@@ -1724,5 +1724,7 @@
  "Released": "Lanzamiento",
  "White": "Blanco",
  "Yellow": "Amarillo",
- "%@ of %@": "%@ de %@"
+ "%@ of %@": "%@ de %@",
+ "Loads new textures before the frame that needs them instead of interrupting it. Turn it off if textures look wrong or flicker.": "Carga las texturas nuevas antes del fotograma que las necesita en lugar de interrumpirlo. Desactívalo si las texturas se ven mal o parpadean.",
+ "Upload textures ahead of the frame": "Subir texturas antes del fotograma"
 }

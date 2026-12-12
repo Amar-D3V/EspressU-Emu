@@ -1227,6 +1227,7 @@ namespace {
         uint64_t textureDecodeNsByFormat[64] = {};
         uint32_t renderPassBreaks[16] = {};
         uint32_t renderPassesStarted = 0;
+        uint32_t earlyTextureUploads = 0;
         uint32_t imageCopyNotTouchingPass = 0, passReturnsToPrevious = 0;
         uint32_t deferredImageCopies = 0, deferredImageCopyBatches = 0;
         uint32_t mergedTextureClears = 0, standaloneTextureClears = 0;
@@ -1272,6 +1273,7 @@ namespace {
         for (int i = 0; i < 16; i++)
             s.renderPassBreaks[i] = c.renderPassBreaks[i].load(std::memory_order_relaxed);
         s.renderPassesStarted = c.renderPassesStarted.load(std::memory_order_relaxed);
+        s.earlyTextureUploads = c.earlyTextureUploads.load(std::memory_order_relaxed);
         s.imageCopyNotTouchingPass = c.imageCopyNotTouchingPass.load(std::memory_order_relaxed);
         s.deferredImageCopies = c.deferredImageCopies.load(std::memory_order_relaxed);
         s.deferredImageCopyBatches = c.deferredImageCopyBatches.load(std::memory_order_relaxed);
@@ -1470,8 +1472,9 @@ namespace {
         {
             auto br = [&](int i) { return (double)(b.renderPassBreaks[i] - a.renderPassBreaks[i]) / frames; };
             cemuLog_log(LogType::Force,
-                "perf passes {:.0f}s: {:.0f} render passes/frame, ended by: attachments {:.0f} | texture upload {:.0f} | buffer upload {:.0f} | other blit {:.0f} | compute {:.0f} | copy pass {:.0f} | forced {:.0f} | commit {:.0f} | image copy {:.0f} | uniform resize {:.0f} | buffer copy {:.0f} | cache copy {:.0f} | streamout {:.0f} | readback {:.0f} | transcode copy {:.0f}",
-                dt, (double)(b.renderPassesStarted - a.renderPassesStarted) / frames, br(0), br(1), br(2), br(3), br(4), br(5), br(6), br(7), br(8), br(9), br(10), br(11), br(12), br(13), br(14));
+                "perf passes {:.0f}s: {:.0f} render passes/frame, ended by: attachments {:.0f} | texture upload {:.0f} | buffer upload {:.0f} | other blit {:.0f} | compute {:.0f} | copy pass {:.0f} | forced {:.0f} | commit {:.0f} | image copy {:.0f} | uniform resize {:.0f} | buffer copy {:.0f} | cache copy {:.0f} | streamout {:.0f} | readback {:.0f} | transcode copy {:.0f}; texture uploads ahead of the frame {:.1f}",
+                dt, (double)(b.renderPassesStarted - a.renderPassesStarted) / frames, br(0), br(1), br(2), br(3), br(4), br(5), br(6), br(7), br(8), br(9), br(10), br(11), br(12), br(13), br(14),
+                (double)(b.earlyTextureUploads - a.earlyTextureUploads) / frames);
             {
                 std::string waits;
                 int order[32];
@@ -2935,6 +2938,9 @@ void cemu_bridge_set_tuning(CemuBridgeTuning option, int value) {
     case CEMU_BRIDGE_TUNING_ASYNC_TEXTURES:
         tuning.asyncTextureLoading.store(value != 0);
         break;
+    case CEMU_BRIDGE_TUNING_EARLY_TEXTURE_UPLOADS:
+        tuning.earlyTextureUploads.store(value != 0);
+        break;
     }
 }
 
@@ -2958,6 +2964,8 @@ int cemu_bridge_tuning(CemuBridgeTuning option) {
         return tuning.frameGeneration.load() ? 1 : 0;
     case CEMU_BRIDGE_TUNING_ASYNC_TEXTURES:
         return tuning.asyncTextureLoading.load() ? 1 : 0;
+    case CEMU_BRIDGE_TUNING_EARLY_TEXTURE_UPLOADS:
+        return tuning.earlyTextureUploads.load() ? 1 : 0;
     }
     return 0;
 }
