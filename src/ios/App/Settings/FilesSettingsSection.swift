@@ -12,7 +12,7 @@ struct FilesSettingsSection: View {
     var body: some View {
         Section {
             Text(loc(Self.documentsPathHint))
-                .font(.system(size: 12, design: .monospaced))
+                .font(.system(.caption, design: .monospaced))
                 .foregroundColor(EspressUTheme.secondaryText)
                 .textSelection(.enabled)
         } header: {

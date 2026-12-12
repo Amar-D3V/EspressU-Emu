@@ -46,7 +46,7 @@ struct OpenSourceLicencesView: View {
         Form {
             Section {
                 Text("EspressU's own source is licensed under the Mozilla Public License 2.0. It includes the following open-source software; each keeps its own copyright and licence.")
-                    .font(.system(size: 13))
+                    .font(.footnote)
                     .foregroundColor(EspressUTheme.secondaryText)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -59,7 +59,7 @@ struct OpenSourceLicencesView: View {
                         }
                         if let url = URL(string: component.licenceURL) {
                             Link(component.licence, destination: url)
-                                .font(.system(size: 12))
+                                .font(.caption)
                         }
                     }
                 }
