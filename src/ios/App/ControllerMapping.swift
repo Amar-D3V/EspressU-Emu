@@ -129,9 +129,9 @@ final class ControllerMappingSession: ObservableObject {
 
     static let groupLayout: [(title: String, pads: [CemuBridgePadMapButton])] = [
         (loc("Face buttons"), [CEMU_BRIDGE_PAD_A, CEMU_BRIDGE_PAD_B, CEMU_BRIDGE_PAD_X, CEMU_BRIDGE_PAD_Y]),
-        ("Shoulders", [CEMU_BRIDGE_PAD_L, CEMU_BRIDGE_PAD_R, CEMU_BRIDGE_PAD_ZL, CEMU_BRIDGE_PAD_ZR]),
+        (loc("Shoulders"), [CEMU_BRIDGE_PAD_L, CEMU_BRIDGE_PAD_R, CEMU_BRIDGE_PAD_ZL, CEMU_BRIDGE_PAD_ZR]),
         (loc("D-pad"), [CEMU_BRIDGE_PAD_UP, CEMU_BRIDGE_PAD_DOWN, CEMU_BRIDGE_PAD_LEFT, CEMU_BRIDGE_PAD_RIGHT]),
-        ("Sticks", [CEMU_BRIDGE_PAD_STICK_L, CEMU_BRIDGE_PAD_STICK_R]),
+        (loc("Sticks"), [CEMU_BRIDGE_PAD_STICK_L, CEMU_BRIDGE_PAD_STICK_R]),
         (loc("System"), [CEMU_BRIDGE_PAD_PLUS, CEMU_BRIDGE_PAD_MINUS]),
     ]
 

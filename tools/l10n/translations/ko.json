@@ -1709,5 +1709,7 @@
  "Connect the drive to play. \"%@\" is stored on a drive or folder EspressU can't reach right now.": "플레이하려면 드라이브를 연결하세요. \"%@\"은(는) EspressU가 지금 접근할 수 없는 드라이브나 폴더에 있습니다.",
  "Low Power Mode is on, so the suggestion is one step lower.": "저전력 모드가 켜져 있어 제안이 한 단계 낮습니다.",
  "Tap Add to import a game, or put game files in Files › On My %@ › EspressU › Roms.": "추가를 탭해 게임을 가져오거나, 게임 파일을 파일 › 나의 %@ › EspressU › Roms에 넣으세요.",
- "This comes from the graphics chip, memory and screen, not a speed test, so treat it as a starting point.": "그래픽 칩, 메모리, 화면을 기준으로 한 것이며 속도 테스트가 아니므로 출발점으로 삼으세요."
+ "This comes from the graphics chip, memory and screen, not a speed test, so treat it as a starting point.": "그래픽 칩, 메모리, 화면을 기준으로 한 것이며 속도 테스트가 아니므로 출발점으로 삼으세요.",
+ "Shoulders": "숄더 버튼",
+ "Sticks": "스틱"
 }

@@ -1709,5 +1709,7 @@
  "Connect the drive to play. \"%@\" is stored on a drive or folder EspressU can't reach right now.": "請連線驅動器以遊玩。「%@」存放在 EspressU 目前無法存取的驅動器或資料夾中。",
  "Low Power Mode is on, so the suggestion is one step lower.": "低耗電模式已開啟，所以建議值低一檔。",
  "Tap Add to import a game, or put game files in Files › On My %@ › EspressU › Roms.": "點一下「新增」匯入遊戲，或將遊戲檔案放入 檔案 › 我的 %@ › EspressU › Roms。",
- "This comes from the graphics chip, memory and screen, not a speed test, so treat it as a starting point.": "這是根據圖形晶片、記憶體和螢幕得出的，並非速度測試，請把它當作起點。"
+ "This comes from the graphics chip, memory and screen, not a speed test, so treat it as a starting point.": "這是根據圖形晶片、記憶體和螢幕得出的，並非速度測試，請把它當作起點。",
+ "Shoulders": "肩鍵",
+ "Sticks": "搖桿"
 }
