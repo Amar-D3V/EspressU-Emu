@@ -1,7 +1,4 @@
 {
- "\n\nThis device doesn't support mesh shaders, so graphic packs that rely on geometry shaders or post-processing (RECTS) draws may not render correctly. Everything else works normally.": [
-  "Settings/GraphicsSettingsSection.swift"
- ],
  "\n\nWhat happened: %@.": [
   "GameManager.swift"
  ],
@@ -311,12 +308,6 @@
  "A single .wua file that's easy to move around.": [
   "DecryptROMView.swift"
  ],
- "A small button on screen to switch between the TV and GamePad screens.": [
-  "Settings/DisplaySettingsSection.swift"
- ],
- "A small button over the game while an external display is connected, to flip the setting above without leaving the game.": [
-  "Settings/DisplaySettingsSection.swift"
- ],
  "A small button to switch between TV and GamePad.": [
   "Settings/EspressUSettingsContent.swift"
  ],
@@ -335,9 +326,6 @@
  ],
  "About EspressU": [
   "Settings/EspressUSettingsModel.swift"
- ],
- "About Screen Layout": [
-  "Settings/DisplaySettingsSection.swift"
  ],
  "About and licences": [
   "Settings/EspressUSettingsContent.swift"
@@ -541,7 +529,6 @@
   "Settings/AccountSettingsSection.swift"
  ],
  "As fast as possible: a softer picture, rougher lighting in some games, and shaders that may pop in.": [
-  "Settings/CPUSettingsSection.swift",
   "Settings/EspressUSettingsContent.swift"
  ],
  "Asks before leaving the game.": [
@@ -549,9 +536,6 @@
  ],
  "Async texture loading": [
   "Settings/EspressUSettingsContent.swift"
- ],
- "Audio": [
-  "Settings/AudioSettingsSection.swift"
  ],
  "Audio channels": [
   "Settings/AdvancedSettings.swift"
@@ -586,8 +570,7 @@
  "Automatic": [
   "EspressUCoverPicker.swift",
   "Settings/EspressUSettingsContent.swift",
-  "Settings/EspressUSettingsSubpages.swift",
-  "Settings/MotionSettingsSection.swift"
+  "Settings/EspressUSettingsSubpages.swift"
  ],
  "Automatic: EspressU slows the clock itself if a game doesn't start drawing.": [
   "Settings/EmulatedClockSection.swift"
@@ -619,12 +602,6 @@
  "Basic": [
   "Settings/AdvancedSettings.swift"
  ],
- "Basic hides the advanced settings and puts them back to their defaults.": [
-  "Settings/SettingsModeSection.swift"
- ],
- "Basic keeps Settings short. The advanced settings are turned off, which means every one of them goes back to its default, and their rows are hidden.\n\nAdvanced shows all of them: the renderer, scaling filters, gamma, Steady frame rate, CPU cores and the other performance switches, the emulated clock, overlay details, motion tuning, stick feel, audio channels, diagnostics, and the extra options for each game.\n\nWhen you switch to Basic, EspressU first saves what your advanced settings were. When you switch back to Advanced it asks whether to restore them or keep the defaults.\n\nReset settings to defaults (under About) also puts this back to Basic and forgets the saved values.": [
-  "Settings/SettingsModeSection.swift"
- ],
  "Battery saver": [
   "RenderScale.swift"
  ],
@@ -649,9 +626,6 @@
  "Both screens": [
   "Settings/EspressUSettingsContent.swift"
  ],
- "Both show the %@.": [
-  "Settings/DisplaySettingsSection.swift"
- ],
  "Bottom Centre": [
   "Settings/ScreenPosition.swift"
  ],
@@ -662,11 +636,7 @@
   "Settings/ScreenPosition.swift"
  ],
  "Brightness boost": [
-  "Settings/DisplaySettingsSection.swift",
   "Settings/EspressUSettingsContent.swift"
- ],
- "Brightness boost lightens the game picture beyond your screen's maximum. Higher settings wash out dark areas.": [
-  "Settings/DisplaySettingsSection.swift"
  ],
  "Brings the game to the middle.": [
   "EspressUHome.swift"
@@ -707,7 +677,6 @@
   "Settings/EspressUSettingsControlsPages.swift"
  ],
  "CPU": [
-  "Settings/CPUSettingsSection.swift",
   "Settings/EspressUSettingsContent.swift"
  ],
  "CPU and performance": [
@@ -810,9 +779,6 @@
  ],
  "Changes to packs apply the next time you launch a game.": [
   "GraphicPacksView.swift"
- ],
- "Changes to the CPU switches apply the next time you start a game. Cool down automatically only acts when the device overheats; One-core mode is the always-on version.": [
-  "Settings/CPUSettingsSection.swift"
  ],
  "Check": [
   "EspressUGamePacksView.swift",
@@ -1044,8 +1010,7 @@
  "Controller": [
   "ControllerMapping.swift",
   "Onboarding/EspressUOnboarding.swift",
-  "Settings/EspressUSettingsContent.swift",
-  "Settings/MotionSettingsSection.swift"
+  "Settings/EspressUSettingsContent.swift"
  ],
  "Controller buttons": [
   "Settings/EspressUSettingsContent.swift",
@@ -1077,11 +1042,7 @@
   "HeatStatus.swift"
  ],
  "Cool down automatically": [
-  "Settings/CPUSettingsSection.swift",
   "Settings/EspressUSettingsContent.swift"
- ],
- "Cool down starts at": [
-  "Settings/CPUSettingsSection.swift"
  ],
  "Cools down as soon as iOS starts slowing the device.": [
   "ThermalMonitor.swift"
@@ -1418,7 +1379,6 @@
   "DeviceConnection.swift"
  ],
  "Device heat": [
-  "Settings/CPUSettingsSection.swift",
   "Settings/EspressUSettingsContent.swift"
  ],
  "Device heat: %@": [
@@ -1452,12 +1412,8 @@
   "Settings/EmulatedDevicesSettingsSection.swift",
   "Settings/EspressUSettingsSubpages.swift"
  ],
- "Display": [
-  "Settings/DisplaySettingsSection.swift"
- ],
  "Display gamma": [
-  "Settings/EspressUSettingsContent.swift",
-  "Settings/GraphicsSettingsSection.swift"
+  "Settings/EspressUSettingsContent.swift"
  ],
  "Done": [
   "AmiiboSheet.swift",
@@ -1628,9 +1584,6 @@
  "EspressU can't read \"%@\". If it's on a drive, make sure the drive is connected.": [
   "ExternalLibrary.swift"
  ],
- "EspressU can't use your %@'s microphone until you allow it in iOS Settings. Until then, games use the Blow button in the top bar instead.": [
-  "Settings/AudioSettingsSection.swift"
- ],
  "EspressU couldn't decrypt this folder. Its title.tik doesn't unlock the .app files.": [
   "DlcUpdateImport.swift"
  ],
@@ -1709,9 +1662,6 @@
  "Everything else": [
   "LibraryOrganization.swift"
  ],
- "Everything is shown, including the settings most people never need.": [
-  "Settings/SettingsModeSection.swift"
- ],
  "Exact title ID": [
   "GameDataStore.swift"
  ],
@@ -1720,9 +1670,6 @@
  ],
  "Experimental": [
   "Settings/EspressUSettingsContent.swift"
- ],
- "Experimental. Turn it on before connecting a second screen.": [
-  "Settings/DisplaySettingsSection.swift"
  ],
  "Export": [
   "EspressUGamePage.swift",
@@ -1764,29 +1711,20 @@
   "HeatStatus.swift"
  ],
  "Fast blending": [
-  "Settings/EspressUSettingsContent.swift",
-  "Settings/GraphicsSettingsSection.swift"
+  "Settings/EspressUSettingsContent.swift"
  ],
  "Faster, a little less exact.": [
   "EspressUGamePage.swift"
  ],
- "Faster, with some accuracy shortcuts.": [
-  "Settings/CPUSettingsSection.swift"
- ],
  "Favour accuracy": [
   "EspressUGamePage.swift",
   "PerGameSettings.swift",
-  "Settings/CPUSettingsSection.swift",
   "Settings/EspressUSettingsContent.swift"
  ],
  "Favour performance": [
   "EspressUGamePage.swift",
   "PerGameAdvancedSettings.swift",
-  "Settings/CPUSettingsSection.swift",
   "Settings/EspressUSettingsContent.swift"
- ],
- "Favour performance is on (Settings > CPU), so the picture is drawn at Balanced at most, with linear scaling.": [
-  "Settings/GraphicsSettingsSection.swift"
  ],
  "Favour performance is on, so at most Balanced.": [
   "Settings/EspressUSettingsContent.swift"
@@ -1857,14 +1795,12 @@
  "Filter when enlarging": [
   "EspressUGamePage.swift",
   "PerGameAdvancedSettings.swift",
-  "Settings/EspressUSettingsContent.swift",
-  "Settings/GraphicsSettingsSection.swift"
+  "Settings/EspressUSettingsContent.swift"
  ],
  "Filter when shrinking": [
   "EspressUGamePage.swift",
   "PerGameAdvancedSettings.swift",
-  "Settings/EspressUSettingsContent.swift",
-  "Settings/GraphicsSettingsSection.swift"
+  "Settings/EspressUSettingsContent.swift"
  ],
  "Find the game on gametdb.com/WiiU/CoverArt and enter its 6-character ID, for example AGBE01.": [
   "EspressUCoverPicker.swift"
@@ -1876,15 +1812,13 @@
   "Onboarding/EspressUOnboarding.swift"
  ],
  "First time a new effect appears": [
-  "PerGameAdvancedSettings.swift",
-  "Settings/GraphicsSettingsSection.swift"
+  "PerGameAdvancedSettings.swift"
  ],
  "Fixes and extras for each game.": [
   "Settings/EspressUSettingsContent.swift"
  ],
  "Flip screen upside down": [
-  "Settings/EspressUSettingsContent.swift",
-  "Settings/GraphicsSettingsSection.swift"
+  "Settings/EspressUSettingsContent.swift"
  ],
  "Folder": [
   "LibraryOrganization.swift"
@@ -1904,9 +1838,6 @@
  ],
  "For bug reports: device, settings and the last log lines.": [
   "Settings/EspressUSettingsContent.swift"
- ],
- "For games that aim with the GamePad's gyro, such as Splatoon.": [
-  "Settings/MotionSettingsSection.swift"
  ],
  "For games that glitch otherwise; slower.": [
   "EspressUGamePage.swift"
@@ -2015,24 +1946,13 @@
   "EspressUGamePage.swift",
   "GamePageView.swift"
  ],
- "GamePad audio": [
-  "Settings/AudioSettingsSection.swift"
- ],
  "GamePad channels": [
-  "Settings/AudioSettingsSection.swift",
   "Settings/EspressUSettingsContent.swift"
- ],
- "GamePad screen": [
-  "Settings/DisplaySettingsSection.swift"
- ],
- "GamePad screen on the external display": [
-  "Settings/DisplaySettingsSection.swift"
  ],
  "GamePad sound": [
   "Settings/EspressUSettingsContent.swift"
  ],
  "GamePad volume": [
-  "Settings/AudioSettingsSection.swift",
   "Settings/EspressUSettingsContent.swift"
  ],
  "GameTDB Game ID": [
@@ -2142,8 +2062,7 @@
  ],
  "Graphics": [
   "GraphicPackModel.swift",
-  "Settings/EspressUSettingsModel.swift",
-  "Settings/GraphicsSettingsSection.swift"
+  "Settings/EspressUSettingsModel.swift"
  ],
  "Graphics stopped working": [
   "ContentView.swift"
@@ -2231,9 +2150,6 @@
  ],
  "Identity": [
   "GameInfoView.swift"
- ],
- "If aim feels backwards": [
-  "Settings/MotionSettingsSection.swift"
  ],
  "If you report this, share the EspressU report: Settings › System › Device report and logs.": [
   "ContentView.swift"
@@ -2387,7 +2303,6 @@
   "Settings/EspressUSettingsGraphicPacks.swift"
  ],
  "Interpreter": [
-  "Settings/CPUSettingsSection.swift",
   "Settings/EspressUSettingsContent.swift"
  ],
  "Is LocalDevVPN connected? Use Wi-Fi if you can; without Wi-Fi, turn on mobile data, connect LocalDevVPN, then Airplane Mode.": [
@@ -2461,13 +2376,9 @@
   "Settings/EspressUSettingsSubpages.swift",
   "Settings/EspressUSettingsView.swift"
  ],
- "Keep defaults": [
-  "Settings/SettingsModeSection.swift"
- ],
  "Keep going": [
   "RenderScale.swift",
-  "Settings/EspressUSettingsContent.swift",
-  "Settings/GraphicsSettingsSection.swift"
+  "Settings/EspressUSettingsContent.swift"
  ],
  "Keep playing": [
   "HomeMenu.swift"
@@ -2782,14 +2693,10 @@
  "Max brightness while playing": [
   "Settings/EspressUSettingsContent.swift"
  ],
- "Max screen brightness while playing": [
-  "Settings/DisplaySettingsSection.swift"
- ],
  "Medium": [
   "ScreenBrightness.swift"
  ],
  "Memory": [
-  "Settings/CPUSettingsSection.swift",
   "Settings/EspressUSettingsContent.swift"
  ],
  "Memory is running low": [
@@ -2808,17 +2715,10 @@
  "Meta files (app.xml, meta.xml, cos.xml) are missing or damaged.": [
   "DlcUpdateImport.swift"
  ],
- "Metal draws the picture. Resolution, filters and gamma apply from the next game you start.": [
-  "Settings/GraphicsSettingsSection.swift"
- ],
  "Microphone": [
   "GameDataStore.swift"
  ],
- "Microphone access is off": [
-  "Settings/AudioSettingsSection.swift"
- ],
  "Microphone volume": [
-  "Settings/AudioSettingsSection.swift",
   "Settings/EspressUSettingsContent.swift"
  ],
  "Mii details": [
@@ -2877,21 +2777,8 @@
  "Motion": [
   "Settings/EspressUSettingsContent.swift"
  ],
- "Motion & Aiming": [
-  "Settings/MotionSettingsSection.swift"
- ],
- "Motion aiming": [
-  "Settings/MotionSettingsSection.swift"
- ],
- "Motion aiming feeds this device's gyroscope and accelerometer to the emulated GamePad, so games that aim by moving the GamePad work the way they do on a Wii U. Hold the device like the GamePad, screen toward you, and tilt or turn it. It follows the way the screen is turned, so it works in every orientation.\n\nMotion from: This device uses the iPad or iPhone itself. Controller uses the motion sensors of a connected controller that has them (DualShock 4, DualSense, Switch Pro Controller) and falls back to the device when there is none. Controller motion has had little testing.\n\nSensitivity is how far the GamePad turns for a given movement. 1.00x matches the real GamePad. Turn it up if you have to move the device a long way to turn.\n\nRecentre aim forgets where the GamePad has been pointing and treats the current position as straight ahead. Use it when aim has drifted, or after turning in your seat. Many games also have their own recentre button.\n\nIf aiming turns the wrong way, \"If aim feels backwards\" reverses left and right, or up and down.\n\nTurn Motion aiming off to aim with the sticks only. A game with its own motion option, Splatoon included, should have that switched off as well.": [
-  "Settings/MotionSettingsSection.swift"
- ],
  "Motion from": [
-  "Settings/EspressUSettingsContent.swift",
-  "Settings/MotionSettingsSection.swift"
- ],
- "Motion is off. Games see a GamePad that never moves.": [
-  "Settings/MotionSettingsSection.swift"
+  "Settings/EspressUSettingsContent.swift"
  ],
  "Motion tuning": [
   "Settings/AdvancedSettings.swift"
@@ -3074,9 +2961,6 @@
  "North America": [
   "CoverArtNaming.swift"
  ],
- "Not Now": [
-  "Settings/AudioSettingsSection.swift"
- ],
  "Not Present": [
   "StikJITCoordinator.swift"
  ],
@@ -3087,7 +2971,6 @@
   "StikJITCoordinator.swift"
  ],
  "Not decided yet": [
-  "Settings/CPUSettingsSection.swift",
   "Settings/EspressUSettingsContent.swift"
  ],
  "Not decided yet - the CPU path is chosen when the engine initializes, on the first launch.": [
@@ -3189,7 +3072,6 @@
   "EmulatedDevicesView.swift",
   "EspressUCoverPicker.swift",
   "Settings/AccountSettingsSection.swift",
-  "Settings/DisplaySettingsSection.swift",
   "Settings/EspressUSettingsSubpages.swift",
   "Settings/EspressUSettingsView.swift",
   "Settings/KeysSettingsSection.swift",
@@ -3204,7 +3086,6 @@
   "PerGameAdvancedSettings.swift",
   "PerGameSettings.swift",
   "ScreenBrightness.swift",
-  "Settings/DisplaySettingsSection.swift",
   "Settings/EspressUSettingsContent.swift",
   "Settings/EspressUSettingsGraphicPacks.swift",
   "Settings/EspressUSettingsView.swift",
@@ -3212,15 +3093,6 @@
  ],
  "Off for games that break with it on.": [
   "EspressUGamePage.swift"
- ],
- "Off: frames are shown the moment they're ready.": [
-  "Settings/GraphicsSettingsSection.swift"
- ],
- "Off: the external display shows the TV screen.": [
-  "Settings/DisplaySettingsSection.swift"
- ],
- "Off: the normal balance of speed and quality.": [
-  "Settings/CPUSettingsSection.swift"
  ],
  "Offline": [
   "DeviceConnection.swift",
@@ -3248,9 +3120,6 @@
  ],
  "On-screen controls": [
   "LayoutPanels.swift"
- ],
- "On: the external display shows the GamePad screen.": [
-  "Settings/DisplaySettingsSection.swift"
  ],
  "One game per row, with details": [
   "LibraryOrganization.swift"
@@ -3313,9 +3182,6 @@
  "Only takes the game out of your library. Its file stays where it is. Your saves and options are kept.": [
   "GamePageView.swift"
  ],
- "Only the settings most people need. The rest are off, at their defaults.": [
-  "Settings/SettingsModeSection.swift"
- ],
  "Only works with the Metal renderer. Switch the renderer in Settings > Graphics.": [
   "GraphicPackModel.swift"
  ],
@@ -3329,9 +3195,6 @@
   "Settings/EspressUSettingsGraphicPacks.swift",
   "Settings/EspressUSettingsSubpages.swift",
   "Settings/EspressUSettingsView.swift"
- ],
- "Open Settings": [
-  "Settings/AudioSettingsSection.swift"
  ],
  "Open Settings › Privacy & Security › Developer Mode and tap \"Pair with %@\".": [
   "JITOverview.swift"
@@ -3403,12 +3266,10 @@
   "Settings/AdvancedSettings.swift"
  ],
  "Override gamma": [
-  "Settings/EspressUSettingsContent.swift",
-  "Settings/GraphicsSettingsSection.swift"
+  "Settings/EspressUSettingsContent.swift"
  ],
  "Override the game's gamma": [
-  "Settings/EspressUSettingsContent.swift",
-  "Settings/GraphicsSettingsSection.swift"
+  "Settings/EspressUSettingsContent.swift"
  ],
  "Overrides": [
   "PerGameSettings.swift"
@@ -3761,17 +3622,10 @@
   "LibraryOrganization.swift"
  ],
  "Recentre aim": [
-  "HomeMenu.swift",
-  "Settings/MotionSettingsSection.swift"
- ],
- "Recentred": [
-  "Settings/MotionSettingsSection.swift"
+  "HomeMenu.swift"
  ],
  "Recompiler": [
   "Settings/EspressUSettingsContent.swift"
- ],
- "Recompiler (JIT)": [
-  "Settings/CPUSettingsSection.swift"
  ],
  "Red": [
   "Settings/EspressUSettingsSubpages.swift"
@@ -3905,9 +3759,6 @@
  "Renderer, scaling filters, gamma.": [
   "Settings/EspressUSettingsContent.swift"
  ],
- "Rendering comes first: steady frames at the game's own Wii U frame rate, never faster.": [
-  "Settings/GraphicsSettingsSection.swift"
- ],
  "Reopens the first-launch guide.": [
   "Onboarding/OnboardingState.swift"
  ],
@@ -4025,8 +3876,7 @@
  "Resolution": [
   "EspressUGamePage.swift",
   "PerGameAdvancedSettings.swift",
-  "Settings/EspressUSettingsContent.swift",
-  "Settings/GraphicsSettingsSection.swift"
+  "Settings/EspressUSettingsContent.swift"
  ],
  "Resolution on this device": [
   "GraphicPacksView.swift"
@@ -4050,24 +3900,12 @@
  "Restart the device and try again.": [
   "StikJITCoordinator.swift"
  ],
- "Restore": [
-  "Settings/SettingsModeSection.swift"
- ],
- "Restore your previous advanced settings?": [
-  "Settings/SettingsModeSection.swift"
- ],
  "Resume": [
   "ContentView.swift",
   "HomeMenu.swift"
  ],
  "Returns to the HOME menu.": [
   "HomeMenu.swift"
- ],
- "Reverse left and right": [
-  "Settings/MotionSettingsSection.swift"
- ],
- "Reverse up and down": [
-  "Settings/MotionSettingsSection.swift"
  ],
  "Right Pad: Bottom Left": [
   "EmulatedDevicesView.swift"
@@ -4158,12 +3996,6 @@
  "Screen & Sound": [
   "Settings/EspressUSettingsModel.swift"
  ],
- "Screen Layout": [
-  "Settings/DisplaySettingsSection.swift"
- ],
- "Screen Layout arranges the TV and GamePad on this device. The external display is off until you turn it on, and needs a second screen that EspressU can open a window on; AirPlay mirroring doesn't count.": [
-  "Settings/DisplaySettingsSection.swift"
- ],
  "Screen and controls": [
   "EspressUGamePage.swift"
  ],
@@ -4204,8 +4036,7 @@
   "Settings/EspressUSettingsSubpages.swift"
  ],
  "Sensitivity": [
-  "Settings/EspressUSettingsContent.swift",
-  "Settings/MotionSettingsSection.swift"
+  "Settings/EspressUSettingsContent.swift"
  ],
  "Serious": [
   "ThermalMonitor.swift"
@@ -4221,9 +4052,6 @@
   "PerGameAdvancedSettings.swift",
   "PerGameSettings.swift"
  ],
- "Sets your screen to full brightness during a game and puts it back afterwards.": [
-  "Settings/DisplaySettingsSection.swift"
- ],
  "Settings": [
   "ContentView.swift",
   "EspressUHome.swift",
@@ -4235,9 +4063,6 @@
  "Settings imported. Some changes apply the next time you start a game.": [
   "Settings/EspressUSettingsSubpages.swift",
   "Settings/SettingsBackupSection.swift"
- ],
- "Settings mode": [
-  "Settings/SettingsModeSection.swift"
  ],
  "Settings reset to defaults.": [
   "Settings/AboutSettingsSection.swift"
@@ -4322,9 +4147,6 @@
  "Show all games": [
   "ContentView.swift"
  ],
- "Show as": [
-  "Settings/CPUSettingsSection.swift"
- ],
  "Show control options": [
   "Crema/CremaElementPanel.swift"
  ],
@@ -4335,11 +4157,7 @@
   "LibraryOrganization.swift"
  ],
  "Show swap button": [
-  "Settings/DisplaySettingsSection.swift",
   "Settings/EspressUSettingsContent.swift"
- ],
- "Show swap button during play": [
-  "Settings/DisplaySettingsSection.swift"
  ],
  "Show the welcome guide again": [
   "Settings/EspressUSettingsContent.swift"
@@ -4422,9 +4240,6 @@
  ],
  "Slightly softer than Native, noticeably cheaper to draw.": [
   "RenderScale.swift"
- ],
- "Slower but more accurate: one CPU core and stricter GPU syncing.": [
-  "Settings/CPUSettingsSection.swift"
  ],
  "Slower but more accurate: one CPU core and stricter GPU syncing. Can fix a game that glitches or crashes.": [
   "Settings/EspressUSettingsContent.swift"
@@ -4510,8 +4325,7 @@
   "EspressUGamePage.swift",
   "PerGameAdvancedSettings.swift",
   "Settings/AdvancedSettings.swift",
-  "Settings/EspressUSettingsContent.swift",
-  "Settings/GraphicsSettingsSection.swift"
+  "Settings/EspressUSettingsContent.swift"
  ],
  "Step %@: %@. %@": [
   "Onboarding/EspressUOnboarding.swift"
@@ -4524,9 +4338,6 @@
  ],
  "Stick feel": [
   "Settings/AdvancedSettings.swift"
- ],
- "Stick only. The GamePad never moves.": [
-  "Settings/MotionSettingsSection.swift"
  ],
  "Sticks": [
   "ControllerMapping.swift"
@@ -4550,15 +4361,11 @@
  "Stored outside EspressU, played in place": [
   "LibraryOrganization.swift"
  ],
- "Stretch picture to fill the screen": [
-  "Settings/GraphicsSettingsSection.swift"
- ],
  "Stretch to fill": [
   "Settings/EspressUSettingsContent.swift"
  ],
  "Strong": [
-  "ScreenBrightness.swift",
-  "Settings/DisplaySettingsSection.swift"
+  "ScreenBrightness.swift"
  ],
  "Suggested fix": [
   "GraphicPacksView.swift"
@@ -4588,27 +4395,13 @@
   "ControllerMapping.swift",
   "Settings/EspressUSettingsModel.swift"
  ],
- "TV and GamePad audio are separate tracks with their own on/off, volume and channel layout.\n\nChannels: Mono mixes everything to one channel, Stereo splits left and right (default), Surround asks the game for more channels; most games only use stereo. Turning TV or GamePad audio on or off, and changing channels, applies the next time you start a game.\n\nGamePad audio plays whatever the game sends to the GamePad speaker. Many games send nothing different from the TV mix.\n\nUse microphone feeds your device's real microphone to games that ask for the GamePad mic, while the game has the mic open. iOS asks for permission the first time you turn it on; if you say no, it switches back off. While it's on, the in-game Blow button is hidden. When it's off, games still see a GamePad mic, but it only hears the Blow button (a simulated puff of air) and iOS never asks for permission. Microphone volume (50 is normal, 100 is twice as loud) applies the next time a game opens the mic.": [
-  "Settings/AudioSettingsSection.swift"
- ],
- "TV and GamePad audio have their own volume and channel layout. GamePad audio plays through this device's speaker or headphones. Use the microphone to give games your real voice and sounds through the GamePad mic; otherwise the in-game Blow button covers games that ask you to blow.": [
-  "Settings/AudioSettingsSection.swift"
- ],
- "TV audio": [
-  "Settings/AudioSettingsSection.swift"
- ],
  "TV channels": [
-  "Settings/AudioSettingsSection.swift",
   "Settings/EspressUSettingsContent.swift"
- ],
- "TV screen": [
-  "Settings/DisplaySettingsSection.swift"
  ],
  "TV sound": [
   "Settings/EspressUSettingsContent.swift"
  ],
  "TV volume": [
-  "Settings/AudioSettingsSection.swift",
   "Settings/EspressUSettingsContent.swift"
  ],
  "TV with small GamePad": [
@@ -4749,9 +4542,6 @@
  "The Network Service can't be changed while a game is running. Close the game first.": [
   "Settings/AccountSettingsSection.swift"
  ],
- "The Wii U has two screens: the TV and the GamePad.\n\nScreen Layout: Single Screen shows one at a time with a swap button; Adaptive shows both, stacked in portrait and side by side in landscape; Both Screens (GamePad Top Right) keeps the TV full size with a small GamePad inset.\n\nAllow portrait during games (iPhone): hold the phone upright and the picture goes along the top with the controls below it. Menus stay in landscape. Turn it off if you'd rather a game never turns when the phone tilts; the iOS rotation lock works too.\n\nThe external display is off by default; turn it on before connecting a display. Then choose which Wii U screen it shows, and what this device shows next to it: the other screen, the same screen, or only the controls. It is experimental and hasn't been tested on much hardware.": [
-  "Settings/DisplaySettingsSection.swift"
- ],
  "The Wii U system language games see. Automatic follows your device language. Games that don't have it fall back to their own default. Applies the next time you start a game.": [
   "Settings/EspressUSettingsContent.swift"
  ],
@@ -4814,15 +4604,6 @@
  ],
  "The engine didn't report a reason.": [
   "ContentView.swift"
- ],
- "The external display shows the %@ and this device shows the %@.": [
-  "Settings/DisplaySettingsSection.swift"
- ],
- "The external display shows the %@. This device shows only the on-screen controls on black.": [
-  "Settings/DisplaySettingsSection.swift"
- ],
- "The fast way to run games. Needs a JIT enabler; without one the slow interpreter runs instead.": [
-  "Settings/CPUSettingsSection.swift"
  ],
  "The file isn't a valid zip archive.": [
   "MiniZip.swift"
@@ -4902,9 +4683,6 @@
  "The recompiler is on in Settings, but no JIT enabler is attached (cs_flags %@), so the %@ interpreter is running. Launch through StikJIT, SideStore or LiveContainer to use the recompiler. Cores: %@.": [
   "extra_strings.txt"
  ],
- "The recompiler needs a JIT enabler (StikJIT, SideStore or LiveContainer). Without one the interpreter runs instead, which is much slower; the CPU line above shows which you got.\n\nFavour accuracy is slower but can fix a game that glitches, desyncs or crashes. It also builds every shader before it is needed, whatever Compile shaders in the background is set to.\n\nFavour performance is the opposite trade: everything runs as fast as EspressU can make it, and some quality goes. The picture is drawn at Balanced at most with linear scaling, so it's softer. Shaders skip the Wii U's exact multiply rule, which is faster but can make lighting or shadows look wrong in some games. Shaders always compile in the background, so things can pop in for a moment instead of the game pausing. Crash reports carry less detail. Favour accuracy and Favour performance turn each other off, and a game set to favour accuracy in its own options still does.\n\nCool down automatically acts when iOS reports the device is overheating, and Device heat shows that same state. In Advanced mode, Cool down starts at picks the point: Serious (the default) acts as soon as iOS starts throttling, Critical waits until iOS is throttling hard.\n\nThe recompiler, Favour accuracy, Favour performance, One-core mode and CPU cores apply the next time you start a game.": [
-  "Settings/CPUSettingsSection.swift"
- ],
  "The same title was added twice.": [
   "GameContentSection.swift"
  ],
@@ -4962,9 +4740,6 @@
  "These are independent projects, listed for information. EspressU doesn't host them, and there's no server address built in for them: import the network_services.xml their host gives you.\n\nPretendo Network is built in under Network Service, but it needs a Wii U's account and console files.": [
   "CustomServers.swift"
  ],
- "They were saved when you switched to Basic. Keep defaults forgets them.": [
-  "Settings/SettingsModeSection.swift"
- ],
  "This .wua holds more than the one update or DLC for this game. Use a .wua with just that content.": [
   "DlcUpdateImport.swift"
  ],
@@ -4988,14 +4763,7 @@
  ],
  "This device": [
   "Settings/EspressUSettingsContent.swift",
-  "Settings/EspressUSettingsSubpages.swift",
-  "Settings/MotionSettingsSection.swift"
- ],
- "This device doesn't support mesh shaders, so some graphic packs may not render correctly. See Graphic Packs under Library.": [
-  "Settings/GraphicsSettingsSection.swift"
- ],
- "This device has no motion sensors, so the GamePad will stay still.": [
-  "Settings/MotionSettingsSection.swift"
+  "Settings/EspressUSettingsSubpages.swift"
  ],
  "This encrypted folder is missing one or more .app files listed in its title.tmd.": [
   "DlcUpdateImport.swift"
@@ -5062,9 +4830,6 @@
  ],
  "This replaces %@'s current save. The one you have now is backed up first, and the game should be closed before you do this.": [
   "PerGameSettings.swift"
- ],
- "Tilt and turn the device to aim, like the GamePad.": [
-  "Settings/MotionSettingsSection.swift"
  ],
  "Times played": [
   "EspressUGamePage.swift",
@@ -5208,9 +4973,6 @@
   "Settings/EspressUSettingsControlsPages.swift",
   "Settings/EspressUSettingsGraphicPacks.swift"
  ],
- "Use %@ microphone": [
-  "Settings/AudioSettingsSection.swift"
- ],
  "Use Global Default": [
   "PerGameAdvancedSettings.swift",
   "PerGameSettings.swift"
@@ -5223,9 +4985,6 @@
  ],
  "Use This Cover": [
   "CoverArtPickerView.swift"
- ],
- "Use an external display": [
-  "Settings/DisplaySettingsSection.swift"
  ],
  "Use figure ID 0 to create a blank vehicle or gadget tag for the game to write.": [
   "EmulatedDevicesView.swift"
@@ -5248,9 +5007,6 @@
  "Use the original title": [
   "EspressUGamePage.swift",
   "EspressURenameView.swift"
- ],
- "Use the recompiler (JIT)": [
-  "Settings/CPUSettingsSection.swift"
  ],
  "Use the suggested setting": [
   "EspressUGamePacksView.swift",
@@ -5276,14 +5032,8 @@
  "Used when the picture is drawn smaller.": [
   "Settings/EspressUSettingsContent.swift"
  ],
- "Using a connected controller's motion sensors.": [
-  "Settings/MotionSettingsSection.swift"
- ],
  "Using the automatic cover.": [
   "CoverArtPickerView.swift"
- ],
- "Using this device's gyroscope and accelerometer.": [
-  "Settings/MotionSettingsSection.swift"
  ],
  "Using your custom cover.": [
   "CoverArtPickerView.swift"
@@ -5318,8 +5068,7 @@
   "Settings/EspressUSettingsContent.swift"
  ],
  "Wait for it": [
-  "RenderScale.swift",
-  "Settings/GraphicsSettingsSection.swift"
+  "RenderScale.swift"
  ],
  "Waiting for Settings…": [
   "JITOverview.swift"
@@ -5357,15 +5106,9 @@
  "What this game has saved so it starts faster. Clearing needs the game closed.": [
   "GameShaderCacheSection.swift"
  ],
- "When a TV is connected, this device shows": [
-  "Settings/DisplaySettingsSection.swift"
- ],
  "When a new effect appears": [
   "EspressUGamePage.swift",
   "Settings/EspressUSettingsContent.swift"
- ],
- "When iOS reports the device is overheating, lowers resolution and CPU load until it cools.": [
-  "Settings/CPUSettingsSection.swift"
  ],
  "When silent mode is on, games make no sound. Takes effect from the next game you start. With the microphone on, game audio keeps playing.": [
   "MenuMusic.swift"
