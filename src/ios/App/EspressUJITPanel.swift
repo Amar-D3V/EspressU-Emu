@@ -110,14 +110,14 @@ struct EspressUJITPanel: View {
             .onValueChange(of: model.focus) { index in
                 let rows = model.rows
                 guard showsFocus, rows.indices.contains(index) else { return }
-                withAnimation(.easeOut(duration: 0.15)) { proxy.scrollTo(rows[index].id) }
+                withAnimation(.respectingReduceMotion(.easeOut(duration: 0.15))) { proxy.scrollTo(rows[index].id) }
             }
             }
         }
         .padding(18)
         .frame(maxWidth: 460)
         .espressUSurface(RoundedRectangle(cornerRadius: 30, style: .continuous))
-        .animation(.easeOut(duration: 0.15), value: model.focus)
+        .animation(.respectingReduceMotion(.easeOut(duration: 0.15)), value: model.focus)
         .onValueChange(of: scenePhase) { phase in
             if phase == .active { model.refreshAfterReturn() }
         }

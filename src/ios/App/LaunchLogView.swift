@@ -104,7 +104,7 @@ struct LaunchLogView: View {
                 }
                 .onValueChange(of: store.lines.count) { count in
                     guard count > 0 else { return }
-                    withAnimation(.easeOut(duration: 0.12)) {
+                    withAnimation(.respectingReduceMotion(.easeOut(duration: 0.12))) {
                         proxy.scrollTo(count - 1, anchor: .bottom)
                     }
                 }

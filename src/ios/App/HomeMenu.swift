@@ -210,7 +210,7 @@ struct HomeMenuOverlay: View {
                 .onValueChange(of: focus) { _ in
                     let current = rows
                     if current.indices.contains(focus) {
-                        withAnimation(.easeInOut(duration: 0.15)) { reader.scrollTo(current[focus].id) }
+                        withAnimation(.respectingReduceMotion(.easeInOut(duration: 0.15))) { reader.scrollTo(current[focus].id) }
                     }
                 }
             }
@@ -221,7 +221,7 @@ struct HomeMenuOverlay: View {
         .frame(width: 330)
         .modifier(HomeMenuPanelBackground())
         .environment(\.colorScheme, .dark)
-        .transition(.scale(scale: 0.94).combined(with: .opacity))
+        .transition(.respectingReduceMotion(.scale(scale: 0.94).combined(with: .opacity)))
     }
 
     private var headerTitle: String {

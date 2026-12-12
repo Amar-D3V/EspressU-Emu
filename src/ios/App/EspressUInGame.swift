@@ -48,7 +48,7 @@ struct InGameBlowButton: View {
             .background(Circle().fill(Color.white.opacity(blowing ? 0.26 : 0)))
             .espressUSurface(Circle())
             .scaleEffect(blowing ? 0.92 : 1)
-            .animation(.easeOut(duration: 0.12), value: blowing)
+            .animation(.respectingReduceMotion(.easeOut(duration: 0.12)), value: blowing)
             .opacity(enabled ? 1 : 0.4)
             .frame(width: hitSize, height: hitSize)
             .contentShape(Rectangle())
@@ -90,6 +90,6 @@ private struct InGamePillPressStyle: ButtonStyle {
         configuration.label
             .background(Color.white.opacity(configuration.isPressed ? 0.18 : 0), in: Capsule())
             .scaleEffect(configuration.isPressed ? 0.95 : 1)
-            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
+            .animation(.respectingReduceMotion(.easeOut(duration: 0.12)), value: configuration.isPressed)
     }
 }

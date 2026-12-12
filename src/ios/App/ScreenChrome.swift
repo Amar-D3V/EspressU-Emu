@@ -168,7 +168,7 @@ struct ScreenCardButtonStyle: ButtonStyle {
         configuration.label
             .scaleEffect(configuration.isPressed ? 0.975 : 1.0)
             .opacity(configuration.isPressed ? 0.88 : 1.0)
-            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
+            .animation(.respectingReduceMotion(.easeOut(duration: 0.12)), value: configuration.isPressed)
     }
 }
 
@@ -181,7 +181,7 @@ struct ScreenRowActionStyle: ButtonStyle {
             .screenRowActionChrome(isDestructive: isDestructive,
                                   isProminent: isProminent,
                                   isPressed: configuration.isPressed)
-            .animation(.easeOut(duration: 0.1), value: configuration.isPressed)
+            .animation(.respectingReduceMotion(.easeOut(duration: 0.1)), value: configuration.isPressed)
     }
 }
 
