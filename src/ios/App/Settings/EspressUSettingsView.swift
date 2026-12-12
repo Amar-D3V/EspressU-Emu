@@ -375,7 +375,7 @@ struct EspressUSettingsView: View {
                             .font(isWide ? .largeTitle.bold() : .title.bold())
                             .foregroundColor(EspressUTheme.brownDarkest)
                         Text(loc(summary))
-                            .font(.system(size: isWide ? 16 : 15))
+                            .font(isWide ? .callout : .subheadline)
                             .foregroundColor(EspressUTheme.brownMid)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -592,7 +592,7 @@ struct EspressUSettingsView: View {
                         }
                         Spacer(minLength: 8)
                         Text(loc(value))
-                            .font(.system(size: 15, weight: changed ? .bold : .regular))
+                            .font(.subheadline.weight(changed ? .bold : .regular))
                             .foregroundColor(changed ? EspressUTheme.accentText : EspressUTheme.brownMid)
                             .padding(.horizontal, 12)
                             .padding(.vertical, 7)
