@@ -812,6 +812,12 @@
   "GraphicPacksView.swift",
   "Settings/EspressUSettingsGraphicPacks.swift"
  ],
+ "Checking the Developer Disk Image…": [
+  "StikJITCoordinator.swift"
+ ],
+ "Checking the mount…": [
+  "StikJITCoordinator.swift"
+ ],
  "Checks for new community packs every time EspressU opens and installs them in the background.": [
   "Settings/EspressUSettingsGraphicPacks.swift"
  ],
@@ -1465,6 +1471,12 @@
  ],
  "Downloading GameTDB database": [
   "GameDataStore.swift"
+ ],
+ "Downloading the Developer Disk Image needs internet. Connect to the internet and try again.": [
+  "StikJITCoordinator.swift"
+ ],
+ "Downloading the Developer Disk Image…": [
+  "StikJITCoordinator.swift"
  ],
  "Downloading…": [
   "EspressUGamePacksView.swift",
@@ -2326,6 +2338,9 @@
   "Settings/CPUSettingsSection.swift",
   "Settings/EspressUSettingsContent.swift"
  ],
+ "Is LocalDevVPN connected? Use Wi-Fi if you can; without Wi-Fi, turn on mobile data, connect LocalDevVPN, then Airplane Mode.": [
+  "StikJITCoordinator.swift"
+ ],
  "It installs when this page is opened with no game running.": [
   "EspressUGamePacksView.swift",
   "Settings/EspressUSettingsGraphicPacks.swift"
@@ -2356,6 +2371,9 @@
  ],
  "JIT is on": [
   "JITOverview.swift"
+ ],
+ "JIT is on.": [
+  "StikJITCoordinator.swift"
  ],
  "JIT off": [
   "JITOverview.swift"
@@ -2613,6 +2631,9 @@
  "Looking for packs…": [
   "Settings/EspressUSettingsGraphicPacks.swift"
  ],
+ "Looking for the device through LocalDevVPN…": [
+  "StikJITCoordinator.swift"
+ ],
  "Low": [
   "GameDataStore.swift",
   "ScreenBrightness.swift"
@@ -2801,6 +2822,9 @@
  ],
  "Motion tuning": [
   "Settings/AdvancedSettings.swift"
+ ],
+ "Mounting the Developer Disk Image…": [
+  "StikJITCoordinator.swift"
  ],
  "Move": [
   "EmulatedDevicesView.swift"
@@ -3357,6 +3381,9 @@
  "Pair this device": [
   "Onboarding/EspressUOnboarding.swift",
   "Settings/EspressUSettingsJIT.swift"
+ ],
+ "Pair this device again or import a fresh pairing file.": [
+  "StikJITCoordinator.swift"
  ],
  "Pair this device or import a pairing file first: Settings › JIT.": [
   "StikJITCoordinator.swift"
@@ -3929,6 +3956,9 @@
  "Restart needed before %@": [
   "ContentView.swift"
  ],
+ "Restart the device and try again.": [
+  "StikJITCoordinator.swift"
+ ],
  "Restore": [
   "Settings/SettingsModeSection.swift"
  ],
@@ -3971,6 +4001,9 @@
  ],
  "Running on": [
   "Settings/EspressUSettingsContent.swift"
+ ],
+ "Running the JIT script…": [
+  "StikJITCoordinator.swift"
  ],
  "Save": [
   "CustomServers.swift",
@@ -4618,6 +4651,9 @@
  ],
  "The active network_services.xml goes too.": [
   "Settings/EspressUSettingsControlsPages.swift"
+ ],
+ "The cached Developer Disk Image is gone. It's downloaded again the next time JIT switches on.": [
+  "StikJITCoordinator.swift"
  ],
  "The community packs are downloaded from the Cemu graphic packs project's latest release on GitHub. The download is verified (size and a checksum on every file) before it replaces anything, and it needs free space for the zip and the extracted copy. If it fails or is cancelled, the packs you already have stay as they were.\n\nEspressU checks for a newer release when you open this screen, at most once a day, or when you tap Check for updates. Pack choices (which packs are on and their options) are kept across updates.\n\nThe download keeps going if you leave the app.": [
   "GraphicPacksView.swift"
@@ -5302,6 +5338,9 @@
  ],
  "Your play": [
   "GamePageView.swift"
+ ],
+ "Your previous save was backed up first.": [
+  "GameSaveTransfer.swift"
  ],
  "ZL": [
   "ControllerMapping.swift",

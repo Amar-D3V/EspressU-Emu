@@ -1672,5 +1672,18 @@
  "Each option here follows the matching setting in Settings until you give this game its own value, and then keeps it whatever Settings says.\n\nResolution and the two scaling filters change how the picture is drawn for this game. Favour performance and Steady frame rate work as they do in Settings, for this game only.\n\nScreen layout and Hide on-screen controls when a controller is connected are put in place when the game starts, and your own choices come back when it stops. A layout change you make during the game is not kept.\n\nPerformance overlay turns the readout on or off for this game. On uses the corner chosen in Settings, or the top left if Settings has it off.\n\nReset this game's options puts every option for this game, in this screen and the one above, back on Settings.": "Ogni opzione qui segue l'impostazione corrispondente nelle Impostazioni finché non dai a questo gioco un valore proprio, e da allora lo mantiene qualunque cosa dicano le Impostazioni.\n\nRisoluzione e i due filtri di scalatura cambiano come viene disegnata l'immagine per questo gioco. Privilegia prestazioni e Frame rate stabile funzionano come nelle Impostazioni, solo per questo gioco.\n\nLayout dello schermo e Nascondi i controlli su schermo quando un controller è connesso vengono applicati all'avvio del gioco e le tue scelte tornano quando si ferma. Un cambio di layout fatto durante il gioco non viene mantenuto.\n\nOverlay prestazioni attiva o disattiva l'indicatore per questo gioco. Attivo usa l'angolo scelto nelle Impostazioni, oppure in alto a sinistra se le Impostazioni lo hanno disattivato.\n\nRipristina le opzioni di questo gioco riporta ogni opzione di questo gioco, in questa schermata e in quella sopra, alle Impostazioni.",
  "Couldn't load the figure": "Impossibile caricare la statuina",
  "Couldn't move the figure": "Impossibile spostare la statuina",
- "Couldn't clear the slot": "Impossibile svuotare lo slot"
+ "Couldn't clear the slot": "Impossibile svuotare lo slot",
+ "Checking the Developer Disk Image…": "Verifica della Developer Disk Image…",
+ "Checking the mount…": "Verifica del montaggio…",
+ "Downloading the Developer Disk Image needs internet. Connect to the internet and try again.": "Per scaricare la Developer Disk Image serve internet. Connettiti a internet e riprova.",
+ "Downloading the Developer Disk Image…": "Download della Developer Disk Image…",
+ "Is LocalDevVPN connected? Use Wi-Fi if you can; without Wi-Fi, turn on mobile data, connect LocalDevVPN, then Airplane Mode.": "LocalDevVPN è connessa? Usa il Wi-Fi se puoi; senza Wi-Fi, attiva i dati cellulare, connetti LocalDevVPN, poi la modalità aereo.",
+ "JIT is on.": "JIT è attivo.",
+ "Looking for the device through LocalDevVPN…": "Ricerca del dispositivo tramite LocalDevVPN…",
+ "Mounting the Developer Disk Image…": "Montaggio della Developer Disk Image…",
+ "Pair this device again or import a fresh pairing file.": "Abbina di nuovo questo dispositivo o importa un nuovo file di abbinamento.",
+ "Restart the device and try again.": "Riavvia il dispositivo e riprova.",
+ "Running the JIT script…": "Esecuzione dello script JIT…",
+ "The cached Developer Disk Image is gone. It's downloaded again the next time JIT switches on.": "La Developer Disk Image in cache è stata rimossa. Verrà riscaricata la prossima volta che JIT si attiva.",
+ "Your previous save was backed up first.": "Il salvataggio precedente è stato prima messo da parte."
 }

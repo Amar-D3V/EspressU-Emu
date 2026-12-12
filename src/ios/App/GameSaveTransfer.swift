@@ -156,7 +156,7 @@ enum GameSaveTransfer {
             try fm.createDirectory(at: backups.deletingLastPathComponent(), withIntermediateDirectories: true)
             try fm.moveItem(at: destination, to: backups)
             movedAside = backups
-            backupNote = " Your previous save was backed up first."
+            backupNote = " " + loc("Your previous save was backed up first.")
         }
 
         do {

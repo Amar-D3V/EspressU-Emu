@@ -1672,5 +1672,18 @@
  "Each option here follows the matching setting in Settings until you give this game its own value, and then keeps it whatever Settings says.\n\nResolution and the two scaling filters change how the picture is drawn for this game. Favour performance and Steady frame rate work as they do in Settings, for this game only.\n\nScreen layout and Hide on-screen controls when a controller is connected are put in place when the game starts, and your own choices come back when it stops. A layout change you make during the game is not kept.\n\nPerformance overlay turns the readout on or off for this game. On uses the corner chosen in Settings, or the top left if Settings has it off.\n\nReset this game's options puts every option for this game, in this screen and the one above, back on Settings.": "여기의 각 옵션은 이 게임에 고유한 값을 지정할 때까지 설정의 해당 항목을 따르고, 지정한 뒤에는 설정이 어떻게 바뀌어도 그 값을 유지합니다.\n\n해상도와 두 가지 스케일링 필터는 이 게임의 화면을 그리는 방식을 바꿉니다. 성능 우선과 안정적인 프레임 속도는 설정에서와 같이 작동하며 이 게임에만 적용됩니다.\n\n화면 레이아웃과 컨트롤러 연결 시 화면 속 컨트롤 숨기기는 게임이 시작될 때 적용되고, 게임이 끝나면 직접 선택한 값으로 돌아옵니다. 게임 중에 바꾼 레이아웃은 저장되지 않습니다.\n\n성능 오버레이는 이 게임의 표시를 켜거나 끕니다. 켜면 설정에서 고른 모서리를 사용하며, 설정에서 꺼져 있으면 왼쪽 위를 사용합니다.\n\n\"이 게임의 옵션 초기화\"는 이 화면과 위 화면에 있는 이 게임의 모든 옵션을 다시 설정을 따르도록 되돌립니다.",
  "Couldn't load the figure": "피규어를 불러올 수 없음",
  "Couldn't move the figure": "피규어를 이동할 수 없음",
- "Couldn't clear the slot": "슬롯을 비울 수 없음"
+ "Couldn't clear the slot": "슬롯을 비울 수 없음",
+ "Checking the Developer Disk Image…": "Developer Disk Image 확인 중…",
+ "Checking the mount…": "마운트 확인 중…",
+ "Downloading the Developer Disk Image needs internet. Connect to the internet and try again.": "Developer Disk Image를 다운로드하려면 인터넷이 필요합니다. 인터넷에 연결한 후 다시 시도하세요.",
+ "Downloading the Developer Disk Image…": "Developer Disk Image 다운로드 중…",
+ "Is LocalDevVPN connected? Use Wi-Fi if you can; without Wi-Fi, turn on mobile data, connect LocalDevVPN, then Airplane Mode.": "LocalDevVPN이 연결되어 있나요? 가능하면 Wi-Fi를 사용하세요. Wi-Fi가 없으면 모바일 데이터를 켜고 LocalDevVPN에 연결한 다음 에어플레인 모드를 켜세요.",
+ "JIT is on.": "JIT가 켜져 있습니다.",
+ "Looking for the device through LocalDevVPN…": "LocalDevVPN으로 기기를 찾는 중…",
+ "Mounting the Developer Disk Image…": "Developer Disk Image 마운트 중…",
+ "Pair this device again or import a fresh pairing file.": "이 기기를 다시 페어링하거나 새 페어링 파일을 가져오세요.",
+ "Restart the device and try again.": "기기를 재시동한 후 다시 시도하세요.",
+ "Running the JIT script…": "JIT 스크립트 실행 중…",
+ "The cached Developer Disk Image is gone. It's downloaded again the next time JIT switches on.": "캐시된 Developer Disk Image가 삭제되었습니다. 다음에 JIT가 켜질 때 다시 다운로드됩니다.",
+ "Your previous save was backed up first.": "이전 세이브는 먼저 백업되었습니다."
 }

@@ -1672,5 +1672,18 @@
  "Each option here follows the matching setting in Settings until you give this game its own value, and then keeps it whatever Settings says.\n\nResolution and the two scaling filters change how the picture is drawn for this game. Favour performance and Steady frame rate work as they do in Settings, for this game only.\n\nScreen layout and Hide on-screen controls when a controller is connected are put in place when the game starts, and your own choices come back when it stops. A layout change you make during the game is not kept.\n\nPerformance overlay turns the readout on or off for this game. On uses the corner chosen in Settings, or the top left if Settings has it off.\n\nReset this game's options puts every option for this game, in this screen and the one above, back on Settings.": "ここの各オプションは、このゲームに個別の値を設定するまで設定の対応する項目に従い、設定後は設定側がどう変わってもその値を保持します。\n\n解像度と2つのスケーリングフィルターは、このゲームの映像の描画方法を変えます。「パフォーマンスを優先」「フレームレートの安定化」は設定と同じ動作で、このゲームにだけ適用されます。\n\n「画面レイアウト」と「コントローラー接続時に画面上のコントロールを隠す」はゲームの開始時に反映され、停止すると元の選択に戻ります。ゲーム中に行ったレイアウトの変更は保存されません。\n\n「パフォーマンスオーバーレイ」は、このゲームの表示のオン/オフを切り替えます。オンにすると設定で選んだ隅を使い、設定でオフの場合は左上を使います。\n\n「このゲームのオプションをリセット」は、この画面と上の画面にあるこのゲームのすべてのオプションを設定に従う状態に戻します。",
  "Couldn't load the figure": "フィギュアを読み込めませんでした",
  "Couldn't move the figure": "フィギュアを移動できませんでした",
- "Couldn't clear the slot": "スロットを空にできませんでした"
+ "Couldn't clear the slot": "スロットを空にできませんでした",
+ "Checking the Developer Disk Image…": "Developer Disk Imageを確認中…",
+ "Checking the mount…": "マウントを確認中…",
+ "Downloading the Developer Disk Image needs internet. Connect to the internet and try again.": "Developer Disk Imageのダウンロードにはインターネットが必要です。インターネットに接続してもう一度お試しください。",
+ "Downloading the Developer Disk Image…": "Developer Disk Imageをダウンロード中…",
+ "Is LocalDevVPN connected? Use Wi-Fi if you can; without Wi-Fi, turn on mobile data, connect LocalDevVPN, then Airplane Mode.": "LocalDevVPNは接続されていますか？できればWi-Fiを使ってください。Wi-Fiがない場合は、モバイルデータ通信をオンにしてLocalDevVPNに接続し、それから機内モードにします。",
+ "JIT is on.": "JITはオンです。",
+ "Looking for the device through LocalDevVPN…": "LocalDevVPN経由でデバイスを探しています…",
+ "Mounting the Developer Disk Image…": "Developer Disk Imageをマウント中…",
+ "Pair this device again or import a fresh pairing file.": "このデバイスをもう一度ペアリングするか、新しいペアリングファイルを読み込んでください。",
+ "Restart the device and try again.": "デバイスを再起動して、もう一度お試しください。",
+ "Running the JIT script…": "JITスクリプトを実行中…",
+ "The cached Developer Disk Image is gone. It's downloaded again the next time JIT switches on.": "キャッシュされたDeveloper Disk Imageを削除しました。次にJITがオンになるときに再ダウンロードされます。",
+ "Your previous save was backed up first.": "以前のセーブデータは先にバックアップされています。"
 }
