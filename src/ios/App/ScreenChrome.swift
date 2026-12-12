@@ -142,7 +142,7 @@ struct ScreenChip: View {
         if UIStyle.isClassic {
             return AnyView(
                 Text(loc(text))
-                    .font(.system(size: 11))
+                    .font(.caption2)
                     .foregroundColor(.secondary)
             )
         }

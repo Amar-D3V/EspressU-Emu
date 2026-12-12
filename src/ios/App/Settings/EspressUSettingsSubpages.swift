@@ -458,7 +458,7 @@ extension EspressUSettingsView {
                              })),
                 SettingsItem(id: "diag.report", title: "", control: .banner(AnyView(
                     Text(loc(report))
-                        .font(.system(size: 12, design: .monospaced))
+                        .font(.system(.caption, design: .monospaced))
                         .foregroundColor(EspressUTheme.brownMid)
                         .fixedSize(horizontal: false, vertical: true)))),
             ]),

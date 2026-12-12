@@ -30,7 +30,7 @@ struct InfoButton: View {
                     ScrollView {
                         EspressUCard {
                             Text(loc(text))
-                                .font(.system(size: 15))
+                                .font(.subheadline)
                                 .lineSpacing(3)
                                 .foregroundColor(EspressUTheme.brownDarkest)
                                 .frame(maxWidth: .infinity, alignment: .leading)

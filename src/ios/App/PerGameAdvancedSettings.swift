@@ -316,7 +316,7 @@ private struct AdvancedOverrideRow<Selection: Hashable, Options: View>: View {
             .pickerStyle(.menu)
             .tint(EspressUTheme.accentText)
             Text(loc(caption))
-                .font(.system(size: 12))
+                .font(.caption)
                 .foregroundColor(EspressUTheme.secondaryText)
                 .fixedSize(horizontal: false, vertical: true)
         }

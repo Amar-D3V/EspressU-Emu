@@ -632,7 +632,7 @@ struct LibraryListRow<Options: View>: View {
                                 .foregroundColor(EspressUTheme.brownMid)
                             if let idText = name.titleIdText {
                                 Text(loc(idText))
-                                    .font(.system(size: 10, weight: .regular, design: .monospaced))
+                                    .font(.system(.caption2, design: .monospaced))
                                     .foregroundColor(EspressUTheme.brownMid)
                                     .lineLimit(1)
                                     .minimumScaleFactor(0.8)

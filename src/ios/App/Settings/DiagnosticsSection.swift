@@ -15,7 +15,7 @@ struct DeviceReportSection: View {
     var body: some View {
         Section {
             Text(deviceReport)
-                .font(.system(size: 12, design: .monospaced))
+                .font(.system(.caption, design: .monospaced))
                 .foregroundColor(EspressUTheme.secondaryText)
                 .fixedSize(horizontal: false, vertical: true)
 
@@ -52,8 +52,8 @@ struct GpuFaultHistorySection: View {
 
     var body: some View {
         Section {
-            Text(history.isEmpty ? "Nothing recorded." : history)
-                .font(.system(size: 12, design: .monospaced))
+            Text(history.isEmpty ? loc("Nothing recorded.") : history)
+                .font(.system(.caption, design: .monospaced))
                 .foregroundColor(EspressUTheme.secondaryText)
                 .fixedSize(horizontal: false, vertical: true)
 
@@ -116,7 +116,7 @@ struct DiagnosticsSection: View {
                             Text("Show controls diagnostic")
                                 .font(.subheadline.weight(.semibold))
                             Text("A small readout over the game showing whether your button presses are reaching the game, and why not if they aren't.")
-                                .font(.system(size: 12))
+                                .font(.caption)
                                 .foregroundColor(EspressUTheme.secondaryText)
                         }
                     } icon: {

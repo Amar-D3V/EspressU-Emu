@@ -1,1 +1,1 @@
-["Compress textures on the GPU", "Lets the GPU keep game textures compressed without loss, which saves memory bandwidth. Takes effect the next time a game starts."]
+[]

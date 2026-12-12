@@ -636,7 +636,7 @@ struct GraphicPackDetailView: View {
                 if let text = details?.description, !text.isEmpty {
                     Section {
                         Text(loc(text))
-                            .font(.system(size: 14))
+                            .font(.subheadline)
                             .foregroundColor(EspressUTheme.brownDarkest)
                             .fixedSize(horizontal: false, vertical: true)
                     } header: {
