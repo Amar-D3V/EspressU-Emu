@@ -1733,5 +1733,11 @@
  "While the game keeps the GPU fully busy, frame generation adds only one picture between two real frames, so the game keeps more GPU time for itself.": "게임이 GPU를 완전히 사용하는 동안 프레임 생성은 실제 프레임 사이에 한 장만 추가하여 게임이 GPU 시간을 더 쓸 수 있게 합니다.",
  "No settings match “%@”.": "\"%@\"과(와) 일치하는 설정이 없습니다.",
  "Search results": "검색 결과",
- "Search settings": "설정 검색"
+ "Search settings": "설정 검색",
+ "Allow EspressU to add photos in the Settings app to save screenshots.": "스크린샷을 저장하려면 설정 앱에서 EspressU가 사진을 추가하도록 허용하십시오.",
+ "Goes back to the game and saves its next picture to Photos, without the on-screen controls.": "게임으로 돌아가 다음 화면을 화면 컨트롤 없이 사진에 저장합니다.",
+ "Screenshot saved to Photos.": "스크린샷을 사진에 저장했습니다.",
+ "Take screenshot": "스크린샷 찍기",
+ "The screenshot could not be saved to Photos.": "스크린샷을 사진에 저장할 수 없습니다.",
+ "The screenshot could not be taken.": "스크린샷을 찍을 수 없습니다."
 }

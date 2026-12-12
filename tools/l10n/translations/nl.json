@@ -1733,5 +1733,11 @@
  "While the game keeps the GPU fully busy, frame generation adds only one picture between two real frames, so the game keeps more GPU time for itself.": "Zolang het spel de GPU volledig bezighoudt, voegt framegeneratie maar één beeld toe tussen twee echte beelden, zodat het spel meer GPU-tijd overhoudt.",
  "No settings match “%@”.": "Geen instelling komt overeen met „%@”.",
  "Search results": "Zoekresultaten",
- "Search settings": "Instellingen doorzoeken"
+ "Search settings": "Instellingen doorzoeken",
+ "Allow EspressU to add photos in the Settings app to save screenshots.": "Sta EspressU in de Instellingen-app toe foto’s toe te voegen om schermafbeeldingen te bewaren.",
+ "Goes back to the game and saves its next picture to Photos, without the on-screen controls.": "Gaat terug naar het spel en bewaart het volgende beeld in Foto’s, zonder de schermbediening.",
+ "Screenshot saved to Photos.": "Schermafbeelding bewaard in Foto’s.",
+ "Take screenshot": "Schermafbeelding maken",
+ "The screenshot could not be saved to Photos.": "De schermafbeelding kon niet in Foto’s worden bewaard.",
+ "The screenshot could not be taken.": "De schermafbeelding kon niet worden gemaakt."
 }

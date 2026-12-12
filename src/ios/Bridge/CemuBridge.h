@@ -405,6 +405,12 @@ typedef void (*CemuMenuInputCallback)(CemuBridgeMenuEvent event);
 void cemu_bridge_set_menu_input_callback(CemuMenuInputCallback callback);
 
 void cemu_bridge_set_menu_capture(bool capture);
+
+/// Called once with the next TV picture as PNG data, or with no data (length 0) if it could not be taken. Runs on a
+/// background thread; the data is only valid during the call.
+typedef void (*CemuScreenshotCallback)(const uint8_t* pngData, size_t length);
+/// Asks for the next TV picture the game shows. Returns false when no game is running.
+bool cemu_bridge_take_screenshot(CemuScreenshotCallback done);
 const char* cemu_bridge_clean_start_reason(void);
 
 const char* cemu_bridge_status_text(void);

@@ -813,6 +813,9 @@ void MetalRenderer::HandleScreenshotRequest(LatteTextureView* texView, bool padV
     }
     else
         m_screenshot_state = ScreenshotState::None;
+    // Only the first screen of a frame is saved; reading back the second one would only stall the GPU.
+    if (!m_screenshot_requested)
+        return;
 
     auto texMtl = static_cast<LatteTextureMtl*>(texView->baseTexture);
 
@@ -830,6 +833,15 @@ void MetalRenderer::HandleScreenshotRequest(LatteTextureView* texView, bool padV
         return;
 
     blitCommandEncoder->copyFromTexture(texMtl->GetTexture(), 0, 0, MTL::Origin(0, 0, 0), MTL::Size(width, height, 1), buffer.mtlBuffer, buffer.bufferOffset, bytesPerRow, 0);
+
+    // The pixels are only in the buffer once the GPU has run the copy: a screenshot is rare enough to wait for it.
+    CommitCommandBuffer();
+    if (!m_executingCommandBuffers.empty() && !WaitForCommandBuffer(m_executingCommandBuffers.back(), "taking a screenshot", true))
+    {
+        cemuLog_log(LogType::Force, "Screenshot: the GPU did not finish the copy");
+        CancelScreenshotRequest();
+        return;
+    }
 
     bool formatValid = true;
     std::vector<uint8> rgb_data;
@@ -852,6 +864,38 @@ void MetalRenderer::HandleScreenshotRequest(LatteTextureView* texView, bool padV
             rgb_data.emplace_back(SRGBComponentToRGB(*ptr));
             rgb_data.emplace_back(SRGBComponentToRGB(*(ptr + 1)));
             rgb_data.emplace_back(SRGBComponentToRGB(*(ptr + 2)));
+        }
+        break;
+    case MTL::PixelFormatBGRA8Unorm:
+    case MTL::PixelFormatBGRA8Unorm_sRGB:
+        for (auto ptr = buffer.memPtr; ptr < buffer.memPtr + size; ptr += 4)
+        {
+            const bool srgb = pixelFormat == MTL::PixelFormatBGRA8Unorm_sRGB;
+            rgb_data.emplace_back(srgb ? SRGBComponentToRGB(*(ptr + 2)) : *(ptr + 2));
+            rgb_data.emplace_back(srgb ? SRGBComponentToRGB(*(ptr + 1)) : *(ptr + 1));
+            rgb_data.emplace_back(srgb ? SRGBComponentToRGB(*ptr) : *ptr);
+        }
+        break;
+    case MTL::PixelFormatRGB10A2Unorm:
+        for (auto ptr = buffer.memPtr; ptr < buffer.memPtr + size; ptr += 4)
+        {
+            uint32 v;
+            memcpy(&v, ptr, 4);
+            rgb_data.emplace_back((uint8)(((v >> 0) & 0x3FF) >> 2));
+            rgb_data.emplace_back((uint8)(((v >> 10) & 0x3FF) >> 2));
+            rgb_data.emplace_back((uint8)(((v >> 20) & 0x3FF) >> 2));
+        }
+        break;
+    case MTL::PixelFormatRGBA16Float:
+        for (auto ptr = buffer.memPtr; ptr < buffer.memPtr + size; ptr += 8)
+        {
+            for (int c = 0; c < 3; c++)
+            {
+                _Float16 h;
+                memcpy(&h, ptr + c * 2, 2);
+                const float f = std::clamp((float)h, 0.0f, 1.0f);
+                rgb_data.emplace_back((uint8)(f * 255.0f + 0.5f));
+            }
         }
         break;
     default:

@@ -1,5 +1,6 @@
 import SwiftUI
 import Combine
+import Photos
 
 enum HomeMenuDestination: String, CaseIterable, Identifiable {
     case resume
@@ -9,6 +10,7 @@ enum HomeMenuDestination: String, CaseIterable, Identifiable {
     case scanAmiibo
     case emulatedDevices
     case recentreAim
+    case screenshot
     case quit
 
     var id: String { rawValue }
@@ -28,6 +30,7 @@ enum HomeMenuDestination: String, CaseIterable, Identifiable {
         case .emulatedDevices: return loc("Emulated devices")
         case .scanAmiibo: return loc("Scan amiibo")
         case .recentreAim: return loc("Recentre aim")
+        case .screenshot: return loc("Take screenshot")
         case .quit: return loc("Quit game")
         }
     }
@@ -41,6 +44,7 @@ enum HomeMenuDestination: String, CaseIterable, Identifiable {
         case .emulatedDevices: return "externaldrive.connected.to.line.below"
         case .scanAmiibo: return "wave.3.right"
         case .recentreAim: return "scope"
+        case .screenshot: return "camera"
         case .quit: return "xmark.circle"
         }
     }
@@ -54,6 +58,7 @@ enum HomeMenuDestination: String, CaseIterable, Identifiable {
         case .emulatedDevices: return loc("Opens the figure portals that are turned on in Settings.")
         case .scanAmiibo: return loc("Opens a list of amiibo files to scan. The game has to be asking for an amiibo.")
         case .recentreAim: return loc("Takes the way you are holding the device now as straight ahead, then goes back to the game.")
+        case .screenshot: return loc("Goes back to the game and saves its next picture to Photos, without the on-screen controls.")
         case .quit: return loc("Asks before leaving the game.")
         }
     }
@@ -301,6 +306,11 @@ struct HomeMenuOverlay: View {
                 cemu_bridge_motion_recenter()
                 actions.resume()
             }
+        case .screenshot:
+            return make {
+                GameScreenshot.take()
+                actions.resume()
+            }
         case .quit:
             return canQuit ? make(destructive: true, { show(.confirmQuit) }) : nil
         }
@@ -461,5 +471,40 @@ private struct HomeMenuPanelBackground: ViewModifier {
                 .background(.ultraThinMaterial, in: shape)
                 .overlay(shape.strokeBorder(Color.white.opacity(0.12), lineWidth: EspressUTheme.hairlineWidth))
         }
+    }
+}
+
+/// Saves the game's TV picture to Photos. The core hands over the next frame it shows as PNG data.
+enum GameScreenshot {
+    /// Posted on the main queue with the message to show in the game (a String).
+    static let finished = Notification.Name("EspressU.GameScreenshot.finished")
+
+    static func take() {
+        let asked = cemu_bridge_take_screenshot { bytes, length in
+            guard let bytes, length > 0 else {
+                GameScreenshot.report(loc("The screenshot could not be taken."))
+                return
+            }
+            GameScreenshot.save(Data(bytes: bytes, count: length))
+        }
+        if !asked { report(loc("The screenshot could not be taken.")) }
+    }
+
+    private static func save(_ png: Data) {
+        PHPhotoLibrary.requestAuthorization(for: .addOnly) { status in
+            guard status == .authorized || status == .limited else {
+                report(loc("Allow EspressU to add photos in the Settings app to save screenshots."))
+                return
+            }
+            PHPhotoLibrary.shared().performChanges({
+                PHAssetCreationRequest.forAsset().addResource(with: .photo, data: png, options: nil)
+            }) { saved, _ in
+                report(saved ? loc("Screenshot saved to Photos.") : loc("The screenshot could not be saved to Photos."))
+            }
+        }
+    }
+
+    private static func report(_ message: String) {
+        DispatchQueue.main.async { NotificationCenter.default.post(name: finished, object: message) }
     }
 }
