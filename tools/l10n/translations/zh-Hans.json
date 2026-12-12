@@ -1672,5 +1672,18 @@
  "Each option here follows the matching setting in Settings until you give this game its own value, and then keeps it whatever Settings says.\n\nResolution and the two scaling filters change how the picture is drawn for this game. Favour performance and Steady frame rate work as they do in Settings, for this game only.\n\nScreen layout and Hide on-screen controls when a controller is connected are put in place when the game starts, and your own choices come back when it stops. A layout change you make during the game is not kept.\n\nPerformance overlay turns the readout on or off for this game. On uses the corner chosen in Settings, or the top left if Settings has it off.\n\nReset this game's options puts every option for this game, in this screen and the one above, back on Settings.": "这里的每个选项都会跟随设置中的对应项，直到你为此游戏设定了专属值，之后无论设置如何变化，它都会保持该值。\n\n分辨率和两个缩放滤镜会改变此游戏的画面绘制方式。优先性能和稳定帧率的作用与设置中相同，仅针对此游戏。\n\n屏幕布局以及连接手柄时隐藏屏幕上的控件会在游戏启动时应用，游戏停止后恢复为你自己的选择。你在游戏过程中对布局所做的更改不会被保留。\n\n性能叠加信息可为此游戏开启或关闭读数。开启时会使用设置中选定的角落；如果设置中为关闭，则使用左上角。\n\n“重置此游戏的选项”会把此游戏在本屏幕及上一屏幕中的所有选项恢复为跟随设置。",
  "Couldn't load the figure": "无法载入手办",
  "Couldn't move the figure": "无法移动手办",
- "Couldn't clear the slot": "无法清空栏位"
+ "Couldn't clear the slot": "无法清空栏位",
+ "Checking the Developer Disk Image…": "正在检查 Developer Disk Image…",
+ "Checking the mount…": "正在检查挂载…",
+ "Downloading the Developer Disk Image needs internet. Connect to the internet and try again.": "下载 Developer Disk Image 需要联网。请连接互联网后重试。",
+ "Downloading the Developer Disk Image…": "正在下载 Developer Disk Image…",
+ "Is LocalDevVPN connected? Use Wi-Fi if you can; without Wi-Fi, turn on mobile data, connect LocalDevVPN, then Airplane Mode.": "LocalDevVPN 已连接吗？尽量使用 Wi-Fi；没有 Wi-Fi 时，打开蜂窝数据，连接 LocalDevVPN，然后开启飞行模式。",
+ "JIT is on.": "JIT 已开启。",
+ "Looking for the device through LocalDevVPN…": "正在通过 LocalDevVPN 查找设备…",
+ "Mounting the Developer Disk Image…": "正在挂载 Developer Disk Image…",
+ "Pair this device again or import a fresh pairing file.": "请重新配对此设备，或导入新的配对文件。",
+ "Restart the device and try again.": "请重启设备后重试。",
+ "Running the JIT script…": "正在运行 JIT 脚本…",
+ "The cached Developer Disk Image is gone. It's downloaded again the next time JIT switches on.": "缓存的 Developer Disk Image 已移除。下次开启 JIT 时会重新下载。",
+ "Your previous save was backed up first.": "之前的存档已先行备份。"
 }

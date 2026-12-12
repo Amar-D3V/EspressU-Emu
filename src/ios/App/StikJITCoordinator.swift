@@ -240,7 +240,7 @@ final class StikJITCoordinator: ObservableObject {
         Task { @MainActor [weak self] in
             while let self, self.job == .enable {
                 if JITStatus.isUsable {
-                    self.stageText = "JIT is on."
+                    self.stageText = loc("JIT is on.")
                     self.readiness = .ready
                     self.quiet = false
                     self.endJob(keepHelperOpen: true)
@@ -329,7 +329,7 @@ final class StikJITCoordinator: ObservableObject {
                 self.note = locf("Couldn't reset the Developer Disk Image: %@", reason)
             } else {
                 self.readiness = .notChecked
-                self.note = "The cached Developer Disk Image is gone. It's downloaded again the next time JIT switches on."
+                self.note = loc("The cached Developer Disk Image is gone. It's downloaded again the next time JIT switches on.")
             }
         }
     }
@@ -417,17 +417,17 @@ final class StikJITCoordinator: ObservableObject {
         if stage.hasPrefix("download.") {
             let tenth = Double(stage.dropFirst("download.".count)) ?? 0
             stageFraction = tenth / 10
-            stageText = "Downloading the Developer Disk Image…"
+            stageText = loc("Downloading the Developer Disk Image…")
             return
         }
         stageFraction = nil
         switch stage {
-        case "reachability": stageText = "Looking for the device through LocalDevVPN…"
-        case "checkingDDI": stageText = "Checking the Developer Disk Image…"
-        case "mounting": stageText = "Mounting the Developer Disk Image…"
-        case "verifying": stageText = "Checking the mount…"
-        case "prepared": stageText = job == .enable ? "Device ready. Attaching to EspressU…" : "Device ready."
-        case "script": stageText = "Running the JIT script…"
+        case "reachability": stageText = loc("Looking for the device through LocalDevVPN…")
+        case "checkingDDI": stageText = loc("Checking the Developer Disk Image…")
+        case "mounting": stageText = loc("Mounting the Developer Disk Image…")
+        case "verifying": stageText = loc("Checking the mount…")
+        case "prepared": stageText = job == .enable ? loc("Device ready. Attaching to EspressU…") : loc("Device ready.")
+        case "script": stageText = loc("Running the JIT script…")
         default: break
         }
     }
@@ -460,16 +460,14 @@ final class StikJITCoordinator: ObservableObject {
         let lower = reason.lowercased()
         var hint: String?
         if lower.contains("pairing") {
-            hint = "Pair this device again or import a fresh pairing file."
+            hint = loc("Pair this device again or import a fresh pairing file.")
         } else if lower.contains("timed out") || lower.contains("unreachable") || lower.contains("connect")
                     || lower.contains("refused") || lower.contains("network") || lower.contains("tunnel") {
-            hint = "Is LocalDevVPN connected? Use Wi-Fi if you can; without Wi-Fi, turn on mobile data, connect LocalDevVPN, then Airplane Mode."
+            hint = loc("Is LocalDevVPN connected? Use Wi-Fi if you can; without Wi-Fi, turn on mobile data, connect LocalDevVPN, then Airplane Mode.")
         } else if lower.contains("download") {
-            hint = "Downloading the Developer Disk Image needs internet. Try again, or reset it under Settings › JIT › Advanced."
+            hint = loc("Downloading the Developer Disk Image needs internet. Connect to the internet and try again.")
         } else if lower.contains("mount") || lower.contains("developer disk image") || lower.contains("ddi") {
-            hint = "Restart the device and try again. If it keeps failing, use Settings › JIT › Advanced › Reset Developer Disk Image."
-        } else if lower.contains("txm") {
-            hint = "Turn on Settings › JIT › Advanced › Force JIT script."
+            hint = loc("Restart the device and try again.")
         }
         guard let hint else { return reason }
         return "\(reason)\n\n\(hint)"

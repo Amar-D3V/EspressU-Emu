@@ -1672,5 +1672,18 @@
  "Each option here follows the matching setting in Settings until you give this game its own value, and then keeps it whatever Settings says.\n\nResolution and the two scaling filters change how the picture is drawn for this game. Favour performance and Steady frame rate work as they do in Settings, for this game only.\n\nScreen layout and Hide on-screen controls when a controller is connected are put in place when the game starts, and your own choices come back when it stops. A layout change you make during the game is not kept.\n\nPerformance overlay turns the readout on or off for this game. On uses the corner chosen in Settings, or the top left if Settings has it off.\n\nReset this game's options puts every option for this game, in this screen and the one above, back on Settings.": "Jede Option hier folgt der passenden Einstellung in den Einstellungen, bis du diesem Spiel einen eigenen Wert gibst, und behält ihn dann, egal was in den Einstellungen steht.\n\nAuflösung und die beiden Skalierungsfilter ändern, wie das Bild für dieses Spiel gezeichnet wird. „Leistung bevorzugen“ und „Stabile Bildrate“ funktionieren wie in den Einstellungen, nur für dieses Spiel.\n\nBildschirmlayout und „Bedienelemente auf dem Bildschirm ausblenden, wenn ein Controller verbunden ist“ werden beim Spielstart gesetzt, und deine eigene Wahl kommt zurück, wenn es endet. Eine Layoutänderung während des Spiels bleibt nicht erhalten.\n\n„Leistungs-Overlay“ schaltet die Anzeige für dieses Spiel an oder aus. An nutzt die in den Einstellungen gewählte Ecke oder oben links, wenn sie dort aus ist.\n\n„Optionen dieses Spiels zurücksetzen“ setzt jede Option für dieses Spiel, in diesem Bildschirm und dem darüber, zurück auf die Einstellungen.",
  "Couldn't load the figure": "Figur konnte nicht geladen werden",
  "Couldn't move the figure": "Figur konnte nicht verschoben werden",
- "Couldn't clear the slot": "Platz konnte nicht geleert werden"
+ "Couldn't clear the slot": "Platz konnte nicht geleert werden",
+ "Checking the Developer Disk Image…": "Developer Disk Image wird geprüft …",
+ "Checking the mount…": "Einbindung wird geprüft …",
+ "Downloading the Developer Disk Image needs internet. Connect to the internet and try again.": "Zum Laden des Developer Disk Image braucht es Internet. Verbinde dich mit dem Internet und versuche es erneut.",
+ "Downloading the Developer Disk Image…": "Developer Disk Image wird geladen …",
+ "Is LocalDevVPN connected? Use Wi-Fi if you can; without Wi-Fi, turn on mobile data, connect LocalDevVPN, then Airplane Mode.": "Ist LocalDevVPN verbunden? Nutze wenn möglich WLAN. Ohne WLAN: mobile Daten einschalten, LocalDevVPN verbinden, dann Flugmodus.",
+ "JIT is on.": "JIT ist an.",
+ "Looking for the device through LocalDevVPN…": "Gerät wird über LocalDevVPN gesucht …",
+ "Mounting the Developer Disk Image…": "Developer Disk Image wird eingebunden …",
+ "Pair this device again or import a fresh pairing file.": "Kopple dieses Gerät erneut oder importiere eine neue Kopplungsdatei.",
+ "Restart the device and try again.": "Starte das Gerät neu und versuche es erneut.",
+ "Running the JIT script…": "JIT-Skript läuft …",
+ "The cached Developer Disk Image is gone. It's downloaded again the next time JIT switches on.": "Das zwischengespeicherte Developer Disk Image ist entfernt. Es wird beim nächsten Einschalten von JIT neu geladen.",
+ "Your previous save was backed up first.": "Dein bisheriger Spielstand wurde vorher gesichert."
 }
