@@ -99,6 +99,11 @@ extension EspressUSettingsView {
                          control: .toggle(frameGeneration)),
         ]
         if frameGeneration.wrappedValue {
+            experimental.append(SettingsItem(id: "tuning.frameGenGpuBrake", title: loc("Hold back when the GPU is full"),
+                                             detail: loc("While the game keeps the GPU fully busy, frame generation adds only one picture between two real frames, so the game keeps more GPU time for itself."),
+                                             control: .toggle(values.bool(PerformanceTuning.frameGenGpuBrakeKey, PerformanceTuning.frameGenGpuBrakeDefault) { _ in
+                                                 PerformanceTuning.applyToBridge()
+                                             })))
             experimental.append(SettingsItem(id: "tuning.showFrameGenBreakdown", title: loc("Show frame generation breakdown"),
                                              detail: loc("Shows how many of the displayed frames per second were generated."),
                                              control: .toggle(values.bool(OverlaySettings.showFrameGenBreakdownKey, OverlaySettings.defaultShowFrameGenBreakdown) {

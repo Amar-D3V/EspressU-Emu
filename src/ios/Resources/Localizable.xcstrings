@@ -7101,6 +7101,77 @@
         }
       }
     },
+    "Hold back when the GPU is full" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bei voller GPU zurückhalten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contenerse cuando la GPU está al límite"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se retenir quand le GPU est saturé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trattieniti quando la GPU è al massimo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPU が限界のときは控える"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPU가 가득 찼을 때 줄이기"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inhouden als de GPU vol is"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segurar quando a GPU estiver no limite"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сдерживаться при полной загрузке GPU"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPU 满载时减少生成"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPU 滿載時減少生成"
+          }
+        }
+      }
+    },
     "Icons (idbe)" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -111680,6 +111751,77 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "遊戲連接到哪個線上服務。"
+          }
+        }
+      }
+    },
+    "While the game keeps the GPU fully busy, frame generation adds only one picture between two real frames, so the game keeps more GPU time for itself." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solange das Spiel die GPU voll auslastet, fügt Frame Generation nur ein Bild zwischen zwei echten Bildern ein, damit dem Spiel mehr GPU-Zeit bleibt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mientras el juego mantenga la GPU totalmente ocupada, la generación de fotogramas añade solo una imagen entre dos fotogramas reales, para que el juego conserve más tiempo de GPU."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tant que le jeu occupe entièrement le GPU, la génération d’images n’ajoute qu’une image entre deux images réelles, afin que le jeu garde plus de temps GPU."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finché il gioco tiene la GPU completamente occupata, la generazione dei fotogrammi aggiunge solo un’immagine tra due fotogrammi reali, così il gioco conserva più tempo GPU."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ゲームが GPU を使い切っている間、フレーム生成は実フレームの間に 1 枚だけ画像を追加し、ゲームにより多くの GPU 時間を残します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "게임이 GPU를 완전히 사용하는 동안 프레임 생성은 실제 프레임 사이에 한 장만 추가하여 게임이 GPU 시간을 더 쓸 수 있게 합니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zolang het spel de GPU volledig bezighoudt, voegt framegeneratie maar één beeld toe tussen twee echte beelden, zodat het spel meer GPU-tijd overhoudt."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enquanto o jogo mantiver a GPU totalmente ocupada, a geração de quadros adiciona só uma imagem entre dois quadros reais, para que o jogo fique com mais tempo de GPU."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пока игра полностью загружает GPU, генерация кадров добавляет только одно изображение между двумя настоящими кадрами, чтобы игре оставалось больше времени GPU."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "当游戏让 GPU 满负荷运行时，帧生成只在两个真实帧之间插入一张画面，让游戏保留更多 GPU 时间。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "當遊戲讓 GPU 滿載運作時，影格生成只在兩個真實影格之間插入一張畫面，讓遊戲保留更多 GPU 時間。"
           }
         }
       }

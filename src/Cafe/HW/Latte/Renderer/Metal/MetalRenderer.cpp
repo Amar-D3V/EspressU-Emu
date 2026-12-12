@@ -5078,7 +5078,7 @@ void MetalRenderer::ReportTuningDiagnostics()
         &s.padSkippedFrames, &s.padSlowDrawables,
         &s.itpBlocks, &s.itpLinkHits, &s.itpDecodes,
         &s.jitCompiled, &s.jitDiscarded, &s.jitWaited,
-        &s.fgGenerated, &s.fgBacklog, &s.fgDrawableWaits, &s.fgFailures, &s.fgStarved, &s.fgLate, &s.fgNotShown, &s.fgCaptureFull, &s.fgTicks, &s.fgMissedTicks, &s.fgRepeated, &s.fgDrawableWaitUs, &s.fgDrawableCalls, &s.fgGenerateUs, &s.fgGenerateCount, &s.fgAnalysisUs, &s.fgAnalysisCount,
+        &s.fgGenerated, &s.fgBacklog, &s.fgDrawableWaits, &s.fgFailures, &s.fgStarved, &s.fgLate, &s.fgNotShown, &s.fgCaptureFull, &s.fgTicks, &s.fgMissedTicks, &s.fgRepeated, &s.fgDrawableWaitUs, &s.fgDrawableCalls, &s.fgGenerateUs, &s.fgGenerateCount, &s.fgAnalysisUs, &s.fgAnalysisCount, &s.fgBraked,
     };
     constexpr size_t kCounters = sizeof(counters) / sizeof(counters[0]);
     if (m_tuningReportLast.size() != kCounters)
@@ -5104,7 +5104,7 @@ void MetalRenderer::ReportTuningDiagnostics()
     }
     const auto [memWarnings, memCleanups, memTextures, memMB, substitutes, viewFallbacks, faults,
         padSkipped, padSlow, itpBlocks, itpHits, itpDecodes, jitCompiled, jitDiscarded, jitWaited,
-        fgGenerated, fgBacklog, fgDrawableWaits, fgFailures, fgStarved, fgLate, fgNotShown, fgCaptureFull, fgTicks, fgMissedTicks, fgRepeated, fgDrawableWaitUs, fgDrawableCalls, fgGenerateUs, fgGenerateCount, fgAnalysisUs, fgAnalysisCount] = d;
+        fgGenerated, fgBacklog, fgDrawableWaits, fgFailures, fgStarved, fgLate, fgNotShown, fgCaptureFull, fgTicks, fgMissedTicks, fgRepeated, fgDrawableWaitUs, fgDrawableCalls, fgGenerateUs, fgGenerateCount, fgAnalysisUs, fgAnalysisCount, fgBraked] = d;
     const double tvFps = m_tuningReportFrames / seconds;
     m_tuningReportFrames = 0;
     m_tuningReportSince = now;
@@ -5131,10 +5131,10 @@ void MetalRenderer::ReportTuningDiagnostics()
     {
         const auto rates = MetalFrameGen::DisplayRates();
         cemuLog_log(LogType::Force,
-            "[Tuning] framegen: display {:.1f} fps including {:.1f} generated, display link {:.0f} Hz | generated presents +{}, repeats +{}, pair not ready +{}, original instead (late) +{}, ticks missed +{}, GPU queue full +{}, no drawable +{}, not shown by iOS +{}, capture slots full +{}, failures +{} | nextDrawable avg {:.1f} ms, generated picture GPU {:.1f} ms, pair analysis GPU {:.1f} ms (x{})",
+            "[Tuning] framegen: display {:.1f} fps including {:.1f} generated, display link {:.0f} Hz | generated presents +{}, repeats +{}, pair not ready +{}, original instead (late) +{}, ticks missed +{}, GPU queue full +{}, no drawable +{}, not shown by iOS +{}, capture slots full +{}, failures +{} | nextDrawable avg {:.1f} ms, generated picture GPU {:.1f} ms, pair analysis GPU {:.1f} ms (x{}) | held back for a full GPU +{}",
             rates.output, rates.generated, fgTicks / seconds, fgGenerated, fgRepeated, fgStarved, fgLate, fgMissedTicks, fgBacklog, fgDrawableWaits, fgNotShown, fgCaptureFull, fgFailures,
             fgDrawableCalls ? fgDrawableWaitUs / 1000.0 / fgDrawableCalls : 0.0, fgGenerateCount ? fgGenerateUs / 1000.0 / fgGenerateCount : 0.0,
-            fgAnalysisCount ? fgAnalysisUs / 1000.0 / fgAnalysisCount : 0.0, fgAnalysisCount);
+            fgAnalysisCount ? fgAnalysisUs / 1000.0 / fgAnalysisCount : 0.0, fgAnalysisCount, fgBraked);
     }
     if (padOn || padLow)
     {
