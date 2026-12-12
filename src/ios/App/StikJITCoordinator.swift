@@ -495,7 +495,7 @@ private struct StikJITOverlayModifier: ViewModifier {
                     .transition(.opacity)
                 }
             }
-            .animation(.easeOut(duration: 0.2), value: coordinator.showsLaunchProgress)
+            .animation(.respectingReduceMotion(.easeOut(duration: 0.2)), value: coordinator.showsLaunchProgress)
             .alert(loc(coordinator.failure?.title ?? ""), isPresented: Binding(
                 get: { coordinator.failure != nil },
                 set: { if !$0 && coordinator.failure != nil { dismissFailure() } })) {

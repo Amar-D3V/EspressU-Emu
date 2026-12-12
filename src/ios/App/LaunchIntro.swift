@@ -261,7 +261,7 @@ struct LaunchIntroView: View {
         finished = true
         runTask?.cancel()
         guard animated else { onFinished(); return }
-        withAnimation(.easeOut(duration: 0.3)) { vanish = true }
+        withAnimation(.respectingReduceMotion(.easeOut(duration: 0.3))) { vanish = true }
         Task { @MainActor in
             try? await Task.sleep(nanoseconds: 330_000_000)
             onFinished()
@@ -394,32 +394,32 @@ struct LaunchIntroView: View {
     }
 
     private func run() {
-        withAnimation(.easeIn(duration: 0.4).delay(0.5)) { showHint = true }
+        withAnimation(.respectingReduceMotion(.easeIn(duration: 0.4).delay(0.5))) { showHint = true }
         runTask = Task { @MainActor in
             do {
-                withAnimation(.easeOut(duration: 0.5)) { pageOpacity = 0.55 }
-                withAnimation(.easeInOut(duration: 2.1)) { sketch = 1 }
+                withAnimation(.respectingReduceMotion(.easeOut(duration: 0.5))) { pageOpacity = 0.55 }
+                withAnimation(.respectingReduceMotion(.easeInOut(duration: 2.1))) { sketch = 1 }
                 try await Task.sleep(nanoseconds: 2_150_000_000)
 
-                withAnimation(.easeIn(duration: 0.65)) { inked = 1 }
+                withAnimation(.respectingReduceMotion(.easeIn(duration: 0.65))) { inked = 1 }
                 try await Task.sleep(nanoseconds: 620_000_000)
 
-                withAnimation(.interpolatingSpring(stiffness: 120, damping: 11)) { pop = 1 }
+                withAnimation(.respectingReduceMotion(.interpolatingSpring(stiffness: 120, damping: 11))) { pop = 1 }
                 try await Task.sleep(nanoseconds: 520_000_000)
 
-                withAnimation(.easeInOut(duration: 0.42)) { eyeShift = -1 }
+                withAnimation(.respectingReduceMotion(.easeInOut(duration: 0.42))) { eyeShift = -1 }
                 try await Task.sleep(nanoseconds: 470_000_000)
-                withAnimation(.easeInOut(duration: 0.5)) { eyeShift = 1 }
+                withAnimation(.respectingReduceMotion(.easeInOut(duration: 0.5))) { eyeShift = 1 }
                 try await Task.sleep(nanoseconds: 540_000_000)
-                withAnimation(.easeInOut(duration: 0.28)) { eyeShift = 0 }
-                withAnimation(.easeInOut(duration: 0.09)) { blink = 0.08 }
+                withAnimation(.respectingReduceMotion(.easeInOut(duration: 0.28))) { eyeShift = 0 }
+                withAnimation(.respectingReduceMotion(.easeInOut(duration: 0.09))) { blink = 0.08 }
                 try await Task.sleep(nanoseconds: 110_000_000)
-                withAnimation(.easeInOut(duration: 0.12)) { blink = 1 }
+                withAnimation(.respectingReduceMotion(.easeInOut(duration: 0.12))) { blink = 1 }
                 try await Task.sleep(nanoseconds: 160_000_000)
-                withAnimation(.spring(response: 0.35, dampingFraction: 0.6)) { grin = 1 }
+                withAnimation(.respectingReduceMotion(.spring(response: 0.35, dampingFraction: 0.6))) { grin = 1 }
                 try await Task.sleep(nanoseconds: 620_000_000)
 
-                withAnimation(.easeIn(duration: 0.55)) { fade = 1 }
+                withAnimation(.respectingReduceMotion(.easeIn(duration: 0.55))) { fade = 1 }
                 try await Task.sleep(nanoseconds: 580_000_000)
                 guard !finished else { return }
                 finished = true

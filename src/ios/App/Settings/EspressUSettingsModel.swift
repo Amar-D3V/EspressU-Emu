@@ -276,7 +276,7 @@ struct SettingsSwitch: View {
                     .shadow(color: Color.black.opacity(0.2), radius: 2, y: 1)
                     .padding(2),
                 alignment: isOn ? .trailing : .leading)
-            .animation(.easeInOut(duration: 0.2), value: isOn)
+            .animation(.respectingReduceMotion(.easeInOut(duration: 0.2)), value: isOn)
             .accessibilityHidden(true)
     }
 }

@@ -54,13 +54,13 @@ struct EspressUGamePacksView: View {
                     }
                     .onValueChange(of: focus) { id in
                         guard let id else { return }
-                        withAnimation(.easeOut(duration: 0.2)) { proxy.scrollTo(id, anchor: .center) }
+                        withAnimation(.respectingReduceMotion(.easeOut(duration: 0.2))) { proxy.scrollTo(id, anchor: .center) }
                     }
                 }
             }
         }
         .overlay { SettingsDropdownOverlay(state: $dropdown, groups: groups, showsFocus: input.showsFocus) }
-        .animation(.easeOut(duration: 0.15), value: dropdown)
+        .animation(.respectingReduceMotion(.easeOut(duration: 0.15)), value: dropdown)
         .espressuAppearance()
         .foregroundColor(EspressUTheme.brownDarkest)
         .onAppear {

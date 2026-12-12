@@ -49,7 +49,7 @@ struct EspressUIntroView: View {
         .onTapGesture { finish() }
         .onAppear {
             shownAt = Date()
-            withAnimation(.spring(response: 0.6, dampingFraction: 0.75)) { appeared = true }
+            withAnimation(.respectingReduceMotion(.spring(response: 0.6, dampingFraction: 0.75))) { appeared = true }
             DispatchQueue.main.asyncAfter(deadline: .now() + Self.fullPlay) { finish() }
         }
         .onValueChange(of: isGameRunning) { running in
@@ -64,7 +64,7 @@ struct EspressUIntroView: View {
     private func finish() {
         guard !finished else { return }
         finished = true
-        withAnimation(.easeOut(duration: 0.35)) { fading = true }
+        withAnimation(.respectingReduceMotion(.easeOut(duration: 0.35))) { fading = true }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { onFinished() }
     }
 }

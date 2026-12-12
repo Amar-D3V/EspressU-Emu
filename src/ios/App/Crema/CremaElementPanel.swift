@@ -59,12 +59,12 @@ struct CremaElementPanel: View {
         }
         .onValueChange(of: selection) { _ in
             lastPosition = position
-            withAnimation(.easeInOut(duration: 0.15)) { expanded = false }
+            withAnimation(.respectingReduceMotion(.easeInOut(duration: 0.15))) { expanded = false }
         }
         .onValueChange(of: elementsJSON) { _ in
             // The slider only changes the size, so a changed position means a control is being dragged.
             let now = position
-            if expanded, now != lastPosition { withAnimation(.easeInOut(duration: 0.15)) { expanded = false } }
+            if expanded, now != lastPosition { withAnimation(.respectingReduceMotion(.easeInOut(duration: 0.15))) { expanded = false } }
             lastPosition = now
         }
     }
@@ -78,7 +78,7 @@ struct CremaElementPanel: View {
     private var chip: some View {
         HStack(spacing: 6) {
             Button {
-                withAnimation(.easeInOut(duration: 0.15)) { expanded.toggle() }
+                withAnimation(.respectingReduceMotion(.easeInOut(duration: 0.15))) { expanded.toggle() }
             } label: {
                 HStack(spacing: 6) {
                     Image(systemName: expanded ? "chevron.up" : "slider.horizontal.3")

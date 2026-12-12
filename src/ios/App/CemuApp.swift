@@ -117,3 +117,19 @@ extension View {
         }
     }
 }
+
+extension Animation {
+    /// The app's animations go through this. With Reduce Motion on, springs, delays and repeats become one short
+    /// ease without bounce, as the Human Interface Guidelines ask; otherwise the animation is used as it is.
+    /// Read at the moment the animation starts, so turning the setting on or off applies right away.
+    static func respectingReduceMotion(_ animation: Animation) -> Animation {
+        UIAccessibility.isReduceMotionEnabled ? .easeInOut(duration: 0.15) : animation
+    }
+}
+
+extension AnyTransition {
+    /// Views that slide or scale in fade instead when Reduce Motion is on.
+    static func respectingReduceMotion(_ transition: AnyTransition) -> AnyTransition {
+        UIAccessibility.isReduceMotionEnabled ? .opacity : transition
+    }
+}

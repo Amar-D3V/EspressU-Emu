@@ -231,7 +231,7 @@ struct JITModeSwitch: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .animation(.spring(response: 0.3, dampingFraction: 0.78), value: isOn)
+        .animation(.respectingReduceMotion(.spring(response: 0.3, dampingFraction: 0.78)), value: isOn)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("JIT")
         .accessibilityValue(isOn ? loc("On") : loc("Off"))

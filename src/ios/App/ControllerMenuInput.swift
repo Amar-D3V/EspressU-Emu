@@ -261,7 +261,7 @@ extension View {
                     .opacity(focused ? 1 : 0)
             )
             .scaleEffect(focused ? 1.02 : 1)
-            .animation(.spring(response: 0.25, dampingFraction: 0.8), value: focused)
+            .animation(.respectingReduceMotion(.spring(response: 0.25, dampingFraction: 0.8)), value: focused)
     }
 }
 

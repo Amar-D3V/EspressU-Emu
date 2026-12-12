@@ -50,7 +50,7 @@ struct EspressURowList: View {
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
                     .strokeBorder(EspressUTheme.pixelBlue, lineWidth: 2)
                     .opacity(focused ? 1 : 0))
-            .animation(.easeOut(duration: 0.15), value: focused)
+            .animation(.respectingReduceMotion(.easeOut(duration: 0.15)), value: focused)
     }
 
     @ViewBuilder private func rowContent(_ item: SettingsItem) -> some View {
@@ -337,7 +337,7 @@ struct EspressUFocusRing: ViewModifier {
                     .strokeBorder(EspressUTheme.pixelBlue, lineWidth: 2)
                     .padding(-4)
                     .opacity(isOn ? 1 : 0))
-            .animation(.easeOut(duration: 0.15), value: isOn)
+            .animation(.respectingReduceMotion(.easeOut(duration: 0.15)), value: isOn)
     }
 }
 
@@ -415,7 +415,7 @@ struct SettingsDropdownOverlay: View {
                         .onAppear { proxy.scrollTo(current.index, anchor: .center) }
                         .onValueChange(of: state?.index) { index in
                             guard let index else { return }
-                            withAnimation(.easeOut(duration: 0.15)) { proxy.scrollTo(index, anchor: .center) }
+                            withAnimation(.respectingReduceMotion(.easeOut(duration: 0.15))) { proxy.scrollTo(index, anchor: .center) }
                         }
                     }
                 }

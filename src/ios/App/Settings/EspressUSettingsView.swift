@@ -70,8 +70,8 @@ struct EspressUSettingsView: View {
             }
             .overlay(alignment: .topTrailing) { closeButton(wide: wide) }
             .overlay { SettingsDropdownOverlay(state: $dropdown, groups: currentGroups(), showsFocus: input.showsFocus) }
-            .animation(.easeOut(duration: 0.15), value: dropdown)
-            .animation(.easeOut(duration: 0.2), value: input.showsFocus)
+            .animation(.respectingReduceMotion(.easeOut(duration: 0.15)), value: dropdown)
+            .animation(.respectingReduceMotion(.easeOut(duration: 0.2)), value: input.showsFocus)
             .onAppear { isWide = wide }
             .onValueChange(of: wide) { isWide = $0 }
         }
@@ -242,7 +242,7 @@ struct EspressUSettingsView: View {
             Spacer(minLength: 0)
             if input.showsFocus {
                 sidebarHints
-                    .transition(.opacity.combined(with: .move(edge: .bottom)))
+                    .transition(.respectingReduceMotion(.opacity.combined(with: .move(edge: .bottom))))
             }
         }
         .padding(.vertical, 20)
@@ -412,7 +412,7 @@ struct EspressUSettingsView: View {
             }
             .onValueChange(of: focus) { id in
                 guard let id else { return }
-                withAnimation(.easeOut(duration: 0.2)) { proxy.scrollTo(id, anchor: .center) }
+                withAnimation(.respectingReduceMotion(.easeOut(duration: 0.2))) { proxy.scrollTo(id, anchor: .center) }
             }
             .onValueChange(of: category) { _ in proxy.scrollTo("top", anchor: .top) }
             .onValueChange(of: legacy) { _ in proxy.scrollTo("top", anchor: .top) }
@@ -431,7 +431,7 @@ struct EspressUSettingsView: View {
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
                     .strokeBorder(EspressUTheme.pixelBlue, lineWidth: 2)
                     .opacity(focused ? 1 : 0))
-            .animation(.easeOut(duration: 0.15), value: focused)
+            .animation(.respectingReduceMotion(.easeOut(duration: 0.15)), value: focused)
     }
 
     @ViewBuilder private func rowContent(_ item: SettingsItem) -> some View {

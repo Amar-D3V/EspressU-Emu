@@ -52,7 +52,7 @@ struct EspressUCoverPicker: View {
                         .frame(maxWidth: .infinity)
                     }
                     .onValueChange(of: focus) { id in
-                        withAnimation(.easeOut(duration: 0.2)) { proxy.scrollTo(id, anchor: .center) }
+                        withAnimation(.respectingReduceMotion(.easeOut(duration: 0.2))) { proxy.scrollTo(id, anchor: .center) }
                     }
                 }
             }

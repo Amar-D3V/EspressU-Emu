@@ -154,7 +154,7 @@ struct EspressUHomeScreen<Lead: View, GameMenu: View>: View {
                 backdropOpacity[backdropTop] = 0
                 let layer = backdropTop
                 DispatchQueue.main.async {
-                    withAnimation(.easeInOut(duration: backdropFade)) { backdropOpacity[layer] = 1 }
+                    withAnimation(.respectingReduceMotion(.easeInOut(duration: backdropFade))) { backdropOpacity[layer] = 1 }
                 }
             } else {
                 backdropOpacity[backdropTop] = 1
@@ -178,7 +178,7 @@ struct EspressUHomeScreen<Lead: View, GameMenu: View>: View {
         let fade = backdropFade
         DispatchQueue.main.asyncAfter(deadline: .now() + (isPhone ? 0.03 : 0.15)) {
             // One phase: the new cover fades in while the old one fades out, on the same curve.
-            withAnimation(.easeInOut(duration: fade)) {
+            withAnimation(.respectingReduceMotion(.easeInOut(duration: fade))) {
                 backdropOpacity[next] = 1
                 backdropOpacity[1 - next] = 0
             }
@@ -236,9 +236,9 @@ struct EspressUHomeScreen<Lead: View, GameMenu: View>: View {
                     .gesture(isPhone ? DragGesture(minimumDistance: 16).onEnded { v in
                         if v.translation.height < -24 { closeSearch() }
                     } : nil)
-                    .transition(isPhone
+                    .transition(.respectingReduceMotion(isPhone
                         ? .opacity.combined(with: .offset(y: -22)).combined(with: .scale(scale: 0.96, anchor: .top))
-                        : .move(edge: .top).combined(with: .opacity))
+                        : .move(edge: .top).combined(with: .opacity)))
                 }
                 lead
                 library
@@ -262,7 +262,7 @@ struct EspressUHomeScreen<Lead: View, GameMenu: View>: View {
             VStack(spacing: 12) {
                 if showingAdd {
                     addPanel
-                        .transition(.move(edge: .bottom).combined(with: .opacity))
+                        .transition(.respectingReduceMotion(.move(edge: .bottom).combined(with: .opacity)))
                 }
                 EspressUMenuBar(items: barItems, compact: isPhone, focusedIndex: pad.showsFocus ? barFocus : nil)
                     .allowsHitTesting(!(isPhone && keyboardUp))
@@ -289,7 +289,7 @@ struct EspressUHomeScreen<Lead: View, GameMenu: View>: View {
                     .padding(.trailing, insets.trailing)
                     .padding(.bottom, isPhone ? max(insets.bottom, 12) : 0)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: isPhone ? .bottom : .center)
-                    .transition(.scale(scale: 0.94).combined(with: .opacity))
+                    .transition(.respectingReduceMotion(.scale(scale: 0.94).combined(with: .opacity)))
             }
 
             if showingJIT {
@@ -305,7 +305,7 @@ struct EspressUHomeScreen<Lead: View, GameMenu: View>: View {
                     .padding(.top, insets.top + 12)
                     .padding(.bottom, max(insets.bottom, 12))
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: isPhone ? .bottom : .center)
-                    .transition(.scale(scale: 0.94).combined(with: .opacity))
+                    .transition(.respectingReduceMotion(.scale(scale: 0.94).combined(with: .opacity)))
             }
         }
         .ignoresSafeArea()
@@ -347,12 +347,12 @@ struct EspressUHomeScreen<Lead: View, GameMenu: View>: View {
         }
         .onValueChange(of: showingAdd) { if !$0 { showingLinkChoice = false } }
         .ignoresSafeArea(.keyboard, edges: isPhone ? .bottom : [])
-        .animation(.easeOut(duration: 0.25), value: keyboardUp)
-        .animation(.spring(response: 0.35, dampingFraction: 0.85), value: selectedId)
-        .animation(.spring(response: 0.35, dampingFraction: 0.85), value: showingAdd)
-        .animation(.spring(response: 0.3, dampingFraction: 0.86), value: optionsGameId)
-        .animation(.spring(response: 0.3, dampingFraction: 0.86), value: showingJIT)
-        .animation(isPhone ? .spring(response: 0.38, dampingFraction: 0.84) : .easeInOut(duration: 0.2), value: showingSearch)
+        .animation(.respectingReduceMotion(.easeOut(duration: 0.25)), value: keyboardUp)
+        .animation(.respectingReduceMotion(.spring(response: 0.35, dampingFraction: 0.85)), value: selectedId)
+        .animation(.respectingReduceMotion(.spring(response: 0.35, dampingFraction: 0.85)), value: showingAdd)
+        .animation(.respectingReduceMotion(.spring(response: 0.3, dampingFraction: 0.86)), value: optionsGameId)
+        .animation(.respectingReduceMotion(.spring(response: 0.3, dampingFraction: 0.86)), value: showingJIT)
+        .animation(.respectingReduceMotion(isPhone ? .spring(response: 0.38, dampingFraction: 0.84) : .easeInOut(duration: 0.2)), value: showingSearch)
         .onValueChange(of: games.map(\.id)) { ids in
             if let selectedId, !ids.contains(selectedId) { self.selectedId = nil }
             pad.onCommand = handlePad
@@ -406,7 +406,7 @@ struct EspressUHomeScreen<Lead: View, GameMenu: View>: View {
                 .font(.largeTitle.bold())
                 .foregroundColor(EspressUTheme.brownDarkest)
                 .contentTransition(.opacity)
-                .animation(.snappy(duration: 0.25), value: screenTitle)
+                .animation(.respectingReduceMotion(.snappy(duration: 0.25)), value: screenTitle)
                 .accessibilityAddTraits(.isHeader)
             Spacer(minLength: 8)
             if !(isPhone && verticalSizeClass == .regular) {
@@ -505,7 +505,7 @@ struct EspressUHomeScreen<Lead: View, GameMenu: View>: View {
                         let moved = Int((-predicted / step).rounded())
                         let target = min(max(center + moved, 0), games.count - 1)
                         if target != center { EspressUHaptics.select() }
-                        withAnimation(.spring(response: 0.34, dampingFraction: 0.78)) {
+                        withAnimation(.respectingReduceMotion(.spring(response: 0.34, dampingFraction: 0.78))) {
                             carouselDrag = 0
                             bringToCenter(target, animated: false)
                         }
@@ -572,7 +572,7 @@ struct EspressUHomeScreen<Lead: View, GameMenu: View>: View {
             .animation(nil, value: center)
         }
         .frame(width: size.width, height: size.height - reserve, alignment: .center)
-        .animation(.spring(response: 0.34, dampingFraction: 0.78), value: center)
+        .animation(.respectingReduceMotion(.spring(response: 0.34, dampingFraction: 0.78)), value: center)
     }
 
     /// The carousel needs more width than a phone has, so phones get a plain two-column grid.
@@ -610,7 +610,7 @@ struct EspressUHomeScreen<Lead: View, GameMenu: View>: View {
                         } else {
                             // First tap selects (the backdrop follows), second tap starts.
                             EspressUHaptics.select()
-                            withAnimation(.snappy(duration: 0.25)) {
+                            withAnimation(.respectingReduceMotion(.snappy(duration: 0.25))) {
                                 centerId = item.id
                                 selectedId = item.id
                             }
@@ -657,7 +657,7 @@ struct EspressUHomeScreen<Lead: View, GameMenu: View>: View {
                     .id(item.id)
                     .opacity(gridAppeared ? 1 : 0)
                     .offset(y: gridAppeared ? 0 : 16)
-                    .animation(.spring(response: 0.45, dampingFraction: 0.85).delay(min(Double(index), 8) * 0.03), value: gridAppeared)
+                    .animation(.respectingReduceMotion(.spring(response: 0.45, dampingFraction: 0.85).delay(min(Double(index), 8) * 0.03)), value: gridAppeared)
                     .contextMenu {
                         Button { actions.play(item) } label: { Label("Start", systemImage: "play.fill") }
                         Button { actions.toggleFavorite(item) } label: {
@@ -677,11 +677,11 @@ struct EspressUHomeScreen<Lead: View, GameMenu: View>: View {
         .coordinateSpace(name: "homeGrid")
         .onValueChange(of: selectedId) { id in
             guard let id else { return }
-            withAnimation(.easeInOut(duration: 0.25)) { scroller.scrollTo(id, anchor: .center) }
+            withAnimation(.respectingReduceMotion(.easeInOut(duration: 0.25))) { scroller.scrollTo(id, anchor: .center) }
         }
         }
         .onAppear {
-            withAnimation(.spring(response: 0.45, dampingFraction: 0.85)) { gridAppeared = true }
+            withAnimation(.respectingReduceMotion(.spring(response: 0.45, dampingFraction: 0.85))) { gridAppeared = true }
         }
         .onPreferenceChange(HomeGridOffsetKey.self) { gridAtTop = $0 >= -2 }
         .simultaneousGesture(
@@ -690,7 +690,7 @@ struct EspressUHomeScreen<Lead: View, GameMenu: View>: View {
                     guard gridAtTop, !showingSearch, value.translation.height > 110,
                           abs(value.translation.width) * 2 < value.translation.height else { return }
                     showingAdd = false
-                    withAnimation(.spring(response: 0.38, dampingFraction: 0.84)) { showingSearch = true }
+                    withAnimation(.respectingReduceMotion(.spring(response: 0.38, dampingFraction: 0.84))) { showingSearch = true }
                 }
         )
         .frame(width: size.width, height: size.height)
@@ -728,7 +728,7 @@ struct EspressUHomeScreen<Lead: View, GameMenu: View>: View {
     private func closeSearch() {
         guard showingSearch else { return }
         UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
-        withAnimation(.spring(response: 0.38, dampingFraction: 0.84)) { showingSearch = false }
+        withAnimation(.respectingReduceMotion(.spring(response: 0.38, dampingFraction: 0.84))) { showingSearch = false }
         searchText = ""
     }
 
@@ -799,7 +799,7 @@ struct EspressUHomeScreen<Lead: View, GameMenu: View>: View {
             if barFocus == nil { selectedId = id }
         }
         if animated {
-            withAnimation(.spring(response: 0.34, dampingFraction: 0.78)) { change() }
+            withAnimation(.respectingReduceMotion(.spring(response: 0.34, dampingFraction: 0.78))) { change() }
         } else {
             change()
         }
@@ -1020,7 +1020,7 @@ struct EspressUHomeScreen<Lead: View, GameMenu: View>: View {
     private func runAddOption(_ option: AddOption) {
         if option.id == "link" {
             // Opens the link page inside the same panel; the back button returns to the main list.
-            withAnimation(.easeOut(duration: 0.2)) { showingLinkChoice = true }
+            withAnimation(.respectingReduceMotion(.easeOut(duration: 0.2))) { showingLinkChoice = true }
             return
         }
         showingAdd = false
@@ -1168,7 +1168,7 @@ struct EspressUHomeScreen<Lead: View, GameMenu: View>: View {
         .padding(18)
         .frame(maxWidth: 440)
         .espressUSurface(RoundedRectangle(cornerRadius: 30, style: .continuous))
-        .animation(.easeOut(duration: 0.15), value: optionsFocus)
+        .animation(.respectingReduceMotion(.easeOut(duration: 0.15)), value: optionsFocus)
     }
 
     private func handleOptions(_ command: ControllerMenuCommand) {
@@ -1238,7 +1238,7 @@ struct EspressUHomeScreen<Lead: View, GameMenu: View>: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .center, spacing: 10) {
                 if showingLinkChoice {
-                    Button { withAnimation(.easeOut(duration: 0.2)) { showingLinkChoice = false } } label: {
+                    Button { withAnimation(.respectingReduceMotion(.easeOut(duration: 0.2))) { showingLinkChoice = false } } label: {
                         Image(systemName: "chevron.left")
                             .font(.system(size: 15, weight: .bold))
                             .foregroundColor(EspressUTheme.brownMid)
@@ -1440,8 +1440,8 @@ struct EspressUMenuBar: View {
         .frame(height: compact ? 60 : 72)
         .frame(maxWidth: compact ? .infinity : 720)
         .espressUSurface(Capsule())
-        .animation(.interactiveSpring(response: 0.3, dampingFraction: 0.86), value: slideX)
-        .animation(.spring(response: 0.25, dampingFraction: 0.85), value: focusedIndex)
+        .animation(.respectingReduceMotion(.interactiveSpring(response: 0.3, dampingFraction: 0.86)), value: slideX)
+        .animation(.respectingReduceMotion(.spring(response: 0.25, dampingFraction: 0.85)), value: focusedIndex)
     }
 
     private func index(at x: CGFloat, width: CGFloat) -> Int {
@@ -1475,7 +1475,7 @@ private struct EspressUHomeBarButtonStyle: ButtonStyle {
                     .frame(height: height)
                     .padding(.horizontal, 4)
             )
-            .animation(.easeOut(duration: 0.15), value: configuration.isPressed)
+            .animation(.respectingReduceMotion(.easeOut(duration: 0.15)), value: configuration.isPressed)
     }
 }
 
@@ -1483,7 +1483,7 @@ private struct EspressUPressStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
-            .animation(.spring(response: 0.2, dampingFraction: 0.7), value: configuration.isPressed)
+            .animation(.respectingReduceMotion(.spring(response: 0.2, dampingFraction: 0.7)), value: configuration.isPressed)
     }
 }
 

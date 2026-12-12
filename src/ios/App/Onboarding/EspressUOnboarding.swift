@@ -95,14 +95,14 @@ struct EspressUOnboardingView: View {
             }
             .offset(y: shown(0) ? 0 : 14)
             .opacity(shown(0) ? 1 : 0)
-            .animation(.spring(response: 0.7, dampingFraction: 0.8).delay(0.12), value: appeared)
+            .animation(.respectingReduceMotion(.spring(response: 0.7, dampingFraction: 0.8).delay(0.12)), value: appeared)
             Text("EspressU doesn't include any games.")
                 .font(.callout)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 8)
                 .opacity(shown(0) ? 1 : 0)
-                .animation(.easeOut(duration: 0.5).delay(0.25), value: appeared)
+                .animation(.respectingReduceMotion(.easeOut(duration: 0.5).delay(0.25)), value: appeared)
         }
     }
 
@@ -282,7 +282,7 @@ struct EspressUOnboardingView: View {
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
         .espressUSurface(RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .animation(.default, value: input.controllers.count)
+        .animation(.respectingReduceMotion(.default), value: input.controllers.count)
     }
 
     /// Hero tile shared by the pages without the app logo.
@@ -297,14 +297,14 @@ struct EspressUOnboardingView: View {
             )
             .scaleEffect(shown(index) ? 1 : 0.8)
             .opacity(shown(index) ? 1 : 0)
-            .animation(.spring(response: 0.7, dampingFraction: 0.8).delay(0.05), value: appeared)
+            .animation(.respectingReduceMotion(.spring(response: 0.7, dampingFraction: 0.8).delay(0.05)), value: appeared)
             .accessibilityHidden(true)
     }
 
     private func shown(_ index: Int) -> Bool { appeared.contains(index) }
 
     private func reveal(_ index: Int) {
-        withAnimation(.spring(response: 0.7, dampingFraction: 0.8).delay(0.1)) { _ = appeared.insert(index) }
+        withAnimation(.respectingReduceMotion(.spring(response: 0.7, dampingFraction: 0.8).delay(0.1))) { _ = appeared.insert(index) }
     }
 
     private var speedPage: some View {
@@ -416,7 +416,7 @@ struct EspressUOnboardingView: View {
                         .frame(width: index == page ? 20 : 7, height: 7)
                 }
             }
-            .animation(.spring(response: 0.4, dampingFraction: 0.8), value: page)
+            .animation(.respectingReduceMotion(.spring(response: 0.4, dampingFraction: 0.8)), value: page)
             .padding(.bottom, 4)
             .accessibilityHidden(true)
 
@@ -631,6 +631,6 @@ private extension View {
         self
             .offset(y: shown ? 0 : 14)
             .opacity(shown ? 1 : 0)
-            .animation(.spring(response: 0.7, dampingFraction: 0.8).delay(delay), value: shown)
+            .animation(.respectingReduceMotion(.spring(response: 0.7, dampingFraction: 0.8).delay(delay)), value: shown)
     }
 }

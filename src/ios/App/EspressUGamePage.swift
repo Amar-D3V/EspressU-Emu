@@ -72,8 +72,8 @@ struct EspressUGamePage: View {
                     .padding(.trailing, wide ? 28 : 16)
             }
             .overlay { SettingsDropdownOverlay(state: $dropdown, groups: groups, showsFocus: input.showsFocus) }
-            .animation(.easeOut(duration: 0.15), value: dropdown)
-            .animation(.easeOut(duration: 0.2), value: input.showsFocus)
+            .animation(.respectingReduceMotion(.easeOut(duration: 0.15)), value: dropdown)
+            .animation(.respectingReduceMotion(.easeOut(duration: 0.2)), value: input.showsFocus)
             .onAppear { isWide = wide }
             .onValueChange(of: wide) { isWide = $0 }
         }
@@ -210,7 +210,7 @@ struct EspressUGamePage: View {
             }
             .onValueChange(of: focus) { id in
                 guard let id else { return }
-                withAnimation(.easeOut(duration: 0.2)) {
+                withAnimation(.respectingReduceMotion(.easeOut(duration: 0.2))) {
                     if id == "play" || id == "favourite" {
                         proxy.scrollTo("play", anchor: .top)
                     } else {
@@ -264,7 +264,7 @@ struct EspressUGamePage: View {
                     .lineLimit(showsWholeSummary ? nil : 4)
                     .fixedSize(horizontal: false, vertical: true)
                 Button(showsWholeSummary ? loc("Less") : loc("More")) {
-                    withAnimation(.easeOut(duration: 0.2)) { showsWholeSummary.toggle() }
+                    withAnimation(.respectingReduceMotion(.easeOut(duration: 0.2))) { showsWholeSummary.toggle() }
                 }
                 .font(.subheadline.weight(.semibold))
                 .foregroundColor(EspressUTheme.accentText)
@@ -285,7 +285,7 @@ struct EspressUGamePage: View {
     }
 
     private func toggleSection(_ id: String) {
-        withAnimation(.easeOut(duration: 0.18)) {
+        withAnimation(.respectingReduceMotion(.easeOut(duration: 0.18))) {
             if openSections.contains(id) { openSections.remove(id) } else { openSections.insert(id) }
         }
     }

@@ -55,7 +55,7 @@ struct ContentView: View {
                             LaunchNoticeBanner(text: notice)
                                 .padding(.top, 24)
                                 .padding(.horizontal, 16)
-                                .transition(.move(edge: .top).combined(with: .opacity))
+                                .transition(.respectingReduceMotion(.move(edge: .top).combined(with: .opacity)))
                                 .allowsHitTesting(false)
                         }
                     }
@@ -1272,6 +1272,8 @@ struct LoadingView: View {
                 .foregroundColor(EspressUTheme.cremaTopDark)
                 .rotationEffect(.degrees(rotation))
                 .onAppear {
+                    // A spinning icon is repeating motion: with Reduce Motion it stays still.
+                    guard !UIAccessibility.isReduceMotionEnabled else { return }
                     withAnimation(.linear(duration: 2).repeatForever(autoreverses: false)) {
                         rotation = 360
                     }
@@ -1468,16 +1470,16 @@ struct EmulatorViewOptimized: View {
     private func startEditingSingleControls() {
         cemu_bridge_release_all_buttons()
         selectedControl = nil
-        withAnimation(.easeInOut(duration: 0.2)) { isEditingSingleControls = true }
+        withAnimation(.respectingReduceMotion(.easeInOut(duration: 0.2))) { isEditingSingleControls = true }
     }
 
     private func finishEditingSingleControls() {
-        withAnimation(.easeInOut(duration: 0.2)) { isEditingSingleControls = false }
+        withAnimation(.respectingReduceMotion(.easeInOut(duration: 0.2))) { isEditingSingleControls = false }
         selectedControl = nil
     }
 
     private func finishEditingLayout() {
-        withAnimation(.easeInOut(duration: 0.2)) {
+        withAnimation(.respectingReduceMotion(.easeInOut(duration: 0.2))) {
             isEditingControlLayout = false
             isEditingSingleControls = false
         }
@@ -1518,17 +1520,17 @@ struct EmulatorViewOptimized: View {
         } else {
             togglePause()
         }
-        withAnimation(.easeInOut(duration: 0.15)) { showHomeMenu = true }
+        withAnimation(.respectingReduceMotion(.easeInOut(duration: 0.15))) { showHomeMenu = true }
     }
 
     private func closeHomeMenu() {
-        withAnimation(.easeInOut(duration: 0.15)) { showHomeMenu = false }
+        withAnimation(.respectingReduceMotion(.easeInOut(duration: 0.15))) { showHomeMenu = false }
         if isPaused { togglePause() }
     }
 
     private func moveControlsFromHomeMenu() {
         closeHomeMenu()
-        withAnimation(.easeInOut(duration: 0.2)) { isEditingControlLayout = true }
+        withAnimation(.respectingReduceMotion(.easeInOut(duration: 0.2))) { isEditingControlLayout = true }
         cemu_bridge_release_all_buttons()
     }
 
@@ -1759,7 +1761,7 @@ struct EmulatorViewOptimized: View {
                     Spacer()
                     LaunchLogView(store: launchLog) {
                         launchLog.stop()
-                        withAnimation(.easeInOut(duration: 0.2)) { launchLogDismissed = true }
+                        withAnimation(.respectingReduceMotion(.easeInOut(duration: 0.2))) { launchLogDismissed = true }
                     }
                     .frame(maxWidth: 720, maxHeight: 240)
                     .padding(.horizontal, 24)
@@ -1921,7 +1923,7 @@ struct EmulatorViewOptimized: View {
     }
 
     private func setTopBarHidden(_ hidden: Bool) {
-        withAnimation(.easeInOut(duration: 0.25)) { topBarHidden = hidden }
+        withAnimation(.respectingReduceMotion(.easeInOut(duration: 0.25))) { topBarHidden = hidden }
     }
 
     private func frameRateBubble(text: String, badge: String?, fps: Double, label: String) -> some View {
