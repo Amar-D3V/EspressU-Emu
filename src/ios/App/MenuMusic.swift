@@ -195,9 +195,9 @@ struct MenuMusicSettingsGroup: View {
         Toggle(isOn: $enabled) {
             VStack(alignment: .leading, spacing: 2) {
                 Text("Theme music")
-                    .font(.system(size: 15, weight: .semibold))
+                    .font(.subheadline.weight(.semibold))
                 Text("Plays EspressU's themes, or your own tracks, on loop in the menus, never in a game.")
-                    .font(.system(size: 12))
+                    .font(.caption)
                     .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -236,7 +236,7 @@ struct MenuMusicSettingsGroup: View {
 
             ForEach(customTracks, id: \.self) { url in
                 Label(url.deletingPathExtension().lastPathComponent, systemImage: "music.note")
-                    .font(.system(size: 14))
+                    .font(.subheadline)
                     .lineLimit(1)
             }
             .onDelete { offsets in
@@ -270,9 +270,9 @@ struct RespectSilentModeToggle: View {
         Toggle(isOn: $respect) {
             VStack(alignment: .leading, spacing: 2) {
                 Text("Respect silent mode")
-                    .font(.system(size: 15, weight: .semibold))
+                    .font(.subheadline.weight(.semibold))
                 Text("When silent mode is on, games make no sound. Takes effect from the next game you start. With the microphone on, game audio keeps playing.")
-                    .font(.system(size: 12))
+                    .font(.caption)
                     .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }

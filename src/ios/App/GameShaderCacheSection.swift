@@ -108,13 +108,13 @@ struct GameShaderCacheSection: View {
                     }
                     if let message {
                         Text(loc(message))
-                            .font(.system(size: 12))
+                            .font(.caption)
                             .foregroundColor(messageIsError ? .red : EspressUTheme.secondaryText)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 } else {
                     Text("This game's shaders are listed once the game has been identified. Start it once.")
-                        .font(.system(size: 12))
+                        .font(.caption)
                         .foregroundColor(EspressUTheme.secondaryText)
                         .fixedSize(horizontal: false, vertical: true)
                 }

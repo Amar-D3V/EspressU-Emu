@@ -36,7 +36,7 @@ struct GameInfoSections: View {
         Section {
             if let s = info.bestSynopsis {
                 Text(loc(s.text))
-                    .font(.system(size: 14))
+                    .font(.subheadline)
                     .fixedSize(horizontal: false, vertical: true)
                 if s.language != GameInfo.preferredLanguages.first {
                     Text(locf("Summary language: %@", s.language))
@@ -69,7 +69,7 @@ struct GameInfoSections: View {
         Section {
             let dated = info.releases.filter { $0.dateText != nil }
             if dated.isEmpty {
-                Text("No release dates listed.").font(.system(size: 13)).foregroundColor(EspressUTheme.secondaryText)
+                Text("No release dates listed.").font(.footnote).foregroundColor(EspressUTheme.secondaryText)
             }
             ForEach(Array(dated.enumerated()), id: \.offset) { _, r in
                 SettingsRow(label: RegionCode(rawValue: r.region)?.name ?? r.region, value: r.dateText ?? "", icon: "calendar")
@@ -154,7 +154,7 @@ struct GameInfoSections: View {
                 }
             }
             if let error = data.scrapeError {
-                Text(loc(error)).font(.system(size: 12)).foregroundColor(.red)
+                Text(loc(error)).font(.caption).foregroundColor(.red)
             }
         } header: {
             SettingsSectionHeader(game.cardName.name, icon: "info.circle", accent: .content)
