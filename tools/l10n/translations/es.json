@@ -1739,5 +1739,7 @@
  "Screenshot saved to Photos.": "Captura guardada en Fotos.",
  "Take screenshot": "Hacer captura",
  "The screenshot could not be saved to Photos.": "No se pudo guardar la captura en Fotos.",
- "The screenshot could not be taken.": "No se pudo hacer la captura."
+ "The screenshot could not be taken.": "No se pudo hacer la captura.",
+ "Vibration": "Vibración",
+ "When the game rumbles the GamePad, your controller vibrates, or this device when you play with touch controls.": "Cuando el juego hace vibrar el GamePad, vibra tu mando, o este dispositivo si juegas con los controles táctiles."
 }

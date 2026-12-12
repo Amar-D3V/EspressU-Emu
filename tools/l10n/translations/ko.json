@@ -1739,5 +1739,7 @@
  "Screenshot saved to Photos.": "스크린샷을 사진에 저장했습니다.",
  "Take screenshot": "스크린샷 찍기",
  "The screenshot could not be saved to Photos.": "스크린샷을 사진에 저장할 수 없습니다.",
- "The screenshot could not be taken.": "스크린샷을 찍을 수 없습니다."
+ "The screenshot could not be taken.": "스크린샷을 찍을 수 없습니다.",
+ "Vibration": "진동",
+ "When the game rumbles the GamePad, your controller vibrates, or this device when you play with touch controls.": "게임이 GamePad를 진동시키면 컨트롤러가 진동하고, 터치 컨트롤로 플레이할 때는 이 기기가 진동합니다."
 }

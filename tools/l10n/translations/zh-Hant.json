@@ -1739,5 +1739,7 @@
  "Screenshot saved to Photos.": "截圖已儲存到「照片」。",
  "Take screenshot": "截圖",
  "The screenshot could not be saved to Photos.": "無法將截圖儲存到「照片」。",
- "The screenshot could not be taken.": "無法截圖。"
+ "The screenshot could not be taken.": "無法截圖。",
+ "Vibration": "震動",
+ "When the game rumbles the GamePad, your controller vibrates, or this device when you play with touch controls.": "遊戲讓 GamePad 震動時，你的控制器會震動；使用觸控操作時則由本裝置震動。"
 }

@@ -1739,5 +1739,7 @@
  "Screenshot saved to Photos.": "Снимок экрана сохранён в «Фото».",
  "Take screenshot": "Снимок экрана",
  "The screenshot could not be saved to Photos.": "Не удалось сохранить снимок экрана в «Фото».",
- "The screenshot could not be taken.": "Не удалось сделать снимок экрана."
+ "The screenshot could not be taken.": "Не удалось сделать снимок экрана.",
+ "Vibration": "Вибрация",
+ "When the game rumbles the GamePad, your controller vibrates, or this device when you play with touch controls.": "Когда игра включает вибрацию GamePad, вибрирует ваш контроллер, а при сенсорном управлении это устройство."
 }

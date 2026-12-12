@@ -5083,6 +5083,9 @@
  "Version %@ isn't newer than what's already installed (version %@).": [
   "DlcUpdateImport.swift"
  ],
+ "Vibration": [
+  "Settings/EspressUSettingsContent.swift"
+ ],
  "View on GitHub": [
   "Settings/AboutSettingsSection.swift",
   "Settings/EspressUSettingsSubpages.swift"
@@ -5144,6 +5147,9 @@
  ],
  "When silent mode is on, games make no sound. Takes effect from the next game you start. With the microphone on, game audio keeps playing.": [
   "MenuMusic.swift"
+ ],
+ "When the game rumbles the GamePad, your controller vibrates, or this device when you play with touch controls.": [
+  "Settings/EspressUSettingsContent.swift"
  ],
  "Where EspressU keeps games, saves and more.": [
   "Settings/EspressUSettingsContent.swift",

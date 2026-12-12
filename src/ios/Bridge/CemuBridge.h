@@ -406,6 +406,9 @@ void cemu_bridge_set_menu_input_callback(CemuMenuInputCallback callback);
 
 void cemu_bridge_set_menu_capture(bool capture);
 
+/// GamePad rumble on the bound controller, or on the device without one. On unless turned off.
+void cemu_bridge_set_rumble_enabled(bool enabled);
+
 /// Called once with the next TV picture as PNG data, or with no data (length 0) if it could not be taken. Runs on a
 /// background thread; the data is only valid during the call.
 typedef void (*CemuScreenshotCallback)(const uint8_t* pngData, size_t length);

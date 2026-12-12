@@ -78,6 +78,7 @@ enum SettingsDefaults {
         MotionSettings.applyToBridge()
         cemu_bridge_set_async_shader_compile(true)
         cemu_bridge_set_vsync_enabled(true)
+        cemu_bridge_set_rumble_enabled(true)
         cemu_bridge_set_stretch_to_fill(FrameStretch.defaultValue)
         cemu_bridge_set_render_upside_down(false)
         cemu_bridge_set_framebuffer_fetch(true)
