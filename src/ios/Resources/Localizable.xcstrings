@@ -1492,6 +1492,77 @@
         }
       }
     },
+    "\"%@\" isn't a Wii U game file EspressU can read. It accepts .wua, .wux, .wud, .iso, .rpx, .elf and .wuhb files." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ ist keine Wii-U-Spieldatei, die EspressU lesen kann. Unterstützt werden .wua, .wux, .wud, .iso, .rpx, .elf und .wuhb."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«%@» no es un archivo de juego de Wii U que EspressU pueda leer. Acepta archivos .wua, .wux, .wud, .iso, .rpx, .elf y .wuhb."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« %@ » n'est pas un fichier de jeu Wii U lisible par EspressU. Formats acceptés : .wua, .wux, .wud, .iso, .rpx, .elf et .wuhb."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«%@» non è un file di gioco Wii U che EspressU può leggere. Accetta file .wua, .wux, .wud, .iso, .rpx, .elf e .wuhb."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「%@」はEspressUが読み込めるWii Uのゲームファイルではありません。対応形式は .wua、.wux、.wud、.iso、.rpx、.elf、.wuhb です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\"%@\"은(는) EspressU가 읽을 수 있는 Wii U 게임 파일이 아닙니다. .wua, .wux, .wud, .iso, .rpx, .elf, .wuhb 파일을 지원합니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘%@’ is geen Wii U-gamebestand dat EspressU kan lezen. Ondersteund: .wua, .wux, .wud, .iso, .rpx, .elf en .wuhb."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” não é um arquivo de jogo de Wii U que o EspressU consiga ler. São aceitos .wua, .wux, .wud, .iso, .rpx, .elf e .wuhb."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«%@» — не файл игры Wii U, который может прочитать EspressU. Поддерживаются .wua, .wux, .wud, .iso, .rpx, .elf и .wuhb."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”不是 EspressU 能读取的 Wii U 游戏文件。支持 .wua、.wux、.wud、.iso、.rpx、.elf 和 .wuhb 文件。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「%@」不是 EspressU 能讀取的 Wii U 遊戲檔案。支援 .wua、.wux、.wud、.iso、.rpx、.elf 和 .wuhb 檔案。"
+          }
+        }
+      }
+    },
     "\"%@\" stops appearing in your library. Nothing on the drive or in the folder is deleted. Your saves and options are kept." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1559,6 +1630,148 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "「%@」將不再顯示在你的資料庫中。驅動器或資料夾中的內容不會被刪除。你的存檔和選項會保留。"
+          }
+        }
+      }
+    },
+    "%@ isn't a Wii U account.dat, otp.bin or seeprom.bin. If it is an account.dat, pick its 800000XX folder instead so EspressU can read the account ID." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ist keine Wii-U-account.dat, otp.bin oder seeprom.bin. Falls es eine account.dat ist, wähle stattdessen ihren 800000XX-Ordner, damit EspressU die Konto-ID lesen kann."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ no es un account.dat, otp.bin ni seeprom.bin de Wii U. Si es un account.dat, elige su carpeta 800000XX para que EspressU pueda leer el ID de la cuenta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ n'est pas un account.dat, otp.bin ou seeprom.bin de Wii U. S'il s'agit d'un account.dat, choisissez plutôt son dossier 800000XX pour qu'EspressU puisse lire l'identifiant du compte."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ non è un account.dat, otp.bin o seeprom.bin di Wii U. Se è un account.dat, scegli invece la sua cartella 800000XX così EspressU può leggere l'ID dell'account."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ はWii Uのaccount.dat、otp.bin、seeprom.binのいずれでもありません。account.datの場合は、EspressUがアカウントIDを読めるよう、その800000XXフォルダを選んでください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@은(는) Wii U account.dat, otp.bin, seeprom.bin이 아닙니다. account.dat라면 EspressU가 계정 ID를 읽을 수 있도록 해당 800000XX 폴더를 선택하세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is geen Wii U-account.dat, otp.bin of seeprom.bin. Is het een account.dat, kies dan de bijbehorende 800000XX-map zodat EspressU de account-ID kan lezen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ não é um account.dat, otp.bin ou seeprom.bin de Wii U. Se for um account.dat, escolha a pasta 800000XX dele para o EspressU conseguir ler o ID da conta."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ не является account.dat, otp.bin или seeprom.bin от Wii U. Если это account.dat, выберите вместо него его папку 800000XX, чтобы EspressU смог прочитать ID учётной записи."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 不是 Wii U 的 account.dat、otp.bin 或 seeprom.bin。如果是 account.dat，请改选它所在的 800000XX 文件夹，以便 EspressU 读取账户 ID。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 不是 Wii U 的 account.dat、otp.bin 或 seeprom.bin。如果是 account.dat，請改選它所在的 800000XX 資料夾，讓 EspressU 能讀取賬戶 ID。"
+          }
+        }
+      }
+    },
+    "%@ isn't otp.bin or seeprom.bin. otp.bin is %@ bytes and seeprom.bin is %@ bytes." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ist weder otp.bin noch seeprom.bin. otp.bin hat %@ Bytes und seeprom.bin %@ Bytes."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ no es otp.bin ni seeprom.bin. otp.bin ocupa %@ bytes y seeprom.bin %@ bytes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ n'est ni otp.bin ni seeprom.bin. otp.bin fait %@ octets et seeprom.bin %@ octets."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ non è né otp.bin né seeprom.bin. otp.bin è di %@ byte e seeprom.bin di %@ byte."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ はotp.binでもseeprom.binでもありません。otp.binは%@バイト、seeprom.binは%@バイトです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@은(는) otp.bin도 seeprom.bin도 아닙니다. otp.bin은 %@바이트, seeprom.bin은 %@바이트입니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is geen otp.bin of seeprom.bin. otp.bin is %@ bytes en seeprom.bin is %@ bytes."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ não é otp.bin nem seeprom.bin. otp.bin tem %@ bytes e seeprom.bin tem %@ bytes."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ не является ни otp.bin, ни seeprom.bin. otp.bin имеет размер %@ байт, а seeprom.bin %@ байт."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 既不是 otp.bin 也不是 seeprom.bin。otp.bin 为 %@ 字节，seeprom.bin 为 %@ 字节。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 既不是 otp.bin 也不是 seeprom.bin。otp.bin 為 %@ 位元組，seeprom.bin 為 %@ 位元組。"
           }
         }
       }
@@ -5255,6 +5468,77 @@
         }
       }
     },
+    "Changes how fast the game thinks time passes; it doesn't change how fast EspressU runs." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ändert, wie schnell für das Spiel die Zeit vergeht, nicht wie schnell EspressU läuft."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambia lo rápido que el juego cree que pasa el tiempo; no cambia lo rápido que funciona EspressU."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change la vitesse à laquelle le jeu croit que le temps passe ; ne change pas la vitesse d'EspressU."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambia la velocità con cui il gioco crede che passi il tempo; non cambia la velocità di EspressU."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ゲームが感じる時間の進み方を変えます。EspressUの動作速度は変わりません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "게임이 느끼는 시간의 흐름 속도를 바꿉니다. EspressU의 실행 속도는 바뀌지 않습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verandert hoe snel de game denkt dat de tijd verstrijkt; niet hoe snel EspressU draait."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muda a velocidade com que o jogo acha que o tempo passa; não muda a velocidade do EspressU."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Меняет, как быстро для игры идёт время; скорость работы EspressU не меняется."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "改变游戏感知的时间流逝速度，不会改变 EspressU 的运行速度。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "改變遊戲感知的時間流逝速度，不會改變 EspressU 的執行速度。"
+          }
+        }
+      }
+    },
     "Checking the Developer Disk Image…" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5606,6 +5890,77 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "請連接 LocalDevVPN，JIT 會自動開啟。"
+          }
+        }
+      }
+    },
+    "Connect the drive to play. \"%@\" is stored on a drive or folder EspressU can't reach right now." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laufwerk zum Spielen verbinden. „%@“ liegt auf einem Laufwerk oder Ordner, den EspressU gerade nicht erreicht."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecta la unidad para jugar. «%@» está en una unidad o carpeta a la que EspressU no puede acceder ahora."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connectez le disque pour jouer. « %@ » se trouve sur un disque ou dossier qu'EspressU ne peut pas atteindre pour l'instant."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collega l'unità per giocare. «%@» si trova su un'unità o cartella che EspressU ora non raggiunge."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プレイするにはドライブを接続してください。「%@」は、EspressUが今アクセスできないドライブまたはフォルダにあります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "플레이하려면 드라이브를 연결하세요. \"%@\"은(는) EspressU가 지금 접근할 수 없는 드라이브나 폴더에 있습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sluit de schijf aan om te spelen. ‘%@’ staat op een schijf of map die EspressU nu niet kan bereiken."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecte a unidade para jogar. “%@” está em uma unidade ou pasta que o EspressU não consegue acessar agora."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подключите диск, чтобы играть. «%@» находится на диске или в папке, к которым EspressU сейчас нет доступа."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请连接驱动器以游玩。“%@”存放在 EspressU 目前无法访问的驱动器或文件夹中。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請連線驅動器以遊玩。「%@」存放在 EspressU 目前無法存取的驅動器或資料夾中。"
           }
         }
       }
@@ -6959,6 +7314,77 @@
         }
       }
     },
+    "Low Power Mode is on, so the suggestion is one step lower." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Stromsparmodus ist an, daher liegt der Vorschlag eine Stufe niedriger."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El modo de bajo consumo está activado, así que la sugerencia es un paso más baja."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le mode Économie d'énergie est activé, la suggestion est donc un cran plus basse."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La modalità Risparmio energetico è attiva, quindi il suggerimento è un livello più basso."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "低電力モードがオンのため、提案は1段階低くなっています。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저전력 모드가 켜져 있어 제안이 한 단계 낮습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Energiebesparingsmodus staat aan, dus de suggestie is één stap lager."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Modo de Pouca Energia está ativado, então a sugestão é um nível mais baixa."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включён режим энергосбережения, поэтому рекомендация на шаг ниже."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "低电量模式已打开，所以建议值低一档。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "低耗電模式已開啟，所以建議值低一檔。"
+          }
+        }
+      }
+    },
     "Messages (boss)" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7740,6 +8166,77 @@
         }
       }
     },
+    "Tap Add to import a game, or put game files in Files › On My %@ › EspressU › Roms." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe auf Hinzufügen, um ein Spiel zu importieren, oder lege Spieldateien in Dateien › Auf meinem %@ › EspressU › Roms."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca Añadir para importar un juego, o pon archivos de juego en Archivos › En mi %@ › EspressU › Roms."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez Ajouter pour importer un jeu, ou placez des fichiers de jeu dans Fichiers › Sur mon %@ › EspressU › Roms."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocca Aggiungi per importare un gioco, oppure metti i file di gioco in File › Su questo %@ › EspressU › Roms."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「追加」をタップしてゲームを読み込むか、ゲームファイルを ファイル › この%@内 › EspressU › Roms に入れてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "추가를 탭해 게임을 가져오거나, 게임 파일을 파일 › 나의 %@ › EspressU › Roms에 넣으세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tik op Toevoegen om een game te importeren, of zet gamebestanden in Bestanden › Op mijn %@ › EspressU › Roms."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque em Adicionar para importar um jogo, ou coloque arquivos de jogo em Arquivos › No meu %@ › EspressU › Roms."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажмите «Добавить», чтобы импортировать игру, или поместите файлы игры в Файлы › На %@ › EspressU › Roms."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轻点“添加”导入游戏，或将游戏文件放入 文件 › 我的 %@ › EspressU › Roms。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點一下「新增」匯入遊戲，或將遊戲檔案放入 檔案 › 我的 %@ › EspressU › Roms。"
+          }
+        }
+      }
+    },
     "That file is empty." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8233,6 +8730,77 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此安裝尚無遊戲資料。輕點「立即擷取」來取得。"
+          }
+        }
+      }
+    },
+    "This comes from the graphics chip, memory and screen, not a speed test, so treat it as a starting point." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ergibt sich aus Grafikchip, Speicher und Bildschirm, nicht aus einem Geschwindigkeitstest, also sieh es als Ausgangspunkt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se basa en el chip gráfico, la memoria y la pantalla, no en una prueba de velocidad, así que tómalo como punto de partida."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cela dépend de la puce graphique, de la mémoire et de l'écran, pas d'un test de vitesse : prenez-le comme point de départ."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dipende dal chip grafico, dalla memoria e dallo schermo, non da un test di velocità, quindi consideralo un punto di partenza."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これはグラフィックチップ、メモリ、画面から判断したもので、速度テストではありません。出発点として考えてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "그래픽 칩, 메모리, 화면을 기준으로 한 것이며 속도 테스트가 아니므로 출발점으로 삼으세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit komt van de grafische chip, het geheugen en het scherm, niet van een snelheidstest, dus zie het als beginpunt."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Isso vem do chip gráfico, da memória e da tela, não de um teste de velocidade, então use como ponto de partida."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это определено по графическому чипу, памяти и экрану, а не по тесту скорости, так что считайте это отправной точкой."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这是根据图形芯片、内存和屏幕得出的，并非速度测试，请把它当作起点。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這是根據圖形晶片、記憶體和螢幕得出的，並非速度測試，請把它當作起點。"
           }
         }
       }

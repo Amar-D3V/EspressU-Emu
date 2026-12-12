@@ -35,7 +35,7 @@ final class ExternalLibrary: ObservableObject, @unchecked Sendable {
     private var resolved: [String: URL] = [:]
     private let fileURL: URL
 
-    static let unavailableMessage = "Connect the drive to play"
+    static var unavailableMessage: String { loc("Connect the drive to play") }
 
     private init() {
         let base = (try? FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true))
@@ -144,7 +144,7 @@ final class ExternalLibrary: ObservableObject, @unchecked Sendable {
             case .notReadable(let name):
                 return locf("EspressU can't read \"%@\". If it's on a drive, make sure the drive is connected.", name)
             case .unsupportedFile(let name):
-                return "\"\(name)\" isn't a Wii U game file EspressU can read. It accepts .wua, .wux, .wud, .iso, .rpx, .elf and .wuhb files."
+                return locf("\"%@\" isn't a Wii U game file EspressU can read. It accepts .wua, .wux, .wud, .iso, .rpx, .elf and .wuhb files.", name)
             case .bookmarkFailed(let error):
                 return locf("Couldn't keep access to that location: %@", error.localizedDescription)
             }

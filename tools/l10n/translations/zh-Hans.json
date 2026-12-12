@@ -1701,5 +1701,13 @@
  "That file is far too big to be a pairing file.": "该文件太大，不可能是配对文件。",
  "The GameTDB database couldn't be read.": "无法读取 GameTDB 数据库。",
  "The device has cooled down. The picture is back to normal.": "设备已降温，画面已恢复正常。",
- "The device is hot, so EspressU made the picture softer to keep the game running. It goes back when the device cools.": "设备过热，EspressU 降低了画面清晰度以保持游戏运行。设备降温后会恢复。"
+ "The device is hot, so EspressU made the picture softer to keep the game running. It goes back when the device cools.": "设备过热，EspressU 降低了画面清晰度以保持游戏运行。设备降温后会恢复。",
+ "\"%@\" isn't a Wii U game file EspressU can read. It accepts .wua, .wux, .wud, .iso, .rpx, .elf and .wuhb files.": "“%@”不是 EspressU 能读取的 Wii U 游戏文件。支持 .wua、.wux、.wud、.iso、.rpx、.elf 和 .wuhb 文件。",
+ "%@ isn't a Wii U account.dat, otp.bin or seeprom.bin. If it is an account.dat, pick its 800000XX folder instead so EspressU can read the account ID.": "%@ 不是 Wii U 的 account.dat、otp.bin 或 seeprom.bin。如果是 account.dat，请改选它所在的 800000XX 文件夹，以便 EspressU 读取账户 ID。",
+ "%@ isn't otp.bin or seeprom.bin. otp.bin is %@ bytes and seeprom.bin is %@ bytes.": "%@ 既不是 otp.bin 也不是 seeprom.bin。otp.bin 为 %@ 字节，seeprom.bin 为 %@ 字节。",
+ "Changes how fast the game thinks time passes; it doesn't change how fast EspressU runs.": "改变游戏感知的时间流逝速度，不会改变 EspressU 的运行速度。",
+ "Connect the drive to play. \"%@\" is stored on a drive or folder EspressU can't reach right now.": "请连接驱动器以游玩。“%@”存放在 EspressU 目前无法访问的驱动器或文件夹中。",
+ "Low Power Mode is on, so the suggestion is one step lower.": "低电量模式已打开，所以建议值低一档。",
+ "Tap Add to import a game, or put game files in Files › On My %@ › EspressU › Roms.": "轻点“添加”导入游戏，或将游戏文件放入 文件 › 我的 %@ › EspressU › Roms。",
+ "This comes from the graphics chip, memory and screen, not a speed test, so treat it as a starting point.": "这是根据图形芯片、内存和屏幕得出的，并非速度测试，请把它当作起点。"
 }

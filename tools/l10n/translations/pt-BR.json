@@ -1701,5 +1701,13 @@
  "That file is far too big to be a pairing file.": "O arquivo é grande demais para ser um arquivo de pareamento.",
  "The GameTDB database couldn't be read.": "Não foi possível ler o banco de dados do GameTDB.",
  "The device has cooled down. The picture is back to normal.": "O dispositivo esfriou. A imagem voltou ao normal.",
- "The device is hot, so EspressU made the picture softer to keep the game running. It goes back when the device cools.": "O dispositivo está quente, então o EspressU suavizou a imagem para manter o jogo rodando. Ela volta ao normal quando o dispositivo esfriar."
+ "The device is hot, so EspressU made the picture softer to keep the game running. It goes back when the device cools.": "O dispositivo está quente, então o EspressU suavizou a imagem para manter o jogo rodando. Ela volta ao normal quando o dispositivo esfriar.",
+ "\"%@\" isn't a Wii U game file EspressU can read. It accepts .wua, .wux, .wud, .iso, .rpx, .elf and .wuhb files.": "“%@” não é um arquivo de jogo de Wii U que o EspressU consiga ler. São aceitos .wua, .wux, .wud, .iso, .rpx, .elf e .wuhb.",
+ "%@ isn't a Wii U account.dat, otp.bin or seeprom.bin. If it is an account.dat, pick its 800000XX folder instead so EspressU can read the account ID.": "%@ não é um account.dat, otp.bin ou seeprom.bin de Wii U. Se for um account.dat, escolha a pasta 800000XX dele para o EspressU conseguir ler o ID da conta.",
+ "%@ isn't otp.bin or seeprom.bin. otp.bin is %@ bytes and seeprom.bin is %@ bytes.": "%@ não é otp.bin nem seeprom.bin. otp.bin tem %@ bytes e seeprom.bin tem %@ bytes.",
+ "Changes how fast the game thinks time passes; it doesn't change how fast EspressU runs.": "Muda a velocidade com que o jogo acha que o tempo passa; não muda a velocidade do EspressU.",
+ "Connect the drive to play. \"%@\" is stored on a drive or folder EspressU can't reach right now.": "Conecte a unidade para jogar. “%@” está em uma unidade ou pasta que o EspressU não consegue acessar agora.",
+ "Low Power Mode is on, so the suggestion is one step lower.": "O Modo de Pouca Energia está ativado, então a sugestão é um nível mais baixa.",
+ "Tap Add to import a game, or put game files in Files › On My %@ › EspressU › Roms.": "Toque em Adicionar para importar um jogo, ou coloque arquivos de jogo em Arquivos › No meu %@ › EspressU › Roms.",
+ "This comes from the graphics chip, memory and screen, not a speed test, so treat it as a starting point.": "Isso vem do chip gráfico, da memória e da tela, não de um teste de velocidade, então use como ponto de partida."
 }

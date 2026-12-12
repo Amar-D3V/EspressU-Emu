@@ -59,6 +59,9 @@
  "\"%@\" isn't a Wii U game dump. A dump folder needs code, content and meta folders inside it, or an encrypted game folder: title.tmd and title.tik next to its .app files.": [
   "GameManager.swift"
  ],
+ "\"%@\" isn't a Wii U game file EspressU can read. It accepts .wua, .wux, .wud, .iso, .rpx, .elf and .wuhb files.": [
+  "ExternalLibrary.swift"
+ ],
  "\"%@\" isn't a shader cache file, or it's damaged. Pick a .bin file from a Cemu or EspressU shaderCache folder.": [
   "ShaderCacheImport.swift"
  ],
@@ -118,8 +121,14 @@
  "%@ is slow to start once while it rebuilds. Clearing the learned shaders as well makes it stutter while it relearns them.": [
   "GameShaderCacheSection.swift"
  ],
+ "%@ isn't a Wii U account.dat, otp.bin or seeprom.bin. If it is an account.dat, pick its 800000XX folder instead so EspressU can read the account ID.": [
+  "AccountImport.swift"
+ ],
  "%@ isn't a web address. Addresses start with http:// or https://.": [
   "CustomServers.swift"
+ ],
+ "%@ isn't otp.bin or seeprom.bin. otp.bin is %@ bytes and seeprom.bin is %@ bytes.": [
+  "WiiUMenu.swift"
  ],
  "%@ key loaded for encrypted dumps (.wud, .wux).": [
   "Onboarding/EspressUOnboarding.swift"
@@ -793,6 +802,9 @@
  "Changes apply the next time you start the game.": [
   "EspressUGamePacksView.swift"
  ],
+ "Changes how fast the game thinks time passes; it doesn't change how fast EspressU runs.": [
+  "Settings/EmulatedClockSection.swift"
+ ],
  "Changes to packs apply the next time you launch a game.": [
   "GraphicPacksView.swift"
  ],
@@ -984,7 +996,11 @@
   "StikJITCoordinator.swift"
  ],
  "Connect the drive to play": [
-  "ContentView.swift"
+  "ContentView.swift",
+  "ExternalLibrary.swift"
+ ],
+ "Connect the drive to play. \"%@\" is stored on a drive or folder EspressU can't reach right now.": [
+  "GameManager.swift"
  ],
  "Connect to Nintendo's original Wii U servers, which are no longer running.": [
   "NetworkService.swift"
@@ -2661,6 +2677,9 @@
  ],
  "Low Power Mode is on, so games may run slowly. Turn it off in Control Centre for full speed.": [
   "GameManager.swift"
+ ],
+ "Low Power Mode is on, so the suggestion is one step lower.": [
+  "GraphicPackModel.swift"
  ],
  "Low controller battery": [
   "Settings/NotificationSettingsSection.swift"
@@ -4553,6 +4572,9 @@
  "Takes the way you are holding the device now as straight ahead, then goes back to the game.": [
   "HomeMenu.swift"
  ],
+ "Tap Add to import a game, or put game files in Files › On My %@ › EspressU › Roms.": [
+  "EspressUHome.swift"
+ ],
  "Tap Import a Game, or put game files in Files > On My iPad > EspressU > Roms.": [
   "ContentView.swift"
  ],
@@ -4906,6 +4928,9 @@
  ],
  "This clears every game's shaders. Games will stutter while they rebuild them.": [
   "Settings/ShaderSettingsSections.swift"
+ ],
+ "This comes from the graphics chip, memory and screen, not a speed test, so treat it as a starting point.": [
+  "GraphicPackModel.swift"
  ],
  "This content is for a different game or region than the one you picked.": [
   "DlcUpdateImport.swift"

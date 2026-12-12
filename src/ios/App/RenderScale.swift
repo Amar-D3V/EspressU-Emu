@@ -35,10 +35,10 @@ enum RenderScale: String, CaseIterable, Identifiable {
 
     var summary: String {
         switch self {
-        case .native:   return "Sharpest. Four times the pixels of Balanced, and the shortest battery life."
-        case .high:     return "Slightly softer than Native, noticeably cheaper to draw."
-        case .balanced: return "Still above the Wii U's own 720p. The best trade on most games."
-        case .battery:  return "Softest, coolest, longest-running. Use it when a game won't hold its frame rate."
+        case .native:   return loc("Sharpest. Four times the pixels of Balanced, and the shortest battery life.")
+        case .high:     return loc("Slightly softer than Native, noticeably cheaper to draw.")
+        case .balanced: return loc("Still above the Wii U's own 720p. The best trade on most games.")
+        case .battery:  return loc("Softest, coolest, longest-running. Use it when a game won't hold its frame rate.")
         }
     }
 
@@ -106,8 +106,8 @@ enum FullSpeedRenders {
         }
         var summary: String {
             switch self {
-            case .waitForIt: return "Never flickers. A short hitch the first time a new effect appears."
-            case .keepGoing: return "Never freezes. A new effect can be missing for a moment the first time."
+            case .waitForIt: return loc("Never flickers. A short hitch the first time a new effect appears.")
+            case .keepGoing: return loc("Never freezes. A new effect can be missing for a moment the first time.")
             }
         }
     }

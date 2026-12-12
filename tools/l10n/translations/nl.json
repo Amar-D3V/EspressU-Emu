@@ -1701,5 +1701,13 @@
  "That file is far too big to be a pairing file.": "Dit bestand is veel te groot voor een koppelbestand.",
  "The GameTDB database couldn't be read.": "De GameTDB-database kon niet worden gelezen.",
  "The device has cooled down. The picture is back to normal.": "Het apparaat is afgekoeld. Het beeld is weer normaal.",
- "The device is hot, so EspressU made the picture softer to keep the game running. It goes back when the device cools.": "Het apparaat is warm, dus EspressU heeft het beeld zachter gemaakt zodat de game blijft draaien. Het wordt weer normaal als het apparaat afkoelt."
+ "The device is hot, so EspressU made the picture softer to keep the game running. It goes back when the device cools.": "Het apparaat is warm, dus EspressU heeft het beeld zachter gemaakt zodat de game blijft draaien. Het wordt weer normaal als het apparaat afkoelt.",
+ "\"%@\" isn't a Wii U game file EspressU can read. It accepts .wua, .wux, .wud, .iso, .rpx, .elf and .wuhb files.": "‘%@’ is geen Wii U-gamebestand dat EspressU kan lezen. Ondersteund: .wua, .wux, .wud, .iso, .rpx, .elf en .wuhb.",
+ "%@ isn't a Wii U account.dat, otp.bin or seeprom.bin. If it is an account.dat, pick its 800000XX folder instead so EspressU can read the account ID.": "%@ is geen Wii U-account.dat, otp.bin of seeprom.bin. Is het een account.dat, kies dan de bijbehorende 800000XX-map zodat EspressU de account-ID kan lezen.",
+ "%@ isn't otp.bin or seeprom.bin. otp.bin is %@ bytes and seeprom.bin is %@ bytes.": "%@ is geen otp.bin of seeprom.bin. otp.bin is %@ bytes en seeprom.bin is %@ bytes.",
+ "Changes how fast the game thinks time passes; it doesn't change how fast EspressU runs.": "Verandert hoe snel de game denkt dat de tijd verstrijkt; niet hoe snel EspressU draait.",
+ "Connect the drive to play. \"%@\" is stored on a drive or folder EspressU can't reach right now.": "Sluit de schijf aan om te spelen. ‘%@’ staat op een schijf of map die EspressU nu niet kan bereiken.",
+ "Low Power Mode is on, so the suggestion is one step lower.": "Energiebesparingsmodus staat aan, dus de suggestie is één stap lager.",
+ "Tap Add to import a game, or put game files in Files › On My %@ › EspressU › Roms.": "Tik op Toevoegen om een game te importeren, of zet gamebestanden in Bestanden › Op mijn %@ › EspressU › Roms.",
+ "This comes from the graphics chip, memory and screen, not a speed test, so treat it as a starting point.": "Dit komt van de grafische chip, het geheugen en het scherm, niet van een snelheidstest, dus zie het als beginpunt."
 }

@@ -250,8 +250,8 @@ struct GraphicPackDeviceProfile: Equatable {
         let tall = suggestedMaxHeight
         let label = tall == 720 ? loc("the Wii U's own 720p") : "\(tall)p"
         var text = locf("For this %@ we suggest staying at %@ or lower.", isPad ? "iPad" : "iPhone", label)
-        if lowPowerMode { text += " Low Power Mode is on, so the suggestion is one step lower." }
-        text += " This comes from the graphics chip, memory and screen, not a speed test, so treat it as a starting point."
+        if lowPowerMode { text += " " + loc("Low Power Mode is on, so the suggestion is one step lower.") }
+        text += " " + loc("This comes from the graphics chip, memory and screen, not a speed test, so treat it as a starting point.")
         return text
     }
 
