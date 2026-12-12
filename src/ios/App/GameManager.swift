@@ -169,6 +169,7 @@ class GameManager: ObservableObject {
     @Published var games: [GameMetadata] = [] {
         didSet {
             DuplicateInstalls.shared.update(games)
+            QuickActions.update(games: games)
             LibraryCustomNames.shared.migrateLegacyKeys(games: games)
         }
     }
@@ -961,6 +962,7 @@ class GameManager: ObservableObject {
     func launchGame(_ game: GameMetadata) {
         guard emulationState == .idle else { return }
         LibraryPlayStats.shared.recordLaunch(of: game.id)
+        QuickActions.update(games: games)
         launchToken = UUID()
         currentGame = game
         surfaceRegistered = false

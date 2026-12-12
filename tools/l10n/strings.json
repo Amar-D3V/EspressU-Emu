@@ -3442,7 +3442,8 @@
   "EspressUGamePage.swift",
   "EspressUHome.swift",
   "GamePageView.swift",
-  "PerGameSettings.swift"
+  "PerGameSettings.swift",
+  "QuickActions.swift"
  ],
  "Play %@": [
   "EspressUGamePage.swift",

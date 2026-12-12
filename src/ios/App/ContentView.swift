@@ -480,6 +480,8 @@ struct GameBrowserView: View {
             .onReceive(NotificationCenter.default.publisher(for: .espressuReopenOnboarding)) { _ in
                 showingSettings = false
             }
+            .onReceive(QuickActions.shared.$requestedGameID.compactMap { $0 }) { _ in playRequestedGame() }
+            .onValueChange(of: gameManager.games.count) { _ in playRequestedGame() }
             .onAppear {
                 LocalDevVPNMonitor.shared.start()
                 #if os(iOS)
@@ -775,6 +777,25 @@ struct GameBrowserView: View {
             gameManager.launchGame(game)
             showingGameBrowser = false
         }
+    }
+
+    /// Starts the game a Home Screen quick action asked for, once the library knows it. A game that is already
+    /// running stays; the request is dropped.
+    private func playRequestedGame() {
+        guard let id = QuickActions.shared.freshRequest else {
+            QuickActions.shared.requestedGameID = nil
+            return
+        }
+        if gameManager.emulationState != .idle && !gameManager.isQuitting {
+            QuickActions.shared.requestedGameID = nil
+            return
+        }
+        guard let game = gameManager.games.first(where: { $0.id == id }) else {
+            if !gameManager.games.isEmpty && !gameManager.isLoading { QuickActions.shared.requestedGameID = nil }
+            return
+        }
+        QuickActions.shared.requestedGameID = nil
+        playGame(game)
     }
 
     private func removeGameNow(_ game: GameMetadata) {
