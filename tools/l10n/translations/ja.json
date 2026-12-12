@@ -1685,5 +1685,21 @@
  "\"%@\" is only linked, so its file stays where it is and isn't deleted. Your saves and options are kept. You can bring it back from Settings › Games & Data › Linked folders.": "「%@」はリンクされているだけなので、ファイルは元の場所に残り、削除されません。セーブデータとオプションは保持されます。設定 › ゲームとデータ › リンクしたフォルダから元に戻せます。",
  "If you report this, share the EspressU report: Settings › System › Device report and logs.": "これを報告する場合は、EspressU レポートを共有してください: 設定 › システム › デバイスレポートとログ。",
  "Pretendo online play won't work yet. Missing: %@. See Settings › Games & Data › Account.": "Pretendoでのオンラインプレイはまだ動作しません。不足：%@。設定 › ゲームとデータ › アカウントを参照してください。",
- "There is no game data for this install yet. Tap Scrape now to get it.": "このインストールにはまだゲームデータがありません。「今すぐ取得」をタップして取得してください。"
+ "There is no game data for this install yet. Tap Scrape now to get it.": "このインストールにはまだゲームデータがありません。「今すぐ取得」をタップして取得してください。",
+ "A linked account has to come from a real Wii U. Link a Pretendo Network ID (PNID) on the console, then dump account.dat, otp.bin and seeprom.bin from it and import them with Import from Wii U in Settings > Account.": "連携済みアカウントは実機のWii Uから用意する必要があります。本体でPretendo Network ID（PNID）を連携し、account.dat、otp.bin、seeprom.binを吸い出して、設定 > アカウントの「Wii Uから読み込む」で読み込んでください。",
+ "Account (act)": "アカウント（act）",
+ "Icons (idbe)": "アイコン（idbe）",
+ "Import from Wii U accepts account.dat, its 800000XX folder, otp.bin and seeprom.bin. EspressU can't create a linked account itself.": "「Wii Uから読み込む」はaccount.dat、その800000XXフォルダ、otp.bin、seeprom.binに対応しています。EspressU自身は連携済みアカウントを作成できません。",
+ "Messages (boss)": "メッセージ（boss）",
+ "Miiverse (olv)": "Miiverse（olv）",
+ "Updates (tagaya)": "アップデート（tagaya）",
+ "A pipeline only loads when the shaders it uses are in the game's learned shaders, so import those too.": "パイプラインは、使うシェーダがゲームの覚えたシェーダに含まれている場合にのみ読み込まれます。そちらも読み込んでください。",
+ "Connect LocalDevVPN. JIT then switches on by itself.": "LocalDevVPNに接続してください。JITは自動でオンになります。",
+ "LocalDevVPN is off. Turn it on and JIT switches on by itself.": "LocalDevVPNがオフです。オンにするとJITは自動でオンになります。",
+ "ROMs, saves, shader caches and keys.txt live in this folder.": "ROM、セーブデータ、シェーダキャッシュ、keys.txtはこのフォルダにあります。",
+ "That file is empty.": "このファイルは空です。",
+ "That file is far too big to be a pairing file.": "ペアリングファイルにしては大きすぎます。",
+ "The GameTDB database couldn't be read.": "GameTDBデータベースを読み込めませんでした。",
+ "The device has cooled down. The picture is back to normal.": "デバイスの温度が下がりました。画質は元に戻りました。",
+ "The device is hot, so EspressU made the picture softer to keep the game running. It goes back when the device cools.": "デバイスが熱くなっているため、ゲームを動かし続けられるようEspressUが画質を下げました。温度が下がると元に戻ります。"
 }

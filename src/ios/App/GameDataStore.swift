@@ -339,7 +339,7 @@ final class GameDataStore: ObservableObject {
         reader.shouldAbort = { [weak self] in self?.isCancelled ?? false }
         let ok = parser.parse()
         if isCancelled { throw CancellationError() }
-        if !ok && reader.gamesRead == 0 { throw GameDataError.failed("The GameTDB database couldn't be read.") }
+        if !ok && reader.gamesRead == 0 { throw GameDataError.failed(loc("The GameTDB database couldn't be read.")) }
 
         report("Saving", 0.97)
         let result = matcher.finish()

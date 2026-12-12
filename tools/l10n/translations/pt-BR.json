@@ -1685,5 +1685,21 @@
  "\"%@\" is only linked, so its file stays where it is and isn't deleted. Your saves and options are kept. You can bring it back from Settings › Games & Data › Linked folders.": "«%@» está só vinculado, então o arquivo dele fica onde está e não é apagado. Seus saves e opções são mantidos. Você pode trazê-lo de volta em Ajustes › Jogos e dados › Pastas vinculadas.",
  "If you report this, share the EspressU report: Settings › System › Device report and logs.": "Se for relatar isso, compartilhe o relatório do EspressU: Ajustes › Sistema › Relatório do dispositivo e registros.",
  "Pretendo online play won't work yet. Missing: %@. See Settings › Games & Data › Account.": "O jogo online com Pretendo ainda não vai funcionar. Falta: %@. Veja Ajustes › Jogos e dados › Conta.",
- "There is no game data for this install yet. Tap Scrape now to get it.": "Ainda não há dados de jogo para esta instalação. Toque em «Buscar agora» para obtê-los."
+ "There is no game data for this install yet. Tap Scrape now to get it.": "Ainda não há dados de jogo para esta instalação. Toque em «Buscar agora» para obtê-los.",
+ "A linked account has to come from a real Wii U. Link a Pretendo Network ID (PNID) on the console, then dump account.dat, otp.bin and seeprom.bin from it and import them with Import from Wii U in Settings > Account.": "Uma conta vinculada precisa vir de um Wii U real. Vincule um Pretendo Network ID (PNID) no console, depois extraia account.dat, otp.bin e seeprom.bin dele e importe-os com Importar do Wii U em Ajustes > Conta.",
+ "Account (act)": "Conta (act)",
+ "Icons (idbe)": "Ícones (idbe)",
+ "Import from Wii U accepts account.dat, its 800000XX folder, otp.bin and seeprom.bin. EspressU can't create a linked account itself.": "Importar do Wii U aceita account.dat, sua pasta 800000XX, otp.bin e seeprom.bin. O EspressU não consegue criar uma conta vinculada sozinho.",
+ "Messages (boss)": "Mensagens (boss)",
+ "Miiverse (olv)": "Miiverse (olv)",
+ "Updates (tagaya)": "Atualizações (tagaya)",
+ "A pipeline only loads when the shaders it uses are in the game's learned shaders, so import those too.": "Uma pipeline só carrega se os shaders que ela usa estiverem nos shaders aprendidos do jogo, então importe-os também.",
+ "Connect LocalDevVPN. JIT then switches on by itself.": "Conecte o LocalDevVPN. O JIT liga sozinho.",
+ "LocalDevVPN is off. Turn it on and JIT switches on by itself.": "O LocalDevVPN está desligado. Ligue-o e o JIT liga sozinho.",
+ "ROMs, saves, shader caches and keys.txt live in this folder.": "ROMs, saves, caches de shaders e keys.txt ficam nesta pasta.",
+ "That file is empty.": "O arquivo está vazio.",
+ "That file is far too big to be a pairing file.": "O arquivo é grande demais para ser um arquivo de pareamento.",
+ "The GameTDB database couldn't be read.": "Não foi possível ler o banco de dados do GameTDB.",
+ "The device has cooled down. The picture is back to normal.": "O dispositivo esfriou. A imagem voltou ao normal.",
+ "The device is hot, so EspressU made the picture softer to keep the game running. It goes back when the device cools.": "O dispositivo está quente, então o EspressU suavizou a imagem para manter o jogo rodando. Ela volta ao normal quando o dispositivo esfriar."
 }

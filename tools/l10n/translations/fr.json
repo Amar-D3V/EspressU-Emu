@@ -1685,5 +1685,21 @@
  "\"%@\" is only linked, so its file stays where it is and isn't deleted. Your saves and options are kept. You can bring it back from Settings › Games & Data › Linked folders.": "« %@ » est seulement lié, son fichier reste donc où il est et n'est pas supprimé. Vos sauvegardes et options sont conservées. Vous pouvez le rétablir depuis Réglages › Jeux et données › Dossiers liés.",
  "If you report this, share the EspressU report: Settings › System › Device report and logs.": "Si vous le signalez, partagez le rapport EspressU : Réglages › Système › Rapport de l'appareil et journaux.",
  "Pretendo online play won't work yet. Missing: %@. See Settings › Games & Data › Account.": "Le jeu en ligne Pretendo ne peut pas encore fonctionner. Manque : %@. Voir Réglages › Jeux et données › Compte.",
- "There is no game data for this install yet. Tap Scrape now to get it.": "Il n'y a pas encore de données de jeu pour cette installation. Touchez « Récupérer maintenant » pour les obtenir."
+ "There is no game data for this install yet. Tap Scrape now to get it.": "Il n'y a pas encore de données de jeu pour cette installation. Touchez « Récupérer maintenant » pour les obtenir.",
+ "A linked account has to come from a real Wii U. Link a Pretendo Network ID (PNID) on the console, then dump account.dat, otp.bin and seeprom.bin from it and import them with Import from Wii U in Settings > Account.": "Un compte lié doit provenir d'une vraie Wii U. Liez un Pretendo Network ID (PNID) sur la console, puis extrayez-en account.dat, otp.bin et seeprom.bin et importez-les avec Importer depuis la Wii U dans Réglages > Compte.",
+ "Account (act)": "Compte (act)",
+ "Icons (idbe)": "Icônes (idbe)",
+ "Import from Wii U accepts account.dat, its 800000XX folder, otp.bin and seeprom.bin. EspressU can't create a linked account itself.": "Importer depuis la Wii U accepte account.dat, son dossier 800000XX, otp.bin et seeprom.bin. EspressU ne peut pas créer lui-même un compte lié.",
+ "Messages (boss)": "Messages (boss)",
+ "Miiverse (olv)": "Miiverse (olv)",
+ "Updates (tagaya)": "Mises à jour (tagaya)",
+ "A pipeline only loads when the shaders it uses are in the game's learned shaders, so import those too.": "Une pipeline ne se charge que si les shaders qu'elle utilise font partie des shaders appris du jeu, importez-les donc aussi.",
+ "Connect LocalDevVPN. JIT then switches on by itself.": "Connectez LocalDevVPN. Le JIT s'activera alors tout seul.",
+ "LocalDevVPN is off. Turn it on and JIT switches on by itself.": "LocalDevVPN est désactivé. Activez-le et le JIT s'activera tout seul.",
+ "ROMs, saves, shader caches and keys.txt live in this folder.": "Les ROM, sauvegardes, caches de shaders et keys.txt se trouvent dans ce dossier.",
+ "That file is empty.": "Ce fichier est vide.",
+ "That file is far too big to be a pairing file.": "Ce fichier est bien trop gros pour être un fichier d'appairage.",
+ "The GameTDB database couldn't be read.": "La base de données GameTDB n'a pas pu être lue.",
+ "The device has cooled down. The picture is back to normal.": "L'appareil a refroidi. L'image est revenue à la normale.",
+ "The device is hot, so EspressU made the picture softer to keep the game running. It goes back when the device cools.": "L'appareil chauffe, EspressU a donc adouci l'image pour que le jeu continue de tourner. Elle redevient normale quand l'appareil refroidit."
 }

@@ -269,6 +269,9 @@
  "A game is running. You can browse packs, but they can only be changed after you close it.": [
   "GraphicPacksView.swift"
  ],
+ "A linked account has to come from a real Wii U. Link a Pretendo Network ID (PNID) on the console, then dump account.dat, otp.bin and seeprom.bin from it and import them with Import from Wii U in Settings > Account.": [
+  "OnlineReadiness.swift"
+ ],
  "A network_services.xml, like desktop Cemu reads.": [
   "Settings/EspressUSettingsSubpages.swift"
  ],
@@ -277,6 +280,9 @@
  ],
  "A new account plays offline. It can't be linked to a Pretendo ID here, so games will still ask you to link one. To play online, link a Pretendo ID on a real Wii U, then use Import from Wii U in Settings > Network Service.": [
   "CreateAccountView.swift"
+ ],
+ "A pipeline only loads when the shaders it uses are in the game's learned shaders, so import those too.": [
+  "ShaderCacheImport.swift"
  ],
  "A quicker way to blend on Metal. Applies to the next game.": [
   "Settings/EspressUSettingsContent.swift"
@@ -351,6 +357,9 @@
  ],
  "Account %@ was imported, but it can't play online: %@. Link a PNID on the console first, then dump account.dat again.": [
   "AccountImport.swift"
+ ],
+ "Account (act)": [
+  "CustomServers.swift"
  ],
  "Account and online": [
   "Settings/EspressUSettingsModel.swift"
@@ -970,6 +979,9 @@
  ],
  "Connect LocalDevVPN": [
   "Onboarding/EspressUOnboarding.swift"
+ ],
+ "Connect LocalDevVPN. JIT then switches on by itself.": [
+  "StikJITCoordinator.swift"
  ],
  "Connect the drive to play": [
   "ContentView.swift"
@@ -2183,6 +2195,9 @@
  "ID %@": [
   "EmulatedDevicesView.swift"
  ],
+ "Icons (idbe)": [
+  "CustomServers.swift"
+ ],
  "If aim feels backwards": [
   "Settings/MotionSettingsSection.swift"
  ],
@@ -2234,6 +2249,9 @@
  "Import from Wii U": [
   "AccountImport.swift",
   "Settings/EspressUSettingsSubpages.swift"
+ ],
+ "Import from Wii U accepts account.dat, its 800000XX folder, otp.bin and seeprom.bin. EspressU can't create a linked account itself.": [
+  "Settings/AccountSettingsSection.swift"
  ],
  "Import game save folder": [
   "PerGameSettings.swift"
@@ -2607,6 +2625,9 @@
  "LocalDevVPN is off": [
   "JITOverview.swift"
  ],
+ "LocalDevVPN is off. Turn it on and JIT switches on by itself.": [
+  "StikJITCoordinator.swift"
+ ],
  "LocalDevVPN isn't connected": [
   "StikJITCoordinator.swift"
  ],
@@ -2735,6 +2756,9 @@
  "Menus follow the language set for EspressU in the iOS Settings app.": [
   "Settings/EspressUSettingsContent.swift"
  ],
+ "Messages (boss)": [
+  "CustomServers.swift"
+ ],
  "Meta files (app.xml, meta.xml, cos.xml) are missing or damaged.": [
   "DlcUpdateImport.swift"
  ],
@@ -2756,6 +2780,9 @@
  ],
  "Mii name": [
   "CreateAccountView.swift"
+ ],
+ "Miiverse (olv)": [
+  "CustomServers.swift"
  ],
  "Minus": [
   "ControllerMapping.swift"
@@ -3636,6 +3663,9 @@
  "R3": [
   "ControllerMapping.swift",
   "Crema/CremaInput.swift"
+ ],
+ "ROMs, saves, shader caches and keys.txt live in this folder.": [
+  "Settings/FilesSettingsSection.swift"
  ],
  "Rating": [
   "GameInfoView.swift"
@@ -4586,8 +4616,14 @@
  "That file is corrupted or incomplete.": [
   "DlcUpdateImport.swift"
  ],
+ "That file is empty.": [
+  "StikJITCoordinator.swift"
+ ],
  "That file is far too big to be a keys.txt.": [
   "WiiUKeys.swift"
+ ],
+ "That file is far too big to be a pairing file.": [
+  "StikJITCoordinator.swift"
  ],
  "That file is from a newer EspressU (settings file version %@). Update the app, then try again.": [
   "Settings/SettingsBackup.swift"
@@ -4621,6 +4657,9 @@
  ],
  "The .wua file couldn't be read. It may be corrupted.": [
   "DlcUpdateImport.swift"
+ ],
+ "The GameTDB database couldn't be read.": [
+  "GameDataStore.swift"
  ],
  "The GameTDB download didn't contain wiiutdb.xml.": [
   "GameDataStore.swift"
@@ -4675,6 +4714,12 @@
  ],
  "The device has cooled down. The game should run at full speed again.": [
   "InGameNotices.swift"
+ ],
+ "The device has cooled down. The picture is back to normal.": [
+  "ThermalMonitor.swift"
+ ],
+ "The device is hot, so EspressU made the picture softer to keep the game running. It goes back when the device cools.": [
+  "ThermalMonitor.swift"
  ],
  "The device is hot, so iOS is slowing the game down. After you quit, try Cool down automatically (Settings, CPU) or a lower Resolution (Settings, Graphics).": [
   "InGameNotices.swift"
@@ -5069,6 +5114,9 @@
  ],
  "Updates & DLC": [
   "GameContentSection.swift"
+ ],
+ "Updates (tagaya)": [
+  "CustomServers.swift"
  ],
  "Updates and DLC": [
   "EspressUGamePage.swift"

@@ -1685,5 +1685,21 @@
  "\"%@\" is only linked, so its file stays where it is and isn't deleted. Your saves and options are kept. You can bring it back from Settings › Games & Data › Linked folders.": "“%@”只是被链接，所以它的文件会留在原处，不会被删除。你的存档和选项会保留。你可以在设置 › 游戏与数据 › 已链接的文件夹中把它找回来。",
  "If you report this, share the EspressU report: Settings › System › Device report and logs.": "如果你要报告此问题，请分享 EspressU 报告：设置 › 系统 › 设备报告与日志。",
  "Pretendo online play won't work yet. Missing: %@. See Settings › Games & Data › Account.": "使用 Pretendo 的在线游玩暂时无法使用。缺少：%@。请参阅设置 › 游戏与数据 › 账户。",
- "There is no game data for this install yet. Tap Scrape now to get it.": "此安装尚无游戏数据。轻点“立即抓取”来获取。"
+ "There is no game data for this install yet. Tap Scrape now to get it.": "此安装尚无游戏数据。轻点“立即抓取”来获取。",
+ "A linked account has to come from a real Wii U. Link a Pretendo Network ID (PNID) on the console, then dump account.dat, otp.bin and seeprom.bin from it and import them with Import from Wii U in Settings > Account.": "已关联的账户必须来自真实的 Wii U。请在主机上关联 Pretendo Network ID（PNID），然后从中导出 account.dat、otp.bin 和 seeprom.bin，并在“设置 > 账户”中用“从 Wii U 导入”导入。",
+ "Account (act)": "账户（act）",
+ "Icons (idbe)": "图标（idbe）",
+ "Import from Wii U accepts account.dat, its 800000XX folder, otp.bin and seeprom.bin. EspressU can't create a linked account itself.": "“从 Wii U 导入”支持 account.dat、其 800000XX 文件夹、otp.bin 和 seeprom.bin。EspressU 无法自行创建已关联的账户。",
+ "Messages (boss)": "消息（boss）",
+ "Miiverse (olv)": "Miiverse（olv）",
+ "Updates (tagaya)": "更新（tagaya）",
+ "A pipeline only loads when the shaders it uses are in the game's learned shaders, so import those too.": "只有当管线用到的着色器在游戏已学习的着色器中时才会加载，所以也请导入它们。",
+ "Connect LocalDevVPN. JIT then switches on by itself.": "请连接 LocalDevVPN，JIT 会自动开启。",
+ "LocalDevVPN is off. Turn it on and JIT switches on by itself.": "LocalDevVPN 已关闭。打开它后 JIT 会自动开启。",
+ "ROMs, saves, shader caches and keys.txt live in this folder.": "ROM、存档、着色器缓存和 keys.txt 都在这个文件夹中。",
+ "That file is empty.": "该文件为空。",
+ "That file is far too big to be a pairing file.": "该文件太大，不可能是配对文件。",
+ "The GameTDB database couldn't be read.": "无法读取 GameTDB 数据库。",
+ "The device has cooled down. The picture is back to normal.": "设备已降温，画面已恢复正常。",
+ "The device is hot, so EspressU made the picture softer to keep the game running. It goes back when the device cools.": "设备过热，EspressU 降低了画面清晰度以保持游戏运行。设备降温后会恢复。"
 }

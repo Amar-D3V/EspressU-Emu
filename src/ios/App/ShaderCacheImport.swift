@@ -137,7 +137,7 @@ enum ShaderCacheImport {
             parts.append(loc("Added to the Metal shader file. Shaders from desktop Cemu are converted the first time you start the game, which is a normal shader load; after that they load as fast as the game's own."))
         case .pipeline:
             parts.append(loc("It's used the next time you start the game."))
-            parts.append("A pipeline only loads when the shaders it uses are in the game's learned shaders, so import those too.")
+            parts.append(loc("A pipeline only loads when the shaders it uses are in the game's learned shaders, so import those too."))
         }
         return parts.joined(separator: " ")
     }

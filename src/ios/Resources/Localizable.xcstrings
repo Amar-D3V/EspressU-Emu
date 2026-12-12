@@ -4971,6 +4971,219 @@
         }
       }
     },
+    "A linked account has to come from a real Wii U. Link a Pretendo Network ID (PNID) on the console, then dump account.dat, otp.bin and seeprom.bin from it and import them with Import from Wii U in Settings > Account." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein verknüpftes Konto muss von einer echten Wii U stammen. Verknüpfe auf der Konsole eine Pretendo Network ID (PNID), dumpe dann account.dat, otp.bin und seeprom.bin von ihr und importiere sie mit „Von Wii U importieren“ unter Einstellungen > Konto."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una cuenta vinculada tiene que venir de una Wii U real. Vincula un Pretendo Network ID (PNID) en la consola, luego extrae account.dat, otp.bin y seeprom.bin de ella e impórtalos con Importar desde Wii U en Ajustes > Cuenta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un compte lié doit provenir d'une vraie Wii U. Liez un Pretendo Network ID (PNID) sur la console, puis extrayez-en account.dat, otp.bin et seeprom.bin et importez-les avec Importer depuis la Wii U dans Réglages > Compte."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un account collegato deve provenire da una Wii U reale. Collega un Pretendo Network ID (PNID) sulla console, poi estrai account.dat, otp.bin e seeprom.bin e importali con Importa da Wii U in Impostazioni > Account."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連携済みアカウントは実機のWii Uから用意する必要があります。本体でPretendo Network ID（PNID）を連携し、account.dat、otp.bin、seeprom.binを吸い出して、設定 > アカウントの「Wii Uから読み込む」で読み込んでください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연동된 계정은 실제 Wii U에서 가져와야 합니다. 본체에서 Pretendo Network ID(PNID)를 연동한 뒤 account.dat, otp.bin, seeprom.bin을 덤프하고 설정 > 계정의 Wii U에서 가져오기로 가져오세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een gekoppeld account moet van een echte Wii U komen. Koppel een Pretendo Network ID (PNID) op de console, dump daarna account.dat, otp.bin en seeprom.bin ervan en importeer ze met Importeren van Wii U in Instellingen > Account."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma conta vinculada precisa vir de um Wii U real. Vincule um Pretendo Network ID (PNID) no console, depois extraia account.dat, otp.bin e seeprom.bin dele e importe-os com Importar do Wii U em Ajustes > Conta."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Связанная учётная запись должна быть с настоящей Wii U. Привяжите Pretendo Network ID (PNID) на консоли, затем сдампите с неё account.dat, otp.bin и seeprom.bin и импортируйте их через «Импорт с Wii U» в Настройки > Учётная запись."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已关联的账户必须来自真实的 Wii U。请在主机上关联 Pretendo Network ID（PNID），然后从中导出 account.dat、otp.bin 和 seeprom.bin，并在“设置 > 账户”中用“从 Wii U 导入”导入。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已連結的賬戶必須來自真正的 Wii U。請在主機上連結 Pretendo Network ID（PNID），然後從中匯出 account.dat、otp.bin 和 seeprom.bin，並在「設定 > 賬戶」中用「從 Wii U 匯入」匯入。"
+          }
+        }
+      }
+    },
+    "A pipeline only loads when the shaders it uses are in the game's learned shaders, so import those too." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Pipeline lädt nur, wenn ihre Shader unter den gelernten Shadern des Spiels sind, importiere diese also auch."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una pipeline solo se carga si los shaders que usa están en los shaders aprendidos del juego, así que impórtalos también."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une pipeline ne se charge que si les shaders qu'elle utilise font partie des shaders appris du jeu, importez-les donc aussi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una pipeline si carica solo se gli shader che usa sono tra gli shader appresi del gioco, quindi importa anche quelli."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パイプラインは、使うシェーダがゲームの覚えたシェーダに含まれている場合にのみ読み込まれます。そちらも読み込んでください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파이프라인은 사용하는 셰이더가 게임의 익힌 셰이더에 있을 때만 로드됩니다. 그것도 함께 가져오세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een pipeline laadt alleen als de shaders die hij gebruikt bij de geleerde shaders van de game zitten, importeer die dus ook."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma pipeline só carrega se os shaders que ela usa estiverem nos shaders aprendidos do jogo, então importe-os também."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Конвейер загружается, только если используемые им шейдеры есть среди изученных шейдеров игры, поэтому импортируйте и их."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只有当管线用到的着色器在游戏已学习的着色器中时才会加载，所以也请导入它们。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只有當管線用到的著色器在遊戲已學習的著色器中時才會載入，所以也請匯入它們。"
+          }
+        }
+      }
+    },
+    "Account (act)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konto (act)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuenta (act)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compte (act)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Account (act)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アカウント（act）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계정 (act)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Account (act)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conta (act)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Учётная запись (act)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "账户（act）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "賬戶（act）"
+          }
+        }
+      }
+    },
     "Async texture loading" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5322,6 +5535,77 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "「在後臺編譯著色器」會在遊戲執行時構建著色器。大多數遊戲適合開啟；Nano Assault Neo 開啟後會出問題，因此可以按遊戲單獨設定。\n\n「優先精確度」速度較慢但更精確，可以修復出現破圖或崩潰的遊戲。它還會讓遊戲只使用一個 CPU 核心。請參閱設定 > 效能。\n\n「使用全域性預設值」會跟隨設定中的對應項，即使你之後修改了它。「開」或「關」則僅對此遊戲生效。\n\n更改將在下次啟動此遊戲時生效。"
+          }
+        }
+      }
+    },
+    "Connect LocalDevVPN. JIT then switches on by itself." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbinde LocalDevVPN. JIT schaltet sich dann von selbst ein."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecta LocalDevVPN. El JIT se activará solo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connectez LocalDevVPN. Le JIT s'activera alors tout seul."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connetti LocalDevVPN. Il JIT si attiverà da solo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocalDevVPNに接続してください。JITは自動でオンになります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocalDevVPN에 연결하세요. 그러면 JIT가 자동으로 켜집니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbind LocalDevVPN. JIT gaat dan vanzelf aan."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecte o LocalDevVPN. O JIT liga sozinho."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подключите LocalDevVPN. JIT включится сам."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请连接 LocalDevVPN，JIT 会自动开启。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請連接 LocalDevVPN，JIT 會自動開啟。"
           }
         }
       }
@@ -6178,6 +6462,77 @@
         }
       }
     },
+    "Icons (idbe)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Symbole (idbe)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iconos (idbe)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Icônes (idbe)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Icone (idbe)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アイコン（idbe）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아이콘 (idbe)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pictogrammen (idbe)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ícones (idbe)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Значки (idbe)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "图标（idbe）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "圖示（idbe）"
+          }
+        }
+      }
+    },
     "If you report this, share the EspressU report: Settings › System › Device report and logs." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6245,6 +6600,77 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "如果你要報告此問題，請分享 EspressU 報告：設定 › 系統 › 裝置報告與日誌。"
+          }
+        }
+      }
+    },
+    "Import from Wii U accepts account.dat, its 800000XX folder, otp.bin and seeprom.bin. EspressU can't create a linked account itself." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Von Wii U importieren“ nimmt account.dat, ihren 800000XX-Ordner, otp.bin und seeprom.bin an. EspressU kann selbst kein verknüpftes Konto erstellen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importar desde Wii U acepta account.dat, su carpeta 800000XX, otp.bin y seeprom.bin. EspressU no puede crear una cuenta vinculada por sí mismo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importer depuis la Wii U accepte account.dat, son dossier 800000XX, otp.bin et seeprom.bin. EspressU ne peut pas créer lui-même un compte lié."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importa da Wii U accetta account.dat, la sua cartella 800000XX, otp.bin e seeprom.bin. EspressU non può creare da solo un account collegato."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「Wii Uから読み込む」はaccount.dat、その800000XXフォルダ、otp.bin、seeprom.binに対応しています。EspressU自身は連携済みアカウントを作成できません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wii U에서 가져오기는 account.dat, 해당 800000XX 폴더, otp.bin, seeprom.bin을 지원합니다. EspressU는 연동된 계정을 직접 만들 수 없습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importeren van Wii U accepteert account.dat, de bijbehorende 800000XX-map, otp.bin en seeprom.bin. EspressU kan zelf geen gekoppeld account maken."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importar do Wii U aceita account.dat, sua pasta 800000XX, otp.bin e seeprom.bin. O EspressU não consegue criar uma conta vinculada sozinho."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«Импорт с Wii U» принимает account.dat, её папку 800000XX, otp.bin и seeprom.bin. EspressU не может сам создать связанную учётную запись."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“从 Wii U 导入”支持 account.dat、其 800000XX 文件夹、otp.bin 和 seeprom.bin。EspressU 无法自行创建已关联的账户。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「從 Wii U 匯入」支援 account.dat、其 800000XX 資料夾、otp.bin 和 seeprom.bin。EspressU 無法自行建立已連結的賬戶。"
           }
         }
       }
@@ -6391,6 +6817,77 @@
         }
       }
     },
+    "LocalDevVPN is off. Turn it on and JIT switches on by itself." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocalDevVPN ist aus. Schalte es ein und JIT schaltet sich von selbst ein."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocalDevVPN está desactivado. Actívalo y el JIT se activará solo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocalDevVPN est désactivé. Activez-le et le JIT s'activera tout seul."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocalDevVPN è spento. Accendilo e il JIT si attiverà da solo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocalDevVPNがオフです。オンにするとJITは自動でオンになります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocalDevVPN이 꺼져 있습니다. 켜면 JIT가 자동으로 켜집니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocalDevVPN staat uit. Zet het aan en JIT gaat vanzelf aan."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O LocalDevVPN está desligado. Ligue-o e o JIT liga sozinho."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocalDevVPN выключен. Включите его, и JIT включится сам."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocalDevVPN 已关闭。打开它后 JIT 会自动开启。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocalDevVPN 已關閉。開啟後 JIT 會自動開啟。"
+          }
+        }
+      }
+    },
     "Looking for the device through LocalDevVPN…" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6458,6 +6955,148 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在透過 LocalDevVPN 尋找裝置…"
+          }
+        }
+      }
+    },
+    "Messages (boss)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nachrichten (boss)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensajes (boss)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Messages (boss)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Messaggi (boss)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メッセージ（boss）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "메시지 (boss)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berichten (boss)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensagens (boss)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сообщения (boss)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "消息（boss）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "訊息（boss）"
+          }
+        }
+      }
+    },
+    "Miiverse (olv)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miiverse (olv)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miiverse (olv)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miiverse (olv)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miiverse (olv)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miiverse（olv）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miiverse (olv)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miiverse (olv)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miiverse (olv)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miiverse (olv)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miiverse（olv）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miiverse（olv）"
           }
         }
       }
@@ -6888,6 +7527,77 @@
         }
       }
     },
+    "ROMs, saves, shader caches and keys.txt live in this folder." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ROMs, Spielstände, Shader-Caches und keys.txt liegen in diesem Ordner."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las ROM, partidas guardadas, cachés de shaders y keys.txt están en esta carpeta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les ROM, sauvegardes, caches de shaders et keys.txt se trouvent dans ce dossier."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ROM, salvataggi, cache degli shader e keys.txt si trovano in questa cartella."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ROM、セーブデータ、シェーダキャッシュ、keys.txtはこのフォルダにあります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ROM, 세이브, 셰이더 캐시, keys.txt가 이 폴더에 있습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ROM's, saves, shadercaches en keys.txt staan in deze map."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ROMs, saves, caches de shaders e keys.txt ficam nesta pasta."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ROM, сохранения, кэши шейдеров и keys.txt лежат в этой папке."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ROM、存档、着色器缓存和 keys.txt 都在这个文件夹中。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ROM、存檔、著色器快取和 keys.txt 都在這個資料夾中。"
+          }
+        }
+      }
+    },
     "Running the JIT script…" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7030,6 +7740,148 @@
         }
       }
     },
+    "That file is empty." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Datei ist leer."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El archivo está vacío."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce fichier est vide."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il file è vuoto."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このファイルは空です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일이 비어 있습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit bestand is leeg."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O arquivo está vazio."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Файл пуст."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "该文件为空。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此檔案是空的。"
+          }
+        }
+      }
+    },
+    "That file is far too big to be a pairing file." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Datei ist viel zu groß für eine Pairing-Datei."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El archivo es demasiado grande para ser un archivo de emparejamiento."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce fichier est bien trop gros pour être un fichier d'appairage."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il file è troppo grande per essere un file di abbinamento."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ペアリングファイルにしては大きすぎます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "페어링 파일이라기엔 파일이 너무 큽니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit bestand is veel te groot voor een koppelbestand."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O arquivo é grande demais para ser um arquivo de pareamento."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Файл слишком большой для файла сопряжения."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "该文件太大，不可能是配对文件。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此檔案太大，不可能是配對檔案。"
+          }
+        }
+      }
+    },
     "The cached Developer Disk Image is gone. It's downloaded again the next time JIT switches on." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7097,6 +7949,219 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "快取的 Developer Disk Image 已移除。下次開啟 JIT 時會重新下載。"
+          }
+        }
+      }
+    },
+    "The device has cooled down. The picture is back to normal." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Gerät hat sich abgekühlt. Das Bild ist wieder normal."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El dispositivo se ha enfriado. La imagen vuelve a ser normal."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'appareil a refroidi. L'image est revenue à la normale."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il dispositivo si è raffreddato. L'immagine è tornata normale."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "デバイスの温度が下がりました。画質は元に戻りました。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기기가 식었습니다. 화면이 원래대로 돌아왔습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het apparaat is afgekoeld. Het beeld is weer normaal."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O dispositivo esfriou. A imagem voltou ao normal."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Устройство остыло. Изображение снова в норме."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设备已降温，画面已恢复正常。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "裝置已降溫，畫面已恢復正常。"
+          }
+        }
+      }
+    },
+    "The device is hot, so EspressU made the picture softer to keep the game running. It goes back when the device cools." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Gerät ist heiß, daher hat EspressU das Bild weicher gemacht, damit das Spiel weiterläuft. Das geht zurück, sobald das Gerät abkühlt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El dispositivo está caliente, así que EspressU ha suavizado la imagen para que el juego siga funcionando. Volverá a la normalidad cuando se enfríe."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'appareil chauffe, EspressU a donc adouci l'image pour que le jeu continue de tourner. Elle redevient normale quand l'appareil refroidit."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il dispositivo è caldo, quindi EspressU ha ammorbidito l'immagine per far continuare il gioco. Torna normale quando il dispositivo si raffredda."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "デバイスが熱くなっているため、ゲームを動かし続けられるようEspressUが画質を下げました。温度が下がると元に戻ります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기기가 뜨거워 게임이 계속 실행되도록 EspressU가 화면을 부드럽게 낮췄습니다. 기기가 식으면 원래대로 돌아갑니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het apparaat is warm, dus EspressU heeft het beeld zachter gemaakt zodat de game blijft draaien. Het wordt weer normaal als het apparaat afkoelt."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O dispositivo está quente, então o EspressU suavizou a imagem para manter o jogo rodando. Ela volta ao normal quando o dispositivo esfriar."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Устройство нагрелось, поэтому EspressU смягчил изображение, чтобы игра продолжала работать. Всё вернётся, когда устройство остынет."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设备过热，EspressU 降低了画面清晰度以保持游戏运行。设备降温后会恢复。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "裝置過熱，EspressU 降低了畫面清晰度以保持遊戲執行。裝置降溫後會恢復。"
+          }
+        }
+      }
+    },
+    "The GameTDB database couldn't be read." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die GameTDB-Datenbank konnte nicht gelesen werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo leer la base de datos de GameTDB."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La base de données GameTDB n'a pas pu être lue."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile leggere il database GameTDB."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GameTDBデータベースを読み込めませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GameTDB 데이터베이스를 읽을 수 없습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De GameTDB-database kon niet worden gelezen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível ler o banco de dados do GameTDB."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось прочитать базу данных GameTDB."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法读取 GameTDB 数据库。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法讀取 GameTDB 資料庫。"
           }
         }
       }
@@ -110118,6 +111183,77 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "更新與 DLC"
+          }
+        }
+      }
+    },
+    "Updates (tagaya)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updates (tagaya)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actualizaciones (tagaya)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mises à jour (tagaya)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiornamenti (tagaya)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アップデート（tagaya）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "업데이트 (tagaya)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updates (tagaya)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atualizações (tagaya)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обновления (tagaya)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更新（tagaya）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更新（tagaya）"
           }
         }
       }

@@ -28,7 +28,7 @@ struct AccountSettingsSection: View {
             InfoButton.footer(
                 note,
                 title: loc("Online play"),
-                text: OnlineReadiness.howToFix + "\n\nImport from Wii U accepts account.dat, its 800000XX folder, otp.bin and seeprom.bin. EspressU can't create a linked account itself.")
+                text: OnlineReadiness.howToFix + "\n\n" + loc("Import from Wii U accepts account.dat, its 800000XX folder, otp.bin and seeprom.bin. EspressU can't create a linked account itself."))
         } else if let activeAccount, !activeAccount.isValidOnline {
             InfoButton.footer(
                 loc("This account has no cached NNID/PNID login, so it can't play online yet."),

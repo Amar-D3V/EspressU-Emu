@@ -1685,5 +1685,21 @@
  "\"%@\" is only linked, so its file stays where it is and isn't deleted. Your saves and options are kept. You can bring it back from Settings › Games & Data › Linked folders.": "\"%@\"은(는) 연결만 되어 있으므로 파일은 원래 위치에 그대로 있고 삭제되지 않습니다. 저장 데이터와 옵션은 유지됩니다. 설정 › 게임 및 데이터 › 링크된 폴더에서 다시 가져올 수 있습니다.",
  "If you report this, share the EspressU report: Settings › System › Device report and logs.": "이 문제를 신고할 때는 EspressU 리포트를 공유하세요: 설정 › 시스템 › 기기 리포트 및 로그.",
  "Pretendo online play won't work yet. Missing: %@. See Settings › Games & Data › Account.": "Pretendo 온라인 플레이는 아직 작동하지 않습니다. 부족한 것: %@. 설정 › 게임 및 데이터 › 계정을 참조하세요.",
- "There is no game data for this install yet. Tap Scrape now to get it.": "이 설치본에는 아직 게임 데이터가 없습니다. '지금 가져오기'를 탭하여 가져오세요."
+ "There is no game data for this install yet. Tap Scrape now to get it.": "이 설치본에는 아직 게임 데이터가 없습니다. '지금 가져오기'를 탭하여 가져오세요.",
+ "A linked account has to come from a real Wii U. Link a Pretendo Network ID (PNID) on the console, then dump account.dat, otp.bin and seeprom.bin from it and import them with Import from Wii U in Settings > Account.": "연동된 계정은 실제 Wii U에서 가져와야 합니다. 본체에서 Pretendo Network ID(PNID)를 연동한 뒤 account.dat, otp.bin, seeprom.bin을 덤프하고 설정 > 계정의 Wii U에서 가져오기로 가져오세요.",
+ "Account (act)": "계정 (act)",
+ "Icons (idbe)": "아이콘 (idbe)",
+ "Import from Wii U accepts account.dat, its 800000XX folder, otp.bin and seeprom.bin. EspressU can't create a linked account itself.": "Wii U에서 가져오기는 account.dat, 해당 800000XX 폴더, otp.bin, seeprom.bin을 지원합니다. EspressU는 연동된 계정을 직접 만들 수 없습니다.",
+ "Messages (boss)": "메시지 (boss)",
+ "Miiverse (olv)": "Miiverse (olv)",
+ "Updates (tagaya)": "업데이트 (tagaya)",
+ "A pipeline only loads when the shaders it uses are in the game's learned shaders, so import those too.": "파이프라인은 사용하는 셰이더가 게임의 익힌 셰이더에 있을 때만 로드됩니다. 그것도 함께 가져오세요.",
+ "Connect LocalDevVPN. JIT then switches on by itself.": "LocalDevVPN에 연결하세요. 그러면 JIT가 자동으로 켜집니다.",
+ "LocalDevVPN is off. Turn it on and JIT switches on by itself.": "LocalDevVPN이 꺼져 있습니다. 켜면 JIT가 자동으로 켜집니다.",
+ "ROMs, saves, shader caches and keys.txt live in this folder.": "ROM, 세이브, 셰이더 캐시, keys.txt가 이 폴더에 있습니다.",
+ "That file is empty.": "파일이 비어 있습니다.",
+ "That file is far too big to be a pairing file.": "페어링 파일이라기엔 파일이 너무 큽니다.",
+ "The GameTDB database couldn't be read.": "GameTDB 데이터베이스를 읽을 수 없습니다.",
+ "The device has cooled down. The picture is back to normal.": "기기가 식었습니다. 화면이 원래대로 돌아왔습니다.",
+ "The device is hot, so EspressU made the picture softer to keep the game running. It goes back when the device cools.": "기기가 뜨거워 게임이 계속 실행되도록 EspressU가 화면을 부드럽게 낮췄습니다. 기기가 식으면 원래대로 돌아갑니다."
 }

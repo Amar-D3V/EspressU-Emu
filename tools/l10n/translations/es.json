@@ -1685,5 +1685,21 @@
  "\"%@\" is only linked, so its file stays where it is and isn't deleted. Your saves and options are kept. You can bring it back from Settings › Games & Data › Linked folders.": "«%@» solo está enlazado, así que su archivo se queda donde está y no se borra. Se conservan tus partidas guardadas y opciones. Puedes recuperarlo desde Ajustes › Juegos y datos › Carpetas enlazadas.",
  "If you report this, share the EspressU report: Settings › System › Device report and logs.": "Si lo informas, comparte el informe de EspressU: Ajustes › Sistema › Informe del dispositivo y registros.",
  "Pretendo online play won't work yet. Missing: %@. See Settings › Games & Data › Account.": "El juego en línea con Pretendo aún no funcionará. Falta: %@. Consulta Ajustes › Juegos y datos › Cuenta.",
- "There is no game data for this install yet. Tap Scrape now to get it.": "Aún no hay datos de juego para esta instalación. Toca «Buscar ahora» para obtenerlos."
+ "There is no game data for this install yet. Tap Scrape now to get it.": "Aún no hay datos de juego para esta instalación. Toca «Buscar ahora» para obtenerlos.",
+ "A linked account has to come from a real Wii U. Link a Pretendo Network ID (PNID) on the console, then dump account.dat, otp.bin and seeprom.bin from it and import them with Import from Wii U in Settings > Account.": "Una cuenta vinculada tiene que venir de una Wii U real. Vincula un Pretendo Network ID (PNID) en la consola, luego extrae account.dat, otp.bin y seeprom.bin de ella e impórtalos con Importar desde Wii U en Ajustes > Cuenta.",
+ "Account (act)": "Cuenta (act)",
+ "Icons (idbe)": "Iconos (idbe)",
+ "Import from Wii U accepts account.dat, its 800000XX folder, otp.bin and seeprom.bin. EspressU can't create a linked account itself.": "Importar desde Wii U acepta account.dat, su carpeta 800000XX, otp.bin y seeprom.bin. EspressU no puede crear una cuenta vinculada por sí mismo.",
+ "Messages (boss)": "Mensajes (boss)",
+ "Miiverse (olv)": "Miiverse (olv)",
+ "Updates (tagaya)": "Actualizaciones (tagaya)",
+ "A pipeline only loads when the shaders it uses are in the game's learned shaders, so import those too.": "Una pipeline solo se carga si los shaders que usa están en los shaders aprendidos del juego, así que impórtalos también.",
+ "Connect LocalDevVPN. JIT then switches on by itself.": "Conecta LocalDevVPN. El JIT se activará solo.",
+ "LocalDevVPN is off. Turn it on and JIT switches on by itself.": "LocalDevVPN está desactivado. Actívalo y el JIT se activará solo.",
+ "ROMs, saves, shader caches and keys.txt live in this folder.": "Las ROM, partidas guardadas, cachés de shaders y keys.txt están en esta carpeta.",
+ "That file is empty.": "El archivo está vacío.",
+ "That file is far too big to be a pairing file.": "El archivo es demasiado grande para ser un archivo de emparejamiento.",
+ "The GameTDB database couldn't be read.": "No se pudo leer la base de datos de GameTDB.",
+ "The device has cooled down. The picture is back to normal.": "El dispositivo se ha enfriado. La imagen vuelve a ser normal.",
+ "The device is hot, so EspressU made the picture softer to keep the game running. It goes back when the device cools.": "El dispositivo está caliente, así que EspressU ha suavizado la imagen para que el juego siga funcionando. Volverá a la normalidad cuando se enfríe."
 }

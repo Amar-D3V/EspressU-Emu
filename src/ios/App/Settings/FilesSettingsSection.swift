@@ -15,7 +15,7 @@ struct FilesSettingsSection: View {
             SettingsSectionHeader(loc("Your Files"), icon: "folder", accent: .system)
         } footer: {
             InfoButton.footer(
-                "ROMs, saves, shader caches and keys.txt live in this folder.",
+                loc("ROMs, saves, shader caches and keys.txt live in this folder."),
                 title: loc("Your Files"),
                 text: loc("Normally this is Files \u{2192} On My iPhone/iPad \u{2192} EspressU. If you installed through LiveContainer, iOS lists the folder under LiveContainer instead; use the path shown above to find it."))
         }

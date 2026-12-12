@@ -308,11 +308,11 @@ struct CustomServerFormView: View {
                     TextField("Server name", text: $addresses.name)
                 }
                 Section {
-                    field("Account (act)", $addresses.act)
-                    field("Miiverse (olv)", $addresses.olv)
-                    field("Messages (boss)", $addresses.boss)
-                    field("Icons (idbe)", $addresses.idbe)
-                    field("Updates (tagaya)", $addresses.tagaya)
+                    field(loc("Account (act)"), $addresses.act)
+                    field(loc("Miiverse (olv)"), $addresses.olv)
+                    field(loc("Messages (boss)"), $addresses.boss)
+                    field(loc("Icons (idbe)"), $addresses.idbe)
+                    field(loc("Updates (tagaya)"), $addresses.tagaya)
                     DisclosureGroup("Shop addresses", isExpanded: $showAdvanced) {
                         field("ecs", $addresses.ecs)
                         field("nus", $addresses.nus)
