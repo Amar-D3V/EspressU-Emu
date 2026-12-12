@@ -46,7 +46,7 @@ struct EmulatedClockSection: View {
                 .font(.subheadline.weight(.semibold))
             } else {
                 Text("Automatic: EspressU slows the clock itself if a game doesn't start drawing.")
-                    .font(.system(size: 12))
+                    .font(.caption)
                     .foregroundColor(EspressUTheme.secondaryText)
             }
         } header: {

@@ -33,7 +33,7 @@ struct SettingsBackupSection: View {
                 }
                 if let message {
                     Text(loc(message))
-                        .font(.system(size: 12))
+                        .font(.caption)
                         .foregroundColor(messageIsError ? .red : EspressUTheme.secondaryText)
                         .fixedSize(horizontal: false, vertical: true)
                 }

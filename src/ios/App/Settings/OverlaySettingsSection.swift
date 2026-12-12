@@ -140,7 +140,7 @@ struct OverlaySettingsSection: View {
                     .font(.footnote.weight(.semibold))
                 Spacer()
                 Text("\(textScale)%")
-                    .font(.system(size: 13, design: .monospaced))
+                    .font(.system(.footnote, design: .monospaced))
                     .foregroundColor(EspressUTheme.secondaryText)
             }
             Slider(
