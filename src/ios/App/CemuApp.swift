@@ -37,6 +37,7 @@ struct CemuApp: App {
 
         cemu_bridge_set_vsync_enabled(
             UserDefaults.standard.object(forKey: "espressu.render.vsync") as? Bool ?? true)
+        cemu_bridge_set_rumble_enabled(UserDefaults.standard.object(forKey: "espressu.input.rumble") as? Bool ?? true)
     }
 
     var body: some Scene {

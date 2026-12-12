@@ -8,6 +8,7 @@
 #import <Foundation/Foundation.h>
 #import <UIKit/UIKit.h>
 #import <GameController/GameController.h>
+#import <CoreHaptics/CoreHaptics.h>
 #import <Metal/Metal.h>
 #import <QuartzCore/CAMetalLayer.h>
 
@@ -2250,6 +2251,119 @@ namespace {
         }
     }
 
+    // GamePad rumble. The core calls this up to 60 times a second while a pattern plays, with the same value over
+    // and over; only changes are passed on. It plays on the bound controller's actuators, or on the device itself
+    // when no controller is bound. One looping player runs while the game rumbles, and its intensity follows the
+    // pattern; it is stopped after a few quiet seconds.
+    std::atomic<bool> g_rumbleEnabled{true};
+    std::atomic<bool> g_rumbleOn{false};
+    CHHapticEngine* g_rumbleEngine = nil;
+    id<CHHapticAdvancedPatternPlayer> g_rumblePlayer = nil;
+    __weak GCController* g_rumbleController = nil;
+    bool g_rumbleOnDevice = false;
+    uint64 g_rumbleGeneration = 0;
+
+    void ios_rumble_teardown()
+    {
+        if (g_rumblePlayer)
+            [g_rumblePlayer stopAtTime:CHHapticTimeImmediate error:nil];
+        g_rumblePlayer = nil;
+        [g_rumbleEngine stopWithCompletionHandler:nil];
+        g_rumbleEngine = nil;
+        g_rumbleController = nil;
+        g_rumbleOnDevice = false;
+    }
+
+    bool ios_rumble_prepare()
+    {
+        GCController* controller = g_boundController;
+        const bool onDevice = controller == nil;
+        if (g_rumblePlayer && g_rumbleOnDevice == onDevice && (onDevice || g_rumbleController == controller))
+            return true;
+        ios_rumble_teardown();
+        CHHapticEngine* engine = nil;
+        if (controller)
+        {
+            if (@available(iOS 14.0, *))
+                engine = [controller.haptics createEngineWithLocality:GCHapticsLocalityDefault];
+        }
+        else if (CHHapticEngine.capabilitiesForHardware.supportsHaptics)
+        {
+            engine = [[CHHapticEngine alloc] initAndReturnError:nil];
+        }
+        if (!engine)
+            return false;
+        engine.playsHapticsOnly = YES;
+        engine.autoShutdownEnabled = NO;
+        __weak CHHapticEngine* weakEngine = engine;
+        engine.resetHandler = ^{
+            // The system restarted the haptic server; build everything again on the next rumble.
+            if (g_rumbleEngine == weakEngine)
+                ios_rumble_teardown();
+        };
+        if (![engine startAndReturnError:nil])
+            return false;
+        CHHapticEventParameter* intensity = [[CHHapticEventParameter alloc] initWithParameterID:CHHapticEventParameterIDHapticIntensity value:1.0f];
+        CHHapticEventParameter* sharpness = [[CHHapticEventParameter alloc] initWithParameterID:CHHapticEventParameterIDHapticSharpness value:0.3f];
+        CHHapticEvent* event = [[CHHapticEvent alloc] initWithEventType:CHHapticEventTypeHapticContinuous
+                                                             parameters:@[intensity, sharpness] relativeTime:0 duration:30];
+        CHHapticPattern* pattern = [[CHHapticPattern alloc] initWithEvents:@[event] parameters:@[] error:nil];
+        id<CHHapticAdvancedPatternPlayer> player = pattern ? [engine createAdvancedPlayerWithPattern:pattern error:nil] : nil;
+        if (!player)
+        {
+            [engine stopWithCompletionHandler:nil];
+            return false;
+        }
+        player.loopEnabled = YES;
+        g_rumbleEngine = engine;
+        g_rumblePlayer = player;
+        g_rumbleController = controller;
+        g_rumbleOnDevice = onDevice;
+        return true;
+    }
+
+    void ios_rumble_set(bool on)
+    {
+        const uint64 generation = ++g_rumbleGeneration;
+        if (on)
+        {
+            if (!g_rumbleEnabled.load() || !ios_rumble_prepare())
+                return;
+            CHHapticDynamicParameter* level = [[CHHapticDynamicParameter alloc] initWithParameterID:CHHapticDynamicParameterIDHapticIntensityControl value:1.0f relativeTime:0];
+            [g_rumblePlayer sendParameters:@[level] atTime:CHHapticTimeImmediate error:nil];
+            [g_rumblePlayer startAtTime:CHHapticTimeImmediate error:nil];
+            return;
+        }
+        if (!g_rumblePlayer)
+            return;
+        CHHapticDynamicParameter* level = [[CHHapticDynamicParameter alloc] initWithParameterID:CHHapticDynamicParameterIDHapticIntensityControl value:0.0f relativeTime:0];
+        [g_rumblePlayer sendParameters:@[level] atTime:CHHapticTimeImmediate error:nil];
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 3 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+            if (generation == g_rumbleGeneration)
+                ios_rumble_teardown();
+        });
+    }
+
+    // Set while the game is paused, in the HOME menu or closing: no rumble then, whatever the pattern says.
+    std::atomic<bool> g_rumbleHeld{false};
+
+    void ios_rumble(void* context, bool start)
+    {
+        (void)context;
+        if (g_rumbleHeld.load())
+            start = false;
+        if (g_rumbleOn.exchange(start) == start)
+            return;
+        dispatch_async(dispatch_get_main_queue(), ^{ ios_rumble_set(start); });
+    }
+
+    void ios_rumble_hold(bool held)
+    {
+        g_rumbleHeld.store(held);
+        if (held)
+            ios_rumble(nullptr, false);
+    }
+
     void ios_input_start()
     {
         if (g_inputHandle)
@@ -2260,7 +2374,7 @@ namespace {
         desc.controllerType = (uint8)EmulatedController::Type::VPAD;
         desc.poll_state = ios_poll_state;
         desc.poll_motion = ios_poll_motion;
-        desc.rumble = nullptr;
+        desc.rumble = ios_rumble;
         desc.release = nullptr;
         g_inputHandle = GCControllerBridge_add(&desc);
         if (!g_inputHandle)
@@ -3339,6 +3453,7 @@ static int IOSTitleLaunch_PrepareForegroundTitle_Guarded(const char* path) {
 }
 
 CemuBridgeStatus cemu_bridge_boot_title(const char* path) {
+    ios_rumble_hold(false);
     if (!path || path[0] == '\0') {
         setStatus("boot_title: empty path.");
         return CEMU_BRIDGE_BAD_ARG;
@@ -3366,6 +3481,7 @@ CemuBridgeStatus cemu_bridge_boot_title(const char* path) {
 }
 
 CemuBridgeStatus cemu_bridge_boot_title_id(uint64_t titleId) {
+    ios_rumble_hold(false);
     if (titleId == 0) {
         setStatus("boot_title_id: empty title id.");
         return CEMU_BRIDGE_BAD_ARG;
@@ -4081,11 +4197,13 @@ void IOSBridge_GPUThreadException(const char* type, const char* what) {
 }
 
 void cemu_bridge_pause(void) {
+    ios_rumble_hold(true);
     IOSTitlePause_Pause();
 }
 
 void cemu_bridge_resume(void) {
     IOSTitlePause_Resume();
+    ios_rumble_hold(g_menuCapture.load());
 }
 
 void cemu_bridge_shutdown_title(void) {
@@ -4094,6 +4212,7 @@ void cemu_bridge_shutdown_title(void) {
     IOSReport_TitleStopped("the game was closed");
     cemu_bridge_memory_note("before title shutdown");
     ios_timebase_ladder_stop();
+    ios_rumble_hold(true);
     IOSTitlePause_Resume();
     IOSTitlePause_Forget();
     if (CafeSystem::IsTitleRunning())
@@ -4143,6 +4262,12 @@ void cemu_bridge_set_menu_input_callback(CemuMenuInputCallback callback) {
     g_menuCallback.store(callback);
 }
 
+void cemu_bridge_set_rumble_enabled(bool enabled) {
+    g_rumbleEnabled.store(enabled);
+    if (!enabled)
+        dispatch_async(dispatch_get_main_queue(), ^{ ios_rumble_set(false); });
+}
+
 bool cemu_bridge_take_screenshot(CemuScreenshotCallback done) {
     if (!done || !g_renderer)
         return false;
@@ -4172,6 +4297,7 @@ bool cemu_bridge_take_screenshot(CemuScreenshotCallback done) {
 
 void cemu_bridge_set_menu_capture(bool capture) {
     g_menuCapture.store(capture);
+    ios_rumble_hold(capture);
     dispatch_async(dispatch_get_main_queue(), ^{
         if (GCExtendedGamepad* pad = g_boundController.extendedGamepad)
             ios_update_physical(pad);

@@ -1739,5 +1739,7 @@
  "Screenshot saved to Photos.": "Istantanea salvata in Foto.",
  "Take screenshot": "Scatta istantanea",
  "The screenshot could not be saved to Photos.": "Impossibile salvare l’istantanea in Foto.",
- "The screenshot could not be taken.": "Impossibile scattare l’istantanea."
+ "The screenshot could not be taken.": "Impossibile scattare l’istantanea.",
+ "Vibration": "Vibrazione",
+ "When the game rumbles the GamePad, your controller vibrates, or this device when you play with touch controls.": "Quando il gioco fa vibrare il GamePad, vibra il controller, oppure questo dispositivo se giochi con i controlli touch."
 }

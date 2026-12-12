@@ -110974,6 +110974,77 @@
         }
       }
     },
+    "Vibration" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vibration"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vibración"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vibration"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vibrazione"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "振動"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "진동"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trillen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vibração"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вибрация"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "振动"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "震動"
+          }
+        }
+      }
+    },
     "View on GitHub" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -112177,6 +112248,77 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "靜音模式開啟時，遊戲沒有聲音。從下次啟動的遊戲開始生效。開啟麥克風後，遊戲音訊會繼續播放。"
+          }
+        }
+      }
+    },
+    "When the game rumbles the GamePad, your controller vibrates, or this device when you play with touch controls." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn das Spiel das GamePad vibrieren lässt, vibriert dein Controller, oder dieses Gerät, wenn du mit Touch-Steuerung spielst."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuando el juego hace vibrar el GamePad, vibra tu mando, o este dispositivo si juegas con los controles táctiles."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quand le jeu fait vibrer le GamePad, votre manette vibre, ou cet appareil si vous jouez avec les commandes tactiles."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quando il gioco fa vibrare il GamePad, vibra il controller, oppure questo dispositivo se giochi con i controlli touch."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ゲームがGamePadを振動させると、コントローラが振動します。タッチ操作で遊んでいる場合はこのデバイスが振動します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "게임이 GamePad를 진동시키면 컨트롤러가 진동하고, 터치 컨트롤로 플레이할 때는 이 기기가 진동합니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als het spel de GamePad laat trillen, trilt je controller, of dit apparaat als je met aanraakbediening speelt."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quando o jogo faz o GamePad vibrar, seu controle vibra, ou este dispositivo se você joga com os controles na tela."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Когда игра включает вибрацию GamePad, вибрирует ваш контроллер, а при сенсорном управлении это устройство."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "游戏让 GamePad 振动时，你的手柄会振动；使用触控操作时则由本设备振动。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "遊戲讓 GamePad 震動時，你的控制器會震動；使用觸控操作時則由本裝置震動。"
           }
         }
       }

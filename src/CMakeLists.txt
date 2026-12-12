@@ -127,6 +127,7 @@ if(IOS)
 		zstd::zstd
 		"-framework UIKit"
 		"-framework GameController"
+		"-framework CoreHaptics"
 		"-framework CoreMotion"
 		"-framework Metal"
 		"-framework QuartzCore"
