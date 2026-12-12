@@ -28,11 +28,16 @@ final class QuickActions: ObservableObject {
     @discardableResult
     func handle(_ item: UIApplicationShortcutItem) -> Bool {
         guard item.type == Self.playType, let id = item.userInfo?[Self.gameIDKey] as? String else { return false }
+        request(gameID: id)
+        return true
+    }
+
+    /// Asks the library to start a game (from a quick action, Siri or the Shortcuts app).
+    func request(gameID id: String) {
         DispatchQueue.main.async {
             self.requestedAt = Date()
             self.requestedGameID = id
         }
-        return true
     }
 
     /// Offers the games played last, newest first. Games on a drive that is not connected are left out.
@@ -50,7 +55,10 @@ final class QuickActions: ObservableObject {
                                       icon: UIApplicationShortcutIcon(systemImageName: "play.fill"),
                                       userInfo: [gameIDKey: game.id as NSString])
         }
-        DispatchQueue.main.async { UIApplication.shared.shortcutItems = items }
+        DispatchQueue.main.async {
+            UIApplication.shared.shortcutItems = items
+            GameLibrarySnapshot.update(games)
+        }
     }
 }
 

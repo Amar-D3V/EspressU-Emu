@@ -29,6 +29,8 @@ PATTERNS = [
     re.compile(r'\blocn\(\s*[^,]+,\s*' + LIT + r'\s*,\s*' + LIT),
     re.compile(r'\b(?:title|detail|caption|message|subtitle|footer|header|summary|placeholder|prompt|hint|note|buttonTitle|text|label|body|headline)\s*:\s*' + LIT),
     re.compile(r'\bSettingsOption\(id:\s*"[^"]*",\s*title:\s*' + LIT),
+    # App Intents (Siri and Shortcuts) read these from the Localizable table too.
+    re.compile(r'\b(?:IntentDescription|TypeDisplayRepresentation)\(\s*(?:name:\s*)?' + LIT),
     re.compile(r'\.(?:action|link|open|info)\(\s*' + LIT),
     re.compile(r'\breturn ' + LIT),
     # Lookahead, so `a ? "One" : "Other")` yields both: the ':' that ends the first literal also starts the second.

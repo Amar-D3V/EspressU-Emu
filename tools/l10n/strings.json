@@ -1002,6 +1002,9 @@
   "Settings/EspressUSettingsSubpages.swift",
   "Settings/LinkedLocationsRows.swift"
  ],
+ "Continue Playing": [
+  "GameIntents.swift"
+ ],
  "Continue playing": [
   "EspressUHome.swift"
  ],
@@ -1905,6 +1908,7 @@
   "EspressUCoverPicker.swift"
  ],
  "Game": [
+  "GameIntents.swift",
   "GameManager.swift"
  ],
  "Game ID": [
@@ -3224,6 +3228,12 @@
   "Settings/EspressUSettingsSubpages.swift",
   "Settings/OpenSourceLicencesView.swift"
  ],
+ "Opens EspressU and starts a game from your library.": [
+  "GameIntents.swift"
+ ],
+ "Opens EspressU and starts the game you played last.": [
+  "GameIntents.swift"
+ ],
  "Opens Files to pick the file.": [
   "Settings/EspressUSettingsControlsPages.swift"
  ],
@@ -3449,6 +3459,9 @@
   "EspressUGamePage.swift",
   "GamePageView.swift",
   "LibraryOrganization.swift"
+ ],
+ "Play Game": [
+  "GameIntents.swift"
  ],
  "Play Set / Power Disc": [
   "EmulatedDevicesView.swift"

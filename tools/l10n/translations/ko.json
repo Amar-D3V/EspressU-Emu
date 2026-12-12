@@ -1741,5 +1741,9 @@
  "The screenshot could not be saved to Photos.": "스크린샷을 사진에 저장할 수 없습니다.",
  "The screenshot could not be taken.": "스크린샷을 찍을 수 없습니다.",
  "Vibration": "진동",
- "When the game rumbles the GamePad, your controller vibrates, or this device when you play with touch controls.": "게임이 GamePad를 진동시키면 컨트롤러가 진동하고, 터치 컨트롤로 플레이할 때는 이 기기가 진동합니다."
+ "When the game rumbles the GamePad, your controller vibrates, or this device when you play with touch controls.": "게임이 GamePad를 진동시키면 컨트롤러가 진동하고, 터치 컨트롤로 플레이할 때는 이 기기가 진동합니다.",
+ "Continue Playing": "이어서 플레이",
+ "Opens EspressU and starts a game from your library.": "EspressU를 열고 보관함의 게임을 시작합니다.",
+ "Opens EspressU and starts the game you played last.": "EspressU를 열고 마지막으로 플레이한 게임을 시작합니다.",
+ "Play Game": "게임 플레이"
 }

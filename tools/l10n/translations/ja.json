@@ -1741,5 +1741,9 @@
  "The screenshot could not be saved to Photos.": "スクリーンショットを写真に保存できませんでした。",
  "The screenshot could not be taken.": "スクリーンショットを撮れませんでした。",
  "Vibration": "振動",
- "When the game rumbles the GamePad, your controller vibrates, or this device when you play with touch controls.": "ゲームがGamePadを振動させると、コントローラが振動します。タッチ操作で遊んでいる場合はこのデバイスが振動します。"
+ "When the game rumbles the GamePad, your controller vibrates, or this device when you play with touch controls.": "ゲームがGamePadを振動させると、コントローラが振動します。タッチ操作で遊んでいる場合はこのデバイスが振動します。",
+ "Continue Playing": "続きをプレイ",
+ "Opens EspressU and starts a game from your library.": "EspressUを開いて、ライブラリのゲームを起動します。",
+ "Opens EspressU and starts the game you played last.": "EspressUを開いて、最後に遊んだゲームを起動します。",
+ "Play Game": "ゲームをプレイ"
 }
