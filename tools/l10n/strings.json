@@ -1295,6 +1295,9 @@
   "Settings/AboutSettingsSection.swift",
   "Settings/EspressUSettingsSubpages.swift"
  ],
+ "Credits": [
+  "GraphicPacksView.swift"
+ ],
  "Credits and open-source licences.": [
   "Settings/EspressUSettingsContent.swift",
   "Settings/EspressUSettingsModel.swift"
@@ -1313,6 +1316,9 @@
   "CustomServers.swift",
   "Settings/AccountSettingsSection.swift",
   "Settings/EspressUSettingsControlsPages.swift",
+  "Settings/EspressUSettingsSubpages.swift"
+ ],
+ "Cyan": [
   "Settings/EspressUSettingsSubpages.swift"
  ],
  "D-pad": [
@@ -2136,6 +2142,9 @@
  "Graphics stopped working": [
   "ContentView.swift"
  ],
+ "Green": [
+  "Settings/EspressUSettingsSubpages.swift"
+ ],
  "Group by": [
   "LibraryOrganization.swift"
  ],
@@ -2213,6 +2222,9 @@
  ],
  "Icons (idbe)": [
   "CustomServers.swift"
+ ],
+ "Identity": [
+  "GameInfoView.swift"
  ],
  "If aim feels backwards": [
   "Settings/MotionSettingsSection.swift"
@@ -2742,6 +2754,9 @@
  ],
  "Many small covers on screen at once": [
   "LibraryOrganization.swift"
+ ],
+ "Match": [
+  "GameInfoView.swift"
  ],
  "Matched %@ of %@ games from %@ database entries.": [
   "GameDataStore.swift"
@@ -3292,6 +3307,9 @@
  "Only works with the Metal renderer. Switch the renderer in Settings > Graphics.": [
   "GraphicPackModel.swift"
  ],
+ "Opacity": [
+  "Crema/CremaLayoutPanel.swift"
+ ],
  "Open": [
   "EspressUGamePage.swift",
   "Settings/EspressUSettingsContent.swift",
@@ -3351,6 +3369,9 @@
   "GraphicPacksView.swift"
  ],
  "Or use Files": [
+  "Settings/EspressUSettingsSubpages.swift"
+ ],
+ "Orange": [
   "Settings/EspressUSettingsSubpages.swift"
  ],
  "Other": [
@@ -3523,6 +3544,9 @@
  ],
  "Picture quality, frame pacing and shaders.": [
   "Settings/EspressUSettingsModel.swift"
+ ],
+ "Pink": [
+  "Settings/EspressUSettingsSubpages.swift"
  ],
  "Pipelines cached": [
   "GameShaderCacheSection.swift"
@@ -3737,6 +3761,9 @@
  "Recompiler (JIT)": [
   "Settings/CPUSettingsSection.swift"
  ],
+ "Red": [
+  "Settings/EspressUSettingsSubpages.swift"
+ ],
  "Region unknown": [
   "EspressUGamePage.swift",
   "GamePageView.swift"
@@ -3749,6 +3776,9 @@
  ],
  "Reinstall this version?": [
   "GameContentSection.swift"
+ ],
+ "Released": [
+  "GameInfoView.swift"
  ],
  "Remove": [
   "ContentView.swift",
@@ -5335,6 +5365,9 @@
  "Which online service games connect to.": [
   "Settings/EspressUSettingsModel.swift"
  ],
+ "White": [
+  "Settings/EspressUSettingsSubpages.swift"
+ ],
  "Wi-Fi": [
   "DeviceConnection.swift"
  ],
@@ -5370,6 +5403,9 @@
  ],
  "Wrong game? Choose…": [
   "GameInfoView.swift"
+ ],
+ "Yellow": [
+  "Settings/EspressUSettingsSubpages.swift"
  ],
  "You can also add games later in the Library.": [
   "Onboarding/EspressUOnboarding.swift"

@@ -1711,5 +1711,17 @@
  "Tap Add to import a game, or put game files in Files › On My %@ › EspressU › Roms.": "추가를 탭해 게임을 가져오거나, 게임 파일을 파일 › 나의 %@ › EspressU › Roms에 넣으세요.",
  "This comes from the graphics chip, memory and screen, not a speed test, so treat it as a starting point.": "그래픽 칩, 메모리, 화면을 기준으로 한 것이며 속도 테스트가 아니므로 출발점으로 삼으세요.",
  "Shoulders": "숄더 버튼",
- "Sticks": "스틱"
+ "Sticks": "스틱",
+ "Credits": "크레딧",
+ "Cyan": "청록",
+ "Green": "초록",
+ "Identity": "식별 정보",
+ "Match": "매칭",
+ "Opacity": "불투명도",
+ "Orange": "주황",
+ "Pink": "분홍",
+ "Red": "빨강",
+ "Released": "출시",
+ "White": "흰색",
+ "Yellow": "노랑"
 }

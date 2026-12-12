@@ -103,8 +103,8 @@ extension EspressUSettingsView {
     }
 
     private static let textColours: [(String, Int)] = [
-        ("White", 0xFFFFFFFF), ("Yellow", 0xFFFFD60A), ("Green", 0xFF34C759), ("Cyan", 0xFF5AC8FA),
-        ("Orange", 0xFFFF9F0A), ("Pink", 0xFFFF6482), ("Red", 0xFFFF453A),
+        (loc("White"), 0xFFFFFFFF), (loc("Yellow"), 0xFFFFD60A), (loc("Green"), 0xFF34C759), (loc("Cyan"), 0xFF5AC8FA),
+        (loc("Orange"), 0xFFFF9F0A), (loc("Pink"), 0xFFFF6482), (loc("Red"), 0xFFFF453A),
     ]
 
     private func colourOptions(current: Int) -> [SettingsOption] {
