@@ -30,6 +30,9 @@ namespace HostTuning
 		// Convert textures the GPU cannot sample directly (BC on GPUs without BC support) on background threads
 		// instead of stalling the frame. New textures show their average colour for a few frames.
 		std::atomic<bool> asyncTextureLoading{true};
+		// Upload new textures in a command buffer submitted ahead of the frame's, so loading them does not end the
+		// render pass that is open (Metal only).
+		std::atomic<bool> earlyTextureUploads{true};
 		// Write a summary of what the options above actually did to the log every few seconds.
 		std::atomic<bool> diagnosticsLog{true};
 	};

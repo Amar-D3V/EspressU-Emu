@@ -1724,5 +1724,7 @@
  "Released": "출시",
  "White": "흰색",
  "Yellow": "노랑",
- "%@ of %@": "%2$@개 중 %1$@번째"
+ "%@ of %@": "%2$@개 중 %1$@번째",
+ "Loads new textures before the frame that needs them instead of interrupting it. Turn it off if textures look wrong or flicker.": "새 텍스처를 필요로 하는 프레임을 중단하지 않고 그 전에 불러옵니다. 텍스처가 이상하게 보이거나 깜박이면 끄세요.",
+ "Upload textures ahead of the frame": "프레임 전에 텍스처 업로드"
 }

@@ -75,6 +75,8 @@ LatteTextureViewMtl::~LatteTextureViewMtl()
 MTL::Texture* LatteTextureViewMtl::GetSwizzledView(uint32 gpuSamplerSwizzle)
 {
     gpuSamplerSwizzle &= 0x0FFF0000;
+    // Views are handed out to be bound or used as attachments.
+    m_baseTexture->MarkUsedByGpu();
 
     if (gpuSamplerSwizzle == RGBA_SWIZZLE)
     {
@@ -173,7 +175,7 @@ MTL::Texture* LatteTextureViewMtl::CreateSwizzledView(uint32 gpuSamplerSwizzle)
     levelCount = std::min(levelCount, m_baseTexture->maxPossibleMipLevels - baseLevel);
     levelCount = std::max(levelCount, (uint32)1);
 
-    MTL::Texture* baseTexture = m_baseTexture->GetTexture();
+    MTL::Texture* baseTexture = m_baseTexture->PeekTexture();
     if (m_baseTexture->IsNullSubstitute())
     {
         // The stand-in has a single mip and may have fewer layers than the guest texture.

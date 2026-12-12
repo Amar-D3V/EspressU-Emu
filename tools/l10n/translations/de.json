@@ -1724,5 +1724,7 @@
  "Released": "Erschienen",
  "White": "Weiß",
  "Yellow": "Gelb",
- "%@ of %@": "%@ von %@"
+ "%@ of %@": "%@ von %@",
+ "Loads new textures before the frame that needs them instead of interrupting it. Turn it off if textures look wrong or flicker.": "Lädt neue Texturen vor dem Bild, das sie braucht, statt es zu unterbrechen. Schalte es aus, wenn Texturen falsch aussehen oder flackern.",
+ "Upload textures ahead of the frame": "Texturen vor dem Bild hochladen"
 }

@@ -1724,5 +1724,7 @@
  "Released": "発売日",
  "White": "ホワイト",
  "Yellow": "イエロー",
- "%@ of %@": "%2$@件中%1$@件目"
+ "%@ of %@": "%2$@件中%1$@件目",
+ "Loads new textures before the frame that needs them instead of interrupting it. Turn it off if textures look wrong or flicker.": "新しいテクスチャを、必要とするフレームを中断せずにその前に読み込みます。テクスチャがおかしく見えたりちらついたりする場合はオフにしてください。",
+ "Upload textures ahead of the frame": "フレームの前にテクスチャを転送"
 }
