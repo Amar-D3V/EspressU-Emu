@@ -45,7 +45,7 @@ enum DlcUpdateImport {
                 case 2:
                     return loc("This isn't a Wii U DLC or update file.")
                 case 3:
-                    return "This file is encrypted and no matching key is installed. Add your keys.txt in Settings first."
+                    return loc("This file is encrypted and no matching key is installed. Add your keys.txt in Settings first.")
                 case 4:
                     return loc("This folder is missing title.tik (the ticket), which EspressU needs to decrypt it.")
                 case 5:

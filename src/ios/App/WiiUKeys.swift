@@ -35,11 +35,11 @@ enum WiiUKeys {
             case .accessDenied:
                 return loc("Couldn't access that file.")
             case .unreadable:
-                return "That file isn't readable text - keys.txt is a plain text file with one key per line."
+                return loc("That file isn't readable text - keys.txt is a plain text file with one key per line.")
             case .noKeysFound:
                 return loc("No keys found in that file. Each key is 32 hex characters on its own line; anything after a # is a comment.")
             case .tooLarge:
-                return "That file is far too big to be a keys.txt."
+                return loc("That file is far too big to be a keys.txt.")
             case .writeFailed(let error):
                 return locf("Couldn't save keys.txt: %@", error.localizedDescription)
             }

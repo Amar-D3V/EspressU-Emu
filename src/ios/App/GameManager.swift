@@ -753,7 +753,7 @@ class GameManager: ObservableObject {
         var errorDescription: String? {
             switch self {
             case .invalidROM:
-                return "This isn't a Wii U game file EspressU can read. It accepts .wua, .wux, .wud, .iso, .rpx, .elf and .wuhb files, or a game folder. Encrypted games also need keys.txt."
+                return loc("This isn't a Wii U game file EspressU can read. It accepts .wua, .wux, .wud, .iso, .rpx, .elf and .wuhb files, or a game folder. Encrypted games also need keys.txt.")
             case .notAWiiUDump(let name):
                 return locf("\"%@\" isn't a Wii U game dump. A dump folder needs code, content and meta folders inside it, or an encrypted game folder: title.tmd and title.tik next to its .app files.", name)
             case .accessDenied:

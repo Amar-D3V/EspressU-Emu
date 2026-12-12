@@ -19,11 +19,11 @@ struct MiniZip {
 
         var errorDescription: String? {
             switch self {
-            case .notAZip: return "The file isn't a valid zip archive."
+            case .notAZip: return loc("The file isn't a valid zip archive.")
             case .unsupported(let what): return locf("The zip uses a feature EspressU can't read (%@).", what)
             case .corrupt(let what): return locf("The zip is damaged (%@).", what)
             case .unsafePath(let name): return locf("The zip contains a path outside its own folder (%@).", name)
-            case .tooLarge: return "The zip is larger than graphic packs should be."
+            case .tooLarge: return loc("The zip is larger than graphic packs should be.")
             }
         }
     }
