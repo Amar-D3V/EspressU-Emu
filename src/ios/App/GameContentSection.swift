@@ -1,16 +1,70 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
+/// The one running "pack into one .wua" job. It lives outside the view, so leaving the game page
+/// and coming back shows the running job (and its result) instead of a fresh, idle page.
+@MainActor
+final class WuaPackJob: ObservableObject {
+    static let shared = WuaPackJob()
+
+    @Published private(set) var gameId: String?
+    @Published private(set) var progress = DecryptProgress()
+    @Published private(set) var results: [String: (file: URL?, message: String)] = [:]
+    private var destination: URL?
+    private var pollTimer: Timer?
+
+    func isPacking(_ id: String) -> Bool { gameId == id }
+
+    /// Starts the job. Returns false when another export (pack or decrypt) is already running.
+    func start(gameId id: String, sources: [String], destination dest: URL) -> Bool {
+        guard gameId == nil, cemu_bridge_start_wua_build(sources.joined(separator: "\n"), dest.path) else { return false }
+        gameId = id
+        destination = dest
+        progress = DecryptProgress()
+        results[id] = nil
+        pollTimer?.invalidate()
+        pollTimer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { _ in
+            Task { @MainActor in WuaPackJob.shared.poll() }
+        }
+        return true
+    }
+
+    func clearResult(_ id: String) { results[id] = nil }
+
+    private func poll() {
+        guard let id = gameId else { return }
+        let snapshot = DecryptProgress.read()
+        progress = snapshot
+        guard snapshot.completed else { return }
+        pollTimer?.invalidate()
+        pollTimer = nil
+        results[id] = snapshot.isSuccess
+            ? (destination, loc("Done. The .wua holds the game with its update and DLC."))
+            : (nil, Self.failureText(snapshot.resultStatus))
+        gameId = nil
+        destination = nil
+    }
+
+    private static func failureText(_ status: Int32) -> String {
+        switch status {
+        case 1: return loc("One of the files couldn't be read as a Wii U title.")
+        case 3: return loc("Couldn't write the .wua. The device may be out of space.")
+        case 4: return loc("Cancelled.")
+        case 5: return loc("Some files couldn't be read, so no .wua was made.")
+        case 9: return loc("The update or DLC belongs to a different game.")
+        case 10: return loc("The same title was added twice.")
+        default: return loc("Couldn't build the .wua.")
+        }
+    }
+}
+
 struct GameContentSection: View {
     let game: GameMetadata
     @State private var hasUpdate = false
     @State private var hasDLC = false
     @State private var confirmRemove: DlcUpdateImport.ContentKind?
     @State private var message: String?
-    @State private var packing = false
-    @State private var progress = DecryptProgress()
-    @State private var pollTimer: Timer?
-    @State private var packedFile: URL?
+    @ObservedObject private var packJob = WuaPackJob.shared
     @State private var showingAddContentPicker = false
     @State private var importMessage: String?
     @State private var importInProgress = false
@@ -37,13 +91,13 @@ struct GameContentSection: View {
                 } label: {
                     Label("Add update or DLC...", systemImage: "plus.circle")
                 }
-                .disabled(cemu_bridge_is_title_running())
+                .disabled(cemu_bridge_is_title_running() || packJob.isPacking(game.id))
             }
 
-            if packing {
+            if packJob.isPacking(game.id) {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(locf("Packing into one .wua... %@ files, ", progress.filesWritten)
-                        + ByteCountFormatter.string(fromByteCount: Int64(progress.bytesWritten), countStyle: .file))
+                    Text(locf("Packing into one .wua... %@ files, ", packJob.progress.filesWritten)
+                        + ByteCountFormatter.string(fromByteCount: Int64(packJob.progress.bytesWritten), countStyle: .file))
                         .font(.footnote)
                     Button("Cancel", role: .destructive) { cemu_bridge_cancel_decrypt() }
                 }
@@ -53,16 +107,16 @@ struct GameContentSection: View {
                 } label: {
                     Label("Pack game, update and DLC into one .wua", systemImage: "shippingbox")
                 }
-                .disabled(packSources().isEmpty || cemu_bridge_is_title_running())
+                .disabled(packSources().isEmpty || cemu_bridge_is_title_running() || packJob.gameId != nil)
             }
-            if let packedFile {
+            if let packedFile = packJob.results[game.id]?.file {
                 Button {
                     DocumentImport.presentExport([packedFile]) { _ in }
                 } label: {
                     Label(locf("Save %@...", packedFile.lastPathComponent), systemImage: "square.and.arrow.up")
                 }
             }
-            if let message {
+            if let message = message ?? packJob.results[game.id]?.message {
                 Text(loc(message))
                     .font(.caption)
                     .foregroundColor(EspressUTheme.secondaryText)
@@ -78,7 +132,6 @@ struct GameContentSection: View {
             Text("Packing leaves your installed files where they are.")
         }
         .onAppear { refresh() }
-        .onDisappear { pollTimer?.invalidate(); pollTimer = nil }
         .fileImporter(
             isPresented: $showingAddContentPicker,
             allowedContentTypes: [.folder, .item],
@@ -123,7 +176,7 @@ struct GameContentSection: View {
                 Text("Installed").foregroundColor(EspressUTheme.secondaryText)
                 Button("Remove", role: .destructive) { confirmRemove = kind }
                     .buttonStyle(.borderless)
-                    .disabled(cemu_bridge_is_title_running())
+                    .disabled(cemu_bridge_is_title_running() || packJob.isPacking(game.id))
             } else {
                 Text("None").foregroundColor(EspressUTheme.secondaryText)
             }
@@ -169,41 +222,8 @@ struct GameContentSection: View {
         let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first
         guard let destination = docs?.appendingPathComponent("Decrypted/\(game.id)-complete.wua") else { return }
         message = nil
-        packedFile = nil
-        guard cemu_bridge_start_wua_build(sources.joined(separator: "\n"), destination.path) else {
+        if !packJob.start(gameId: game.id, sources: sources, destination: destination) {
             message = loc("Another export is already running.")
-            return
-        }
-        packing = true
-        progress = DecryptProgress()
-        pollTimer?.invalidate()
-        pollTimer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { _ in
-            Task { @MainActor in
-                let snapshot = DecryptProgress.read()
-                progress = snapshot
-                guard snapshot.completed else { return }
-                pollTimer?.invalidate()
-                pollTimer = nil
-                packing = false
-                if snapshot.isSuccess {
-                    packedFile = destination
-                    message = loc("Done. The .wua holds the game with its update and DLC.")
-                } else {
-                    message = failureText(snapshot.resultStatus)
-                }
-            }
-        }
-    }
-
-    private func failureText(_ status: Int32) -> String {
-        switch status {
-        case 1: return loc("One of the files couldn't be read as a Wii U title.")
-        case 3: return loc("Couldn't write the .wua. The device may be out of space.")
-        case 4: return loc("Cancelled.")
-        case 5: return loc("Some files couldn't be read, so no .wua was made.")
-        case 9: return loc("The update or DLC belongs to a different game.")
-        case 10: return loc("The same title was added twice.")
-        default: return loc("Couldn't build the .wua.")
         }
     }
 
