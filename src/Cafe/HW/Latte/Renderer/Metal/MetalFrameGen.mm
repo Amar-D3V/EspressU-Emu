@@ -520,6 +520,26 @@ namespace
 		uint64_t shownFirst = 0, shownSecond = 0, shownGeneration = 0;
 		double shownPosition = -1.0;
 		double lastSlot = 0.0;
+		// GPU brake: how busy the game kept the GPU over the last half second.
+		double brakeWall = 0.0;
+		uint64_t brakeGpuNs = 0;
+		bool braking = false;
+
+		void UpdateBrake(double now)
+		{
+			if (now - brakeWall < 0.5)
+				return;
+			const uint64_t gpuNs = PerfTelemetry::Get().mtlGpuNs.load(std::memory_order_relaxed);
+			if (brakeWall > 0.0 && gpuNs >= brakeGpuNs)
+			{
+				// The game's command buffers ran for this share of the time. Above ~92 % the GPU is the limit and
+				// every generated picture delays the next real frame; the brake lets go again below 80 %.
+				const double busy = double(gpuNs - brakeGpuNs) / 1e9 / (now - brakeWall);
+				braking = HostTuning::Get().frameGenGpuBrake.load(std::memory_order_relaxed) && (braking ? busy > 0.80 : busy >= 0.92);
+			}
+			brakeWall = now;
+			brakeGpuNs = gpuNs;
+		}
 
 		void Submit(const std::shared_ptr<Image>& image)
 		{
@@ -777,6 +797,16 @@ namespace
 					state->timeline.Nudge((locked - position) * (b->time - a->time));
 					position = locked;
 				}
+			}
+			state->UpdateBrake(now);
+			if (state->braking && a != b)
+			{
+				// At most one generated picture per real frame: the one halfway. The other slots repeat a picture
+				// that is already on screen, which costs no GPU time.
+				const double held = position < 0.25 ? 0.0 : (position < 0.75 ? 0.5 : 1.0);
+				if (held != position)
+					HostTuning::Count(HostTuning::GetStats().fgBraked);
+				position = held;
 			}
 			if (position <= 0.001)
 				b = a;

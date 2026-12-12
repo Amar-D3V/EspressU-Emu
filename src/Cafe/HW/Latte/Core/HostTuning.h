@@ -20,6 +20,9 @@ namespace HostTuning
 		std::atomic<bool> keepGpuFaultHistory{true};
 		// Present TV pictures on the display clock, generating intermediate pictures when useful.
 		std::atomic<bool> frameGeneration{true};
+		// When the game keeps the GPU full, frame generation makes at most one picture between two real frames,
+		// so it does not take GPU time the game needs.
+		std::atomic<bool> frameGenGpuBrake{true};
 		// When TV and GamePad are both on screen, draw the GamePad every second frame and hold it back while its
 		// drawables are slow, so it never delays the TV image.
 		std::atomic<bool> padPresentPacing{true};
@@ -77,6 +80,7 @@ namespace HostTuning
 		std::atomic<uint64_t> fgGenerateCount{0};
 		std::atomic<uint64_t> fgAnalysisUs{0};
 		std::atomic<uint64_t> fgAnalysisCount{0};
+		std::atomic<uint64_t> fgBraked{0};
 		// GamePad pacing
 		std::atomic<uint64_t> padSkippedFrames{0};
 		std::atomic<uint64_t> padSlowDrawables{0};

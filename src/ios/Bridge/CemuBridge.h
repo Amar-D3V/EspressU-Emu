@@ -211,6 +211,7 @@ typedef enum {
     CEMU_BRIDGE_TUNING_ASYNC_TEXTURES = 13,
     CEMU_BRIDGE_TUNING_EARLY_TEXTURE_UPLOADS = 14,
     CEMU_BRIDGE_TUNING_LOSSLESS_TEXTURE_COMPRESSION = 15,
+    CEMU_BRIDGE_TUNING_FRAME_GEN_GPU_BRAKE = 16,
 } CemuBridgeTuning;
 
 void cemu_bridge_set_tuning(CemuBridgeTuning option, int value);

@@ -2124,6 +2124,9 @@
   "EspressUGamePacksView.swift",
   "Settings/EspressUSettingsGraphicPacks.swift"
  ],
+ "Hold back when the GPU is full": [
+  "Settings/EspressUSettingsContent.swift"
+ ],
  "Hold to blow.": [
   "EspressUInGame.swift"
  ],
@@ -5122,6 +5125,9 @@
  ],
  "Which online service games connect to.": [
   "Settings/EspressUSettingsModel.swift"
+ ],
+ "While the game keeps the GPU fully busy, frame generation adds only one picture between two real frames, so the game keeps more GPU time for itself.": [
+  "Settings/EspressUSettingsContent.swift"
  ],
  "White": [
   "Settings/EspressUSettingsSubpages.swift"

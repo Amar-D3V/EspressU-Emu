@@ -1728,5 +1728,7 @@
  "Loads new textures before the frame that needs them instead of interrupting it. Turn it off if textures look wrong or flicker.": "Carrega texturas novas antes do quadro que precisa delas em vez de interrompê-lo. Desative se as texturas parecerem erradas ou piscarem.",
  "Upload textures ahead of the frame": "Enviar texturas antes do quadro",
  "Compress textures on the GPU": "Comprimir texturas na GPU",
- "Lets the GPU keep game textures compressed without loss, which saves memory bandwidth. Takes effect the next time a game starts.": "Permite que a GPU mantenha as texturas do jogo comprimidas sem perda, economizando largura de banda de memória. Vale na próxima vez que um jogo for iniciado."
+ "Lets the GPU keep game textures compressed without loss, which saves memory bandwidth. Takes effect the next time a game starts.": "Permite que a GPU mantenha as texturas do jogo comprimidas sem perda, economizando largura de banda de memória. Vale na próxima vez que um jogo for iniciado.",
+ "Hold back when the GPU is full": "Segurar quando a GPU estiver no limite",
+ "While the game keeps the GPU fully busy, frame generation adds only one picture between two real frames, so the game keeps more GPU time for itself.": "Enquanto o jogo mantiver a GPU totalmente ocupada, a geração de quadros adiciona só uma imagem entre dois quadros reais, para que o jogo fique com mais tempo de GPU."
 }

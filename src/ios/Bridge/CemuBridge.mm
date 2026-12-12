@@ -2952,6 +2952,9 @@ void cemu_bridge_set_tuning(CemuBridgeTuning option, int value) {
     case CEMU_BRIDGE_TUNING_LOSSLESS_TEXTURE_COMPRESSION:
         tuning.losslessTextureCompression.store(value != 0);
         break;
+    case CEMU_BRIDGE_TUNING_FRAME_GEN_GPU_BRAKE:
+        tuning.frameGenGpuBrake.store(value != 0);
+        break;
     }
 }
 
@@ -2979,6 +2982,8 @@ int cemu_bridge_tuning(CemuBridgeTuning option) {
         return tuning.earlyTextureUploads.load() ? 1 : 0;
     case CEMU_BRIDGE_TUNING_LOSSLESS_TEXTURE_COMPRESSION:
         return tuning.losslessTextureCompression.load() ? 1 : 0;
+    case CEMU_BRIDGE_TUNING_FRAME_GEN_GPU_BRAKE:
+        return tuning.frameGenGpuBrake.load() ? 1 : 0;
     }
     return 0;
 }

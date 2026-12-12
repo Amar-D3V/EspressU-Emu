@@ -1728,5 +1728,7 @@
  "Loads new textures before the frame that needs them instead of interrupting it. Turn it off if textures look wrong or flicker.": "新しいテクスチャを、必要とするフレームを中断せずにその前に読み込みます。テクスチャがおかしく見えたりちらついたりする場合はオフにしてください。",
  "Upload textures ahead of the frame": "フレームの前にテクスチャを転送",
  "Compress textures on the GPU": "GPU でテクスチャを圧縮",
- "Lets the GPU keep game textures compressed without loss, which saves memory bandwidth. Takes effect the next time a game starts.": "GPU がゲームのテクスチャを可逆圧縮したまま保持し、メモリ帯域を節約します。次にゲームを起動したときに反映されます。"
+ "Lets the GPU keep game textures compressed without loss, which saves memory bandwidth. Takes effect the next time a game starts.": "GPU がゲームのテクスチャを可逆圧縮したまま保持し、メモリ帯域を節約します。次にゲームを起動したときに反映されます。",
+ "Hold back when the GPU is full": "GPU が限界のときは控える",
+ "While the game keeps the GPU fully busy, frame generation adds only one picture between two real frames, so the game keeps more GPU time for itself.": "ゲームが GPU を使い切っている間、フレーム生成は実フレームの間に 1 枚だけ画像を追加し、ゲームにより多くの GPU 時間を残します。"
 }
