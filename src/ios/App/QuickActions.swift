@@ -4,6 +4,7 @@
 // Full text: LICENSES/EspressU-Licence.txt. Not covered by MPL-2.0.
 
 import UIKit
+import ObjectiveC
 import Combine
 
 /// Home Screen quick actions: touching and holding the app icon offers the games played last, and picking one
@@ -58,6 +59,44 @@ final class QuickActions: ObservableObject {
         DispatchQueue.main.async {
             UIApplication.shared.shortcutItems = items
             GameLibrarySnapshot.update(games)
+        }
+    }
+}
+
+extension QuickActions {
+    private static var listening = false
+
+    /// SwiftUI's scene delegate receives quick actions but passes nothing on, and giving the scene a delegate of our
+    /// own (or answering the scene configuration call) makes it recurse at launch on iOS 27. So its two entry points
+    /// get wrapped in place: the existing methods keep running, then the item goes to `handle`. No method is added,
+    /// so what the delegate responds to stays the same. If SwiftUI renames the class, quick actions just open the app.
+    static func listenOnSwiftUISceneDelegate() {
+        guard !listening, let cls = NSClassFromString("_TtC7SwiftUI16AppSceneDelegate") else { return }
+        listening = true
+
+        let connect = #selector(UISceneDelegate.scene(_:willConnectTo:options:))
+        if let method = class_getInstanceMethod(cls, connect) {
+            typealias Fn = @convention(c) (AnyObject, Selector, UIScene, UISceneSession, UIScene.ConnectionOptions) -> Void
+            let original = unsafeBitCast(method_getImplementation(method), to: Fn.self)
+            let block: @convention(block) (AnyObject, UIScene, UISceneSession, UIScene.ConnectionOptions) -> Void = {
+                me, scene, session, options in
+                original(me, connect, scene, session, options)
+                if let item = options.shortcutItem { shared.handle(item) }
+            }
+            method_setImplementation(method, imp_implementationWithBlock(block))
+        }
+
+        let perform = #selector(UIWindowSceneDelegate.windowScene(_:performActionFor:completionHandler:))
+        if let method = class_getInstanceMethod(cls, perform) {
+            typealias Fn = @convention(c) (AnyObject, Selector, UIWindowScene, UIApplicationShortcutItem,
+                                           @escaping @convention(block) (Bool) -> Void) -> Void
+            let original = unsafeBitCast(method_getImplementation(method), to: Fn.self)
+            let block: @convention(block) (AnyObject, UIWindowScene, UIApplicationShortcutItem,
+                                           @escaping @convention(block) (Bool) -> Void) -> Void = {
+                me, scene, item, done in
+                if shared.handle(item) { done(true) } else { original(me, perform, scene, item, done) }
+            }
+            method_setImplementation(method, imp_implementationWithBlock(block))
         }
     }
 }

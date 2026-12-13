@@ -48,9 +48,15 @@ final class AppOrientationDelegate: NSObject, UIApplicationDelegate {
         OrientationPolicy.mask
     }
 
+    func application(_ application: UIApplication,
+                     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        QuickActions.listenOnSwiftUISceneDelegate()
+        return true
+    }
+
     // Home Screen quick actions. Implementing application(_:configurationForConnecting:options:) at all makes SwiftUI's
-    // scene delegate wrap itself and recurse at launch (iOS 27), even when the configuration goes back unchanged, so a
-    // quick action that launches the app only opens it. One used while the app runs comes through here.
+    // scene delegate wrap itself and recurse at launch (iOS 27), so QuickActions listens on SwiftUI's own scene
+    // delegate instead. This stays as a fallback for a system that hands the item to the app delegate.
     func application(_ application: UIApplication, performActionFor shortcutItem: UIApplicationShortcutItem,
                      completionHandler: @escaping (Bool) -> Void) {
         completionHandler(QuickActions.shared.handle(shortcutItem))
