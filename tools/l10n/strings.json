@@ -717,6 +717,7 @@
   "Settings/EspressUSettingsControlsPages.swift",
   "Settings/EspressUSettingsGraphicPacks.swift",
   "Settings/EspressUSettingsSubpages.swift",
+  "Settings/EspressUSettingsView.swift",
   "Settings/KeysSettingsSection.swift",
   "Settings/LinkedLocationsRows.swift",
   "Settings/SettingsBackupSection.swift",

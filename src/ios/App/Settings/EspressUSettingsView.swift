@@ -51,6 +51,7 @@ struct EspressUSettingsView: View {
     @State var shaderLearned: Int64 = 0
     @State var shaderCompiled: Int64 = 0
     @State var searchText = ""
+    @FocusState var searchFocused: Bool
     @State var searchHighlight: String?
 
     var body: some View {
@@ -1208,12 +1209,39 @@ extension EspressUSettingsView {
         searchText.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
+    /// The field, and while it is in use a Cancel button that empties it and puts the keyboard away, as the game
+    /// search on the home screen does.
     var searchField: some View {
+        HStack(spacing: 10) {
+            searchFieldBox
+            if searchFocused || !searchText.isEmpty {
+                Button(action: cancelSearch) {
+                    Text("Cancel")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundColor(EspressUTheme.accentText)
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .transition(.opacity)
+            }
+        }
+        .animation(.respectingReduceMotion(.easeInOut(duration: 0.2)), value: searchFocused || !searchText.isEmpty)
+    }
+
+    func cancelSearch() {
+        searchText = ""
+        searchFocused = false
+    }
+
+    private var searchFieldBox: some View {
         HStack(spacing: 8) {
             Image(systemName: "magnifyingglass")
                 .foregroundColor(EspressUTheme.brownMid)
                 .accessibilityHidden(true)
             TextField(loc("Search settings"), text: $searchText)
+                .focused($searchFocused)
+                .onSubmit { searchFocused = false }
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .submitLabel(.search)
@@ -1360,7 +1388,7 @@ extension EspressUSettingsView {
 
     /// Opens the page that holds the setting, scrolls to it and marks it for a moment.
     func openSearchResult(_ entry: SettingsSearchEntry) {
-        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+        searchFocused = false
         searchText = ""
         pick(entry.category)
         showingCategory = true
