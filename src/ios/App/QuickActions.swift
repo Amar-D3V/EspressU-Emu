@@ -55,12 +55,8 @@ final class QuickActions: ObservableObject {
                                       icon: UIApplicationShortcutIcon(systemImageName: "play.fill"),
                                       userInfo: [gameIDKey: game.id as NSString])
         }
-        // Setting a scene delegate to receive the items makes SwiftUI's own scene delegate recurse forever at launch
-        // (iOS 27), so the Home Screen items stay off until there is a safe way to receive them. Siri and Shortcuts
-        // start games through GameLibrarySnapshot instead.
-        _ = items
         DispatchQueue.main.async {
-            UIApplication.shared.shortcutItems = []
+            UIApplication.shared.shortcutItems = items
             GameLibrarySnapshot.update(games)
         }
     }
