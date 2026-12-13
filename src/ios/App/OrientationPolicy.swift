@@ -48,18 +48,9 @@ final class AppOrientationDelegate: NSObject, UIApplicationDelegate {
         OrientationPolicy.mask
     }
 
-    // Home Screen quick actions. No scene delegate of our own: giving the window scene a delegate class makes SwiftUI's
-    // own scene delegate recurse at launch (iOS 27). A cold launch hands the item over in the connection options here;
-    // the configuration goes back unchanged, so SwiftUI keeps setting up the scene itself.
-    func application(_ application: UIApplication, configurationForConnecting connectingSceneSession: UISceneSession,
-                     options: UIScene.ConnectionOptions) -> UISceneConfiguration {
-        if let item = options.shortcutItem {
-            QuickActions.shared.handle(item)
-        }
-        return connectingSceneSession.configuration
-    }
-
-    // A quick action while the app is already running; SwiftUI's scene delegate passes it on to the app delegate.
+    // Home Screen quick actions. Implementing application(_:configurationForConnecting:options:) at all makes SwiftUI's
+    // scene delegate wrap itself and recurse at launch (iOS 27), even when the configuration goes back unchanged, so a
+    // quick action that launches the app only opens it. One used while the app runs comes through here.
     func application(_ application: UIApplication, performActionFor shortcutItem: UIApplicationShortcutItem,
                      completionHandler: @escaping (Bool) -> Void) {
         completionHandler(QuickActions.shared.handle(shortcutItem))
