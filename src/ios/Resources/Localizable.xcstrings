@@ -1634,6 +1634,9 @@
         }
       }
     },
+    "%@" : {
+
+    },
     "%@ · %@ packs" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1701,6 +1704,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ · %@ 個包"
+          }
+        }
+      }
+    },
+    "%@ • %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ • %2$@"
           }
         }
       }
@@ -1775,6 +1788,9 @@
           }
         }
       }
+    },
+    "%@ earlier lines dropped" : {
+
     },
     "%@ entries were left out: damaged, not in a usable format, or there wasn't room on this device. If storage is low, free some up and import the file again; entries already added are kept." : {
       "extractionState" : "manual",
@@ -3053,6 +3069,9 @@
           }
         }
       }
+    },
+    "%@ lines" : {
+
     },
     "%@ MB headroom - JIT arena %@ MB reserved, %@ MB in use%@" : {
       "extractionState" : "manual",
@@ -4403,6 +4422,26 @@
         }
       }
     },
+    "%@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "%@. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@. %2$@"
+          }
+        }
+      }
+    },
     "%@. Your choices are kept." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4473,6 +4512,12 @@
           }
         }
       }
+    },
+    "%@…" : {
+
+    },
+    "%@/10" : {
+
     },
     "%@/account.dat isn't a readable Wii U account file, or its folder name isn't an 8-digit account ID like 80000001." : {
       "extractionState" : "manual",
@@ -4615,6 +4660,9 @@
           }
         }
       }
+    },
+    "%@%%" : {
+
     },
     "1 game's own options" : {
       "extractionState" : "manual",
@@ -7526,6 +7574,9 @@
           }
         }
       }
+    },
+    "A small readout over the game showing whether your button presses are reaching the game, and why not if they aren't." : {
+
     },
     "A to Z" : {
       "extractionState" : "manual",
@@ -53322,6 +53373,9 @@
         }
       }
     },
+    "Launch log" : {
+
+    },
     "Layout, brightness, volume" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -72563,6 +72617,9 @@
         }
       }
     },
+    "Pad is mounted but no touches are reaching it." : {
+
+    },
     "Pair" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -90881,6 +90938,9 @@
         }
       }
     },
+    "Show controls diagnostic" : {
+
+    },
     "Show CPU usage" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -91235,6 +91295,9 @@
           }
         }
       }
+    },
+    "Show launch log" : {
+
     },
     "Show RAM usage" : {
       "extractionState" : "manual",
@@ -101531,6 +101594,9 @@
         }
       }
     },
+    "The GamePad has no button bindings, so presses go nowhere while sticks still work. Settings > Controls > Controller buttons > Reset controller bindings." : {
+
+    },
     "The GameTDB database couldn't be read." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -108701,6 +108767,9 @@
           }
         }
       }
+    },
+    "U" : {
+
     },
     "Unfavourite" : {
       "extractionState" : "manual",
